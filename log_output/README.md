@@ -119,3 +119,124 @@ kubectl delete -f manifests/deployment.yaml
 - Application logs
 - Kubernetes rollout verification
 - Local Kubernetes clusters with k3d
+
+## Exercise 1.3 — Declarative Approach
+
+### Objectives
+
+- Manage Kubernetes deployments using declarative YAML manifests.
+- Verify application behavior after a deployment restart.
+- Understand horizontal scaling and state reconciliation.
+- Validate Kubernetes self-healing capabilities.
+
+### Declarative Configuration
+
+The application is managed through `manifests/deployment.yaml`.
+
+Apply the desired configuration:
+
+```bash
+kubectl apply -f manifests/deployment.yaml
+```
+
+Compare the local manifest with the current cluster configuration:
+
+```bash
+kubectl diff -f manifests/deployment.yaml
+```
+
+Applying the same configuration repeatedly does not introduce unnecessary changes.
+
+### Deployment Restart
+
+Restart the deployment without deleting the resource:
+
+```bash
+kubectl rollout restart deployment/log-output
+kubectl rollout status deployment/log-output
+```
+
+Follow application logs:
+
+```bash
+kubectl logs -f deployment/log-output --tail=5
+```
+
+Each new application instance generates a unique UUID, which remains constant throughout its execution. A timestamp is printed every five seconds.
+
+### Horizontal Scaling
+
+The number of replicas was temporarily increased from 1 to 4 by modifying the deployment manifest:
+
+```yaml
+spec:
+  replicas: 4
+```
+
+Apply the updated configuration:
+
+```bash
+kubectl apply -f manifests/deployment.yaml
+```
+
+Inspect the replicas:
+
+```bash
+kubectl get pods -l app=log-output -o wide
+```
+
+Inspect logs from all replicas:
+
+```bash
+kubectl logs -l app=log-output --tail=3 --prefix=true
+```
+
+Each replica generates its own independent UUID.
+
+### Self-Healing Validation
+
+One of the four running pods was manually deleted to simulate a pod failure.
+
+Kubernetes automatically created a replacement pod without requiring another deployment or image build.
+
+Observed results:
+
+- Desired replicas: 4.
+- Available replicas after recovery: 4.
+- Deleted pod: Replaced automatically.
+- Replacement pod: New UUID and IP address.
+- Remaining pods: Unaffected.
+
+After validation, the deployment was restored to one replica through the YAML manifest.
+
+### Validation Results
+
+| Test | Result |
+|---|---|
+| Declarative deployment | Passed |
+| Configuration idempotency | Passed |
+| Deployment restart | Passed |
+| Continuous log monitoring | Passed |
+| Horizontal scaling from 1 to 4 | Passed |
+| Automatic pod replacement | Passed |
+| Scaling from 4 to 1 | Passed |
+| Final deployment availability | 1/1 |
+
+### Key Learning Outcomes
+
+- Imperative versus declarative configuration.
+- Desired state and actual state.
+- Kubernetes reconciliation loops.
+- Deployment and ReplicaSet relationships.
+- Horizontal scaling.
+- Pod lifecycle management.
+- Self-healing and automatic recovery.
+- Version-controlled Kubernetes manifests.
+
+### Final State
+
+The deployment remains configured with one replica using the original `log-output:1.1` container image.
+
+No application source code changes or container image rebuilds were required.
+
+Exercise 1.3 — Completed.

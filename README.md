@@ -33,6 +33,7 @@ This repository contains my exercises, applications, Kubernetes manifests, and l
 |---|---|---|
 | 1.1 | Log Output | [Exercise 1.1](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.1/log_output) |
 | 1.2 | The Project, Step 1 | [Exercise 1.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.2/the_project) |
+| 1.3 | Log Output — Declarative Approach | [Exercise 1.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.3/log_output) |
 
 ## Repository Structure
 
