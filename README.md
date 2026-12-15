@@ -21,7 +21,8 @@ This repository contains my exercises, applications, Kubernetes manifests, and l
 | Local cluster | k3d | 5.9.0 |
 | Kubernetes distribution | K3s | 1.35.5 |
 | Kubernetes CLI | kubectl | 1.35.11 |
-| Programming language | Python | 3.13 (container) |
+| Programming language | Python | 3.13 |
+| Package manager | uv | 0.13.15 |
 | Version control | Git & GitHub | — |
 
 ## Exercises
@@ -31,11 +32,14 @@ This repository contains my exercises, applications, Kubernetes manifests, and l
 | Exercise | Application | Submission |
 |---|---|---|
 | 1.1 | Log Output | [Exercise 1.1](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.1/log_output) |
+| 1.2 | The Project, Step 1 | [Exercise 1.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.2/the_project) |
 
 ## Repository Structure
 
 - `log_output/` — Log Output application and Kubernetes manifests.
+- `the_project/` — Todo App, Python source code, dependencies, Dockerfile, and Kubernetes manifests.
 - Each exercise is associated with an individual GitHub release.
+- Exercise links reference the application source code at its corresponding Git tag.
 
 ## Course
 

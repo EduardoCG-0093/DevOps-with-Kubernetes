@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+.env.*
+.python-version
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+manifests/
