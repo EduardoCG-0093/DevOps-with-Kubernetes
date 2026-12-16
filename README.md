@@ -42,6 +42,13 @@ This repository contains my exercises, applications, Kubernetes manifests, and l
 - Each exercise is associated with an individual GitHub release.
 - Exercise links reference the application source code at its corresponding Git tag.
 
+## Troubleshooting and Incident Reports
+
+Technical incidents encountered during the course, including
+infrastructure diagnostics, recovery procedures, and lessons learned.
+
+- [Troubleshooting Knowledge Base](docs/troubleshooting/README.md)
+
 ## Course
 
 [DevOps with Kubernetes — University of Helsinki](https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes)
