@@ -177,3 +177,172 @@ kubectl exec deployment/todo-app -- printenv PORT
 ### Status
 
 Exercise 1.2 — Completed.
+
+## Exercise 1.4 — The Project, Step 2
+
+### Objectives
+
+- Manage application deployments using declarative YAML manifests.
+- Update container images through versioned tags.
+- Perform rolling updates without deleting the Deployment.
+- Understand deployment revisions and rollback procedures.
+- Identify and resolve configuration drift.
+
+### Container Image Versioning
+
+A new container image was built using a version-specific tag
+and OCI version metadata.
+
+```bash
+docker build \
+    --label org.opencontainers.image.version=1.4 \
+    -t todo-app:1.4 .
+```
+
+Import the image into the local Kubernetes cluster:
+
+```bash
+k3d image import todo-app:1.4 -c k3s-default
+```
+
+The application source code remained unchanged during this exercise.
+
+### Declarative Deployment
+
+The Kubernetes manifest is located at:
+
+`manifests/deployment.yaml`
+
+The container image was updated from `todo-app:1.2`
+to `todo-app:1.4`.
+
+Review the configuration changes:
+
+```bash
+kubectl diff -f manifests/deployment.yaml
+```
+
+Apply the desired configuration:
+
+```bash
+kubectl apply -f manifests/deployment.yaml
+```
+
+Verify the rolling update:
+
+```bash
+kubectl rollout status deployment/todo-app
+kubectl get pods -l app=todo-app -o wide
+kubectl get replicasets -l app=todo-app
+```
+
+### Deployment History
+
+Inspect the available deployment revisions:
+
+```bash
+kubectl rollout history deployment/todo-app
+```
+
+A change-cause annotation was incorporated into the Deployment
+metadata to improve change traceability.
+
+```yaml
+metadata:
+  name: todo-app
+  annotations:
+    kubernetes.io/change-cause: "Exercise 1.4 - Deploy todo-app:1.4 using declarative configuration"
+```
+
+### Rollback Validation
+
+A rollback was performed to simulate recovery from an
+unsuccessful application update.
+
+In this laboratory, revision 3 corresponded to todo-app:1.2.
+
+```bash
+kubectl rollout undo deployment/todo-app --to-revision=3
+kubectl rollout status deployment/todo-app
+```
+
+The previous application version was successfully restored.
+
+Revision numbers depend on the deployment history of each cluster.
+
+### Configuration Drift
+
+After the rollback, the running Kubernetes configuration
+differed from the version-controlled manifest.
+
+| Configuration | Container Image |
+|---|---|
+| Running Deployment | todo-app:1.2 |
+| Local YAML manifest | todo-app:1.4 |
+
+The discrepancy was identified using:
+
+```bash
+kubectl diff -f manifests/deployment.yaml
+```
+
+The desired configuration was restored by reapplying the manifest:
+
+```bash
+kubectl apply -f manifests/deployment.yaml
+kubectl rollout status deployment/todo-app
+```
+
+### Validation Results
+
+| Test | Result |
+|---|---|
+| Versioned Docker image | Passed |
+| OCI version metadata | Passed |
+| Declarative deployment | Passed |
+| Rolling update | Passed |
+| Rollback to previous version | Passed |
+| Configuration drift detection | Passed |
+| Declarative recovery | Passed |
+| Change-cause annotation | Passed |
+| Application availability | 1/1 |
+| Container restarts on final pod | 0 |
+
+### Final Application State
+
+| Property | Value |
+|---|---|
+| Deployment | todo-app |
+| Container image | todo-app:1.4 |
+| Replicas | 1 |
+| HTTP port | 8080 |
+| Update strategy | RollingUpdate |
+| Image pull policy | IfNotPresent |
+| External access | Not configured |
+
+Application startup was verified through Kubernetes logs:
+
+```text
+Server started in port 8080
+```
+
+### Key Learning Outcomes
+
+- Container image versioning.
+- OCI image metadata.
+- Declarative configuration management.
+- Rolling updates and deployment revisions.
+- Rollback and application recovery.
+- Configuration drift detection.
+- Kubernetes annotations and change traceability.
+
+### Related Troubleshooting
+
+During this exercise, a Kubernetes agent networking incident
+was investigated and resolved.
+
+[Incident 001 — K3s Agent Network Initialization Failure](../docs/troubleshooting/001-k3s-agent-network-failure.md)
+
+### Status
+
+Exercise 1.4 — Completed.

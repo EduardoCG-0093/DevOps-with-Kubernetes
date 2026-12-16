@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: todo-app
+  annotations:
+    kubernetes.io/change-cause: "Exercise 1.4 - Deploy todo-app:1.4 using declarative configuration"
 spec:
   replicas: 1
   selector:
@@ -14,7 +16,7 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: todo-app:1.2
+          image: todo-app:1.4
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
