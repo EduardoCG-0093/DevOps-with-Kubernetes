@@ -7,6 +7,14 @@ the DevOps with Kubernetes course.
 Each report documents the observed symptoms, diagnostic procedures,
 recovery actions, and lessons learned.
 
+## Debugging Guide
+
+A practical Kubernetes troubleshooting guide covering diagnostic
+methodologies, common failure scenarios, command references,
+and lessons learned throughout the course.
+
+- [Kubernetes Debugging Guide](debugging-guide.md)
+
 ## Incident Index
 
 | ID | Incident | Component | Status |
