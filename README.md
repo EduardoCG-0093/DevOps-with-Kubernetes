@@ -1,14 +1,20 @@
 # DevOps with Kubernetes
 
-This repository contains my exercises, applications, Kubernetes manifests, and learning notes for the **DevOps with Kubernetes** course offered by the University of Helsinki.
+A hands-on Kubernetes laboratory developed throughout the
+**DevOps with Kubernetes** course offered by the University of Helsinki.
+
+This repository contains containerized applications, Kubernetes
+manifests, architecture documentation, troubleshooting reports,
+and practical exercises.
 
 ## Objectives
 
-- Understand Kubernetes fundamentals.
+- Understand Kubernetes fundamentals and architecture.
 - Build and deploy containerized applications.
-- Work with declarative Kubernetes configurations.
-- Understand container orchestration and microservices.
+- Manage infrastructure through declarative configurations.
+- Explore container orchestration and microservices.
 - Develop practical DevOps and system administration skills.
+- Document technical incidents and recovery procedures.
 
 ## Development Environment
 
@@ -25,6 +31,14 @@ This repository contains my exercises, applications, Kubernetes manifests, and l
 | Package manager | uv | 0.13.15 |
 | Version control | Git & GitHub | — |
 
+## Repository Structure
+
+| Directory | Description |
+|---|---|
+| [log_output/](log_output/) | Log Output application and Kubernetes manifests. |
+| [the_project/](the_project/) | Todo application developed incrementally throughout the course. |
+| [docs/](docs/) | Technical documentation and operational knowledge base. |
+
 ## Exercises
 
 ### Kubernetes Basics
@@ -36,23 +50,26 @@ This repository contains my exercises, applications, Kubernetes manifests, and l
 | 1.3 | Log Output — Declarative Approach | [Exercise 1.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.3/log_output) |
 | 1.4 | The Project, Step 2 | [Exercise 1.4](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.4/the_project) |
 
-## Repository Structure
+## Technical Documentation
 
-- `log_output/` — Log Output application and Kubernetes manifests.
-- `the_project/` — Todo App, Python source code, dependencies, Dockerfile, and Kubernetes manifests.
-- Each exercise is associated with an individual GitHub release.
-- Exercise links reference the application source code at its corresponding Git tag.
+| Section | Description |
+|---|---|
+| [Architecture](docs/architecture/) | Infrastructure design, container runtimes, and Kubernetes components. |
+| [Troubleshooting](docs/troubleshooting/) | Debugging methodology, incident reports, and recovery procedures. |
 
-## Troubleshooting and Incident Reports
+## Versioning
 
-Technical incidents encountered during the course, including
-infrastructure diagnostics, recovery procedures, and lessons learned.
+Each completed exercise is associated with a Git tag and a
+corresponding GitHub release.
 
-- [Troubleshooting Knowledge Base](docs/troubleshooting/README.md)
+Exercise links reference the source code at the corresponding
+tag, preserving the implementation at each stage of development.
+
+- [GitHub Releases](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/releases)
 
 ## Course
 
-[DevOps with Kubernetes — University of Helsinki](https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes)
+[DevOps with Kubernetes — University of Helsinki](https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026)
 
 ## License
 
