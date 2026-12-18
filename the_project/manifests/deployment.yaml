@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.4 - Deploy todo-app:1.4 using declarative configuration"
+    kubernetes.io/change-cause: "Exercise 1.5 - Serve Sentinel UI at GET / with todo-app:1.5"
 spec:
   replicas: 1
   selector:
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: todo-app:1.4
+          image: todo-app:1.5
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

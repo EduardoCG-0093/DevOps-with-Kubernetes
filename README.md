@@ -49,6 +49,7 @@ and practical exercises.
 | 1.2 | The Project, Step 1 | [Exercise 1.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.2/the_project) |
 | 1.3 | Log Output — Declarative Approach | [Exercise 1.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.3/log_output) |
 | 1.4 | The Project, Step 2 | [Exercise 1.4](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.4/the_project) |
+| 1.5 | The Project, Step 3 | [Exercise 1.5](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.5/the_project) |
 
 ## Technical Documentation
 

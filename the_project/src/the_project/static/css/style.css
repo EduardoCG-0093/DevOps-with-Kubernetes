@@ -1,0 +1,63 @@
+:root {
+  color-scheme: dark;
+  --green: #76f6b2;
+  --line: #26363c;
+  --muted: #a5b6be;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #080e13; color: #edf5f6; font: 16px/1.5 system-ui, sans-serif }
+header { border-bottom: 1px solid var(--line); background: #0c1319 }
+nav, main { width: min(92%, 900px); margin: auto }
+nav, .heading, label, footer { display: flex; align-items: center; gap: 14px }
+nav { height: 72px; color: var(--muted); font: 14px var(--mono) }
+strong { color: white; font: 700 21px system-ui; letter-spacing: -.8px }
+.divider { color: #57707b }
+a, button { margin-left: auto; color: var(--green); font: 14px var(--mono); text-decoration: none }
+a:hover, button:hover { text-decoration: underline }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 56px 0 42px }
+.intro { max-width: 60% }
+small, aside, b { font: bold 12px var(--mono); letter-spacing: 1.4px }
+small, h1 span, output, aside span { color: var(--green) }
+h1 { margin: 12px 0; font: bold clamp(36px, 5vw, 64px)/1.1 var(--mono); letter-spacing: -.07em }
+p { color: var(--muted); margin: 0; max-width: 420px; font-size: 17px }
+.radar {
+  position: absolute; z-index: -1; right: 4%; top: 50%; transform: translateY(-50%);
+  width: 244px; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 28px,#72fbbc45 29px,transparent 30px),
+    linear-gradient(90deg,transparent 49.7%,#76f6b245 50%,transparent 50.3%),
+    linear-gradient(transparent 49.7%,#76f6b245 50%,transparent 50.3%),
+    conic-gradient(from 55deg,transparent 72%,#51ec9c55 99.5%,#76f6b2 100%);
+}
+.radar i { position:absolute; left:65%; top:33%; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px #76f6b2, -82px 76px #51cb94, 18px 73px #65b999 }
+.panel { background: #101920; border: 1px solid #30434a; border-radius: 14px; overflow: hidden }
+.heading, label, footer { padding: 21px 28px; justify-content: space-between }
+h2 { font-size: 20px; letter-spacing: -.5px; margin: 0 }
+output, code, footer { font: 14px/1.55 var(--mono) }
+progress { display: block; background: var(--line); width: 100%; height: 3px; border: none; accent-color: var(--green) }
+progress::-webkit-progress-bar { background: var(--line) }
+progress::-webkit-progress-value { background: var(--green) }
+label { border-bottom: 1px solid var(--line); font-weight: 600; cursor: pointer }
+label:hover { background: #16232c }
+input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); cursor: pointer; flex: none }
+input:checked + span { color: var(--green) }
+label span { flex: 1; min-width: 0 }
+code { display: block; color: var(--muted); margin-top: 5px; overflow-wrap: anywhere }
+b { color: #9dcfff; font-size: 11px; border: 1px solid #30475a; padding: 5px 9px; border-radius: 5px }
+footer { padding-block: 15px; color: var(--muted); font-size: 12px }
+button { background: transparent; border: 1px solid #38554d; border-radius: 6px; cursor: pointer; padding: 8px 14px }
+aside { margin: 24px 0; color: #849ba7; font-size: 11px; text-align: center }
+@media (max-width: 740px) {
+  .hero { padding: 36px 0 26px }
+  .intro { max-width: 100% }
+  .radar { opacity: .24; right: -110px }
+  nav { gap: 8px; height: 60px }
+  strong { font-size: 18px }
+  nav, a, code, output { font-size: 12px }
+  .heading, label, footer { padding: 16px 14px; gap: 10px }
+  b { display: none }
+  h2 { font-size: 17px }
+  label { align-items: start }
+  input { margin-top: 3px }
+  aside { font-size: 10px; letter-spacing: .6px }
+}

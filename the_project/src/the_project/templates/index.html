@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel | Todo App</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <nav aria-label="Project">
+      <img width="29" height="32" alt="" src="{{ url_for('static', filename='images/favicon.svg') }}">
+      <strong>Sentinel</strong><span class="divider">/</span> Todo App
+      <a href="https://github.com/EduardoCG-0093/DevOps-with-Kubernetes">Repository ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="radar" aria-hidden="true"><i></i></div>
+      <div class="intro">
+        <small>NETWORKING LAB &nbsp; / &nbsp; 01.05</small>
+        <h1 id="title">Task console<span>_</span></h1>
+        <p>Verify the connection from your browser to the Kubernetes pod.</p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="checklist">
+      <div class="heading">
+        <h2 id="checklist">Access checklist</h2>
+        <output aria-live="polite"></output>
+      </div>
+      <progress aria-label="Tasks completed" value="0" max="3"></progress>
+      <form autocomplete="off">
+        <label>
+          <input type="checkbox">
+          <span>Start port forwarding<code>kubectl port-forward --address 127.0.0.1 deployment/todo-app 3003:8080</code></span>
+          <b>TCP</b>
+        </label>
+        <label>
+          <input type="checkbox">
+          <span>Check the root endpoint<code>curl -i http://127.0.0.1:3003/</code></span>
+          <b>HTTP</b>
+        </label>
+        <label>
+          <input type="checkbox">
+          <span>Find the GET request in Flask logs<code>kubectl logs deployment/todo-app --tail=15</code></span>
+          <b>LOGS</b>
+        </label>
+        <footer>
+          <span>Manual checks · Changes last until reload.</span>
+          <button type="reset">Reset</button>
+        </footer>
+      </form>
+    </section>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.5</aside>
+  </main>
+  <script>
+    const form = document.querySelector('form');
+    const progress = document.querySelector('progress');
+    function updateProgress() {
+      const done = form.querySelectorAll(':checked').length;
+      progress.value = done;
+      document.querySelector('output').textContent = done + ' / ' + progress.max + ' complete';
+    }
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('reset', () => requestAnimationFrame(updateProgress));
+    updateProgress();
+  </script>
+</body>
+</html>

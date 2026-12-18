@@ -346,3 +346,208 @@ was investigated and resolved.
 ### Status
 
 Exercise 1.4 — Completed.
+
+## Exercise 1.5 — The Project, Step 3
+
+### Objectives
+
+- Implement an HTML response for HTTP GET requests to `/`.
+- Serve static resources through Flask.
+- Deploy an updated application image to Kubernetes.
+- Access the application using kubectl port-forward.
+- Validate HTTP connectivity from outside the cluster.
+
+### Application Overview
+
+Sentinel is a lightweight web interface developed as the
+foundation of the Todo application.
+
+The current implementation provides an interactive checklist
+for validating Kubernetes connectivity and application access.
+
+The checklist operates entirely in the browser and resets
+when the page is refreshed. Persistent storage will be
+introduced in future exercises.
+
+### Application Preview
+
+![Sentinel Todo App accessed through Kubernetes port forwarding](../docs/screenshots/exercise-1.5-sentinel.png)
+
+### Application Structure
+
+```text
+src/the_project/
+├── __init__.py
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── images/
+│       └── favicon.svg
+└── templates/
+    └── index.html
+```
+
+### HTTP Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Main application interface |
+| GET | `/static/css/style.css` | Application stylesheet |
+| GET | `/static/images/favicon.svg` | SVG favicon |
+| GET | `/favicon.ico` | Browser favicon endpoint |
+
+### Container Image
+
+Build the application image from the `the_project` directory.
+
+```bash
+docker build \
+    --label org.opencontainers.image.version=1.5 \
+    --label org.opencontainers.image.title="Sentinel Todo App" \
+    --label org.opencontainers.image.source="https://github.com/EduardoCG-0093/DevOps-with-Kubernetes" \
+    -t todo-app:1.5 .
+```
+
+Import the image into the local k3d cluster.
+
+```bash
+k3d image import todo-app:1.5 -c k3s-default
+```
+
+### Kubernetes Deployment
+
+The Deployment manifest was updated to reference `todo-app:1.5`.
+
+Validate the manifest against the Kubernetes API server.
+
+```bash
+kubectl apply --dry-run=server -f manifests/deployment.yaml
+```
+
+Review and apply the configuration changes.
+
+```bash
+kubectl diff -f manifests/deployment.yaml
+
+kubectl apply -f manifests/deployment.yaml
+
+kubectl rollout status deployment/todo-app
+```
+
+Verify the deployed application.
+
+```bash
+kubectl get pods -l app=todo-app -o wide
+
+kubectl rollout history deployment/todo-app
+
+kubectl logs deployment/todo-app --tail=15
+```
+
+### Kubernetes Port Forwarding
+
+A temporary TCP connection was established between the local
+environment and the application running inside the Kubernetes Pod.
+
+```bash
+kubectl port-forward \
+    --address 127.0.0.1 \
+    deployment/todo-app \
+    3003:8080
+```
+
+| Parameter | Value |
+|---|---|
+| Local address | 127.0.0.1 |
+| Local port | 3003 |
+| Container port | 8080 |
+| Protocol | TCP |
+| Application protocol | HTTP |
+
+Access the application through a web browser.
+
+[http://localhost:3003](http://localhost:3003)
+
+The port-forward session must remain active while accessing
+the application.
+
+### HTTP Validation
+
+Verify the application endpoint and static resources.
+
+```bash
+curl -i http://127.0.0.1:3003/
+
+curl -I http://127.0.0.1:3003/static/css/style.css
+
+curl -I http://127.0.0.1:3003/favicon.ico
+```
+
+Verify the local listening socket.
+
+```bash
+ss -lntp 'sport = :3003'
+```
+
+Inspect incoming HTTP requests.
+
+```bash
+kubectl logs deployment/todo-app --tail=20
+```
+
+### Connectivity and Availability Test
+
+The port-forward session was intentionally terminated to
+observe the relationship between application availability
+and network accessibility.
+
+| Verification | Active port-forward | Stopped port-forward |
+|---|---|---|
+| HTTP connection on localhost:3003 | 200 OK | Connection failed |
+| Local port 3003 | Listening | Closed |
+| Pod status | Running | Running |
+| Ready containers | 1/1 | 1/1 |
+| Container restarts | 0 | 0 |
+
+The application remained running inside the cluster after
+the local forwarding session was terminated.
+
+### Validation Results
+
+| Test | Result |
+|---|---|
+| Container image build | Passed |
+| Image import into all three nodes | Passed |
+| Declarative deployment | Passed |
+| Rolling update | Passed |
+| HTTP GET request | 200 OK |
+| HTML rendering | Passed |
+| CSS delivery | 200 OK |
+| Favicon delivery | 200 OK |
+| Browser connectivity | Passed |
+| Local port binding | Passed |
+| Configuration drift check | Passed |
+
+### Security Considerations
+
+- Port forwarding is restricted to the IPv4 loopback interface.
+- The application container runs as a non-root user.
+- No Kubernetes Service or Ingress has been configured.
+- Port forwarding is used exclusively for development and testing.
+
+### Related Documentation
+
+- [Container Runtimes and Image Distribution](../docs/architecture/container-runtimes.md)
+
+### Key Learning Outcomes
+
+- Kubernetes port forwarding.
+- Application accessibility and service availability.
+- HTTP request and response inspection.
+- TCP socket inspection using ss.
+- Static resource delivery through Flask.
+- Container image distribution across Kubernetes nodes.
+
+### Status
+
+Exercise 1.5 — Completed.
