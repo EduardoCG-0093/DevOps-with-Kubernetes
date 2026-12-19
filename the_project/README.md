@@ -551,3 +551,65 @@ the local forwarding session was terminated.
 ### Status
 
 Exercise 1.5 — Completed.
+
+## Exercise 1.6 — The Project, Step 4
+
+Sentinel now serves HTTP through a [NodePort Service](manifests/service.yaml).
+The application still uses `todo-app:1.5`. This exercise changes how clients
+reach the existing Deployment. Access stays available after the terminal
+closes while the cluster and application are running.
+
+### Reproduce the deployment
+
+Run the commands from `the_project/` at Git tag `1.6`. The lab uses Docker
+Engine in Debian on WSL2, k3d 5.9.0 and a cluster named `dwk`.
+
+For a fresh lab, create the cluster once. Skip this block if `dwk` already
+exists with these port mappings. The API and application ports bind to
+IPv4 loopback. Port 8081 is reserved for a later Ingress exercise.
+
+```bash
+k3d cluster create dwk \
+    --servers 1 --agents 2 \
+    --image rancher/k3s:v1.35.5-k3s1 \
+    --api-port 127.0.0.1:6444 \
+    --port "127.0.0.1:8081:80@loadbalancer" \
+    --port "127.0.0.1:8082:30080@agent:0" \
+    --wait --timeout 180s
+```
+
+Build and import the image if it is missing from the nodes.
+
+```bash
+docker build -t todo-app:1.5 .
+k3d image import todo-app:1.5 -c dwk
+```
+
+Apply both manifests and inspect the Service destinations.
+
+```bash
+kubectl --context k3d-dwk -n default apply -f manifests/
+kubectl --context k3d-dwk -n default rollout status deployment/todo-app --timeout=120s
+kubectl --context k3d-dwk -n default get service todo-app-svc
+kubectl --context k3d-dwk -n default get endpointslices \
+    -l kubernetes.io/service-name=todo-app-svc -o wide
+```
+
+### Verify access
+
+Open [Sentinel](http://127.0.0.1:8082/) in a browser or check the page title.
+
+```bash
+curl -fsS --max-time 5 http://127.0.0.1:8082/ | grep -F '<title>Sentinel | Todo App</title>'
+```
+
+| Entry point | How it reaches Sentinel |
+|---|---|
+| Host `127.0.0.1:8082` | Docker publishes port 30080 on the k3d proxy. NGINX forwards TCP to agent 0 on port 30080. |
+| Node `<node-ip>:30080` | The NodePort can route to a ready Pod on any node under the Cluster traffic policy. |
+| Same namespace `http://todo-app-svc:80/` | Cluster DNS resolves the Service name to its ClusterIP. |
+| Pod destination | The Service selects `app=todo-app` and forwards to Flask on TCP 8080. |
+
+The default configuration requests one replica. A temporary three-replica
+test recorded 103 successful HTTP responses during a Pod replacement.
+See the [test procedure, measurements and limitations](../docs/evidence/exercise-1.6/README.md).
