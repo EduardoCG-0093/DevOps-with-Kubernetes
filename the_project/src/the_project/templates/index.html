@@ -19,9 +19,9 @@
     <section class="hero" aria-labelledby="title">
       <div class="radar" aria-hidden="true"><i></i></div>
       <div class="intro">
-        <small>NETWORKING LAB &nbsp; / &nbsp; 01.05</small>
+        <small>NETWORKING LAB &nbsp; / &nbsp; {{ lab_number }}</small>
         <h1 id="title">Task console<span>_</span></h1>
-        <p>Verify the connection from your browser to the Kubernetes pod.</p>
+        <p>{{ description }}</p>
       </div>
     </section>
     <section class="panel" aria-labelledby="checklist">
@@ -33,17 +33,17 @@
       <form autocomplete="off">
         <label>
           <input type="checkbox">
-          <span>Start port forwarding<code>kubectl port-forward --address 127.0.0.1 deployment/todo-app 3003:8080</code></span>
-          <b>TCP</b>
+          <span>{{ action }}<code>{{ command }}</code></span>
+          <b>{{ badge }}</b>
         </label>
         <label>
           <input type="checkbox">
-          <span>Check the root endpoint<code>curl -i http://127.0.0.1:3003/</code></span>
+          <span>Check the HTTP endpoint<code>{{ curl_command }}</code></span>
           <b>HTTP</b>
         </label>
         <label>
           <input type="checkbox">
-          <span>Find the GET request in Flask logs<code>kubectl logs deployment/todo-app --tail=15</code></span>
+          <span>Find the GET request in Flask logs<code>{{ log_command }}</code></span>
           <b>LOGS</b>
         </label>
         <footer>
@@ -52,7 +52,7 @@
         </footer>
       </form>
     </section>
-    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.5</aside>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE {{ version }}</aside>
   </main>
   <script>
     const form = document.querySelector('form');

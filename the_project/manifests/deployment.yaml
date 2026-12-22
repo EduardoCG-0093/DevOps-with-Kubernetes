@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.5 - Serve Sentinel UI at GET / with todo-app:1.5"
+    kubernetes.io/change-cause: "Exercise 1.8 - Configure Sentinel for Ingress access"
 spec:
   replicas: 1
   selector:
@@ -16,12 +16,20 @@ spec:
     spec:
       containers:
         - name: todo-app
-          image: todo-app:1.5
+          image: todo-app:1.8
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
           env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: EXERCISE_VERSION
+              value: "1.8"
+            - name: ACCESS_METHOD
+              value: "ingress"
+            - name: PUBLIC_URL
+              value: "http://127.0.0.1:8081/"
             - name: PORT
               value: "8080"
