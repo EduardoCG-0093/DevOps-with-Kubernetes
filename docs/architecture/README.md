@@ -9,6 +9,7 @@ Kubernetes laboratory.
 | Topic | Description |
 |---|---|
 | [Container Runtimes and Image Distribution](container-runtimes.md) | Docker Engine, containerd, runc, image distribution, and workload execution in k3d. |
+| [Kubernetes Networking](kubernetes-networking.md) | Port forwarding, NodePort, Service DNS, EndpointSlices and Traefik routing. |
 
 ## Scope
 

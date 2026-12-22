@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: log-output
+  annotations:
+    kubernetes.io/change-cause: "Exercise 1.7 - Add HTTP status endpoint to Log Output"
 spec:
   replicas: 1
   selector:
@@ -14,5 +16,14 @@ spec:
     spec:
       containers:
         - name: log-output
-          image: log-output:1.1
+          image: log-output:1.7
           imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: PORT
+              value: "8080"

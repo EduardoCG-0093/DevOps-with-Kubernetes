@@ -240,3 +240,49 @@ The deployment remains configured with one replica using the original `log-outpu
 No application source code changes or container image rebuilds were required.
 
 Exercise 1.3 — Completed.
+
+## Exercise 1.7 — External access with Ingress
+
+The [Python server](main.py) creates a UUID once per process. A background
+thread prints it every five seconds. Each GET / computes a fresh UTC
+timestamp and returns it with that same UUID as plain text. The response
+sets Cache-Control to no-store. Restarting the process generates a new UUID.
+
+### Reproduce the deployment
+
+Run from the repository root with the [dwk cluster](../docs/architecture/kubernetes-networking.md)
+running and Traefik installed. The [Deployment](manifests/deployment.yaml)
+uses one replica. The [ClusterIP Service](manifests/service.yaml) exposes
+port 80 and targets the named HTTP port on 8080. The
+[Ingress](manifests/ingress.yaml) routes the root prefix to that Service.
+
+```bash
+docker build -t log-output:1.7 ./log_output
+k3d image import log-output:1.7 -c dwk
+kubectl --context k3d-dwk -n default apply -f log_output/manifests/
+kubectl --context k3d-dwk -n default rollout status deployment/log-output --timeout=120s
+kubectl --context k3d-dwk -n default get ingress,svc
+curl -i --max-time 5 http://127.0.0.1:8081/
+kubectl --context k3d-dwk -n default logs deployment/log-output --tail=10
+```
+
+### Browser validation
+
+Open [Log Output](http://127.0.0.1:8081/) and refresh the page.
+Compare the UUID with the periodic log entries from the same process.
+The timestamps can differ because requests and log writes run independently.
+
+![Log Output in the browser](../docs/screenshots/exercise-1.7-log-output.png)
+
+### Observed results
+
+| Check | Result |
+|---|---|
+| GET / through Traefik | HTTP 200, text/plain |
+| UUID in HTTP response and periodic logs | 228cac71-5f3b-43ca-86ef-2e8d74b7d440 |
+| Internal request from Todo to log-output-svc | Same UUID |
+| GET /unknown, /api/status and /favicon.ico | HTTP 404 |
+| Existing Todo NodePort on localhost port 8082 | HTTP 200 |
+
+The [networking guide](../docs/architecture/kubernetes-networking.md)
+explains how to trace the two different 404 responses.
