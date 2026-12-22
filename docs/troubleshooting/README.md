@@ -20,6 +20,7 @@ and lessons learned throughout the course.
 | ID | Incident | Component | Status |
 |---|---|---|---|
 | 001 | [K3s agent network initialization failure](001-k3s-agent-network-failure.md) | K3s / Docker / WSL2 | Recovered |
+| 002 | [Stale HTTP checks after Ingress migration](002-ingress-health-checks.md) | Bash / Traefik / Service DNS | Resolved |
 
 ## Objectives
 

@@ -52,6 +52,7 @@ and practical exercises.
 | 1.5 | The Project, Step 3 | [Exercise 1.5](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.5/the_project) |
 | 1.6 | The Project, Step 4 | [Exercise 1.6](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.6/the_project) |
 | 1.7 | Log Output — External Access with Ingress | [Exercise 1.7](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.7/log_output) |
+| 1.8 | The Project, Step 5 — Ingress | [Exercise 1.8](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.8/the_project) |
 
 ## Technical Documentation
 

@@ -1,0 +1,3 @@
+POD                           UID                                    IP           NODE              RESTARTS
+log-output-5cc6599c48-7xnfg   55a04b27-5e51-4e61-94e4-e89ab405d3b7   10.42.2.10   k3d-dwk-agent-0   0
+todo-app-56ff7f45bc-nltwm     3285f7a4-abaa-4802-91c4-012e6adcfe56   10.42.2.11   k3d-dwk-agent-0   2

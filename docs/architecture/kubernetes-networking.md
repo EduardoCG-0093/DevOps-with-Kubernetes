@@ -131,3 +131,20 @@ This lab tested HTTP. A path-only rule supplies no domain for certificate
 selection. HTTPS and certificate selection using TLS SNI remain untested.
 
 [Container runtimes](container-runtimes.md) · [Debugging guide](../troubleshooting/debugging-guide.md)
+
+## Exercise 1.8 — Sentinel takes the root route
+
+The earlier table records historical configurations. At tag 1.8 the
+[Todo Ingress](../../the_project/manifests/ingress.yaml) owns the hostless
+root prefix. Reapplying the entire Log Output manifests directory would
+restore a competing rule. Apply only its Deployment and Service here.
+
+| Client | Address | Expected result |
+|---|---|---|
+| Browser | http://127.0.0.1:8081/ | Sentinel through Traefik |
+| Same-namespace Pod | http://todo-app-svc/ | Sentinel through ClusterIP |
+| Same-namespace Pod | http://log-output-svc/ | Timestamp and UUID |
+| Host | 127.0.0.1 port 8082 | Docker still publishes the port, but Todo no longer uses NodePort 30080 |
+
+The [measurements](../evidence/exercise-1.8/README.md) distinguish the
+routing change from the later application rollout.

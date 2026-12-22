@@ -613,3 +613,42 @@ curl -fsS --max-time 5 http://127.0.0.1:8082/ | grep -F '<title>Sentinel | Todo 
 The default configuration requests one replica. A temporary three-replica
 test recorded 103 successful HTTP responses during a Pod replacement.
 See the [test procedure, measurements and limitations](../docs/evidence/exercise-1.6/README.md).
+
+## Exercise 1.8 — The Project, Step 5
+
+Sentinel now serves [the root page](http://127.0.0.1:8081/) through
+Traefik. The [Ingress](manifests/ingress.yaml) sends requests to
+[todo-app-svc](manifests/service.yaml) on port 80. The Service resolves
+the named target port http to port 8080 on the Todo Pod.
+
+### Reproduce on the dwk cluster
+
+Run from the repository root. The [lab setup](../docs/architecture/kubernetes-networking.md)
+publishes port 8081 on loopback. In this exercise Sentinel owns the root
+prefix. On a lab upgraded from 1.7, remove only the old Log Output Ingress.
+Keep the Log Output Deployment and ClusterIP Service running.
+
+```bash
+docker build -t todo-app:1.8 ./the_project
+k3d image import todo-app:1.8 -c dwk
+kubectl --context k3d-dwk -n default delete ingress log-output-ingress --ignore-not-found
+kubectl --context k3d-dwk -n default apply -f the_project/manifests/
+kubectl --context k3d-dwk -n default rollout status deployment/todo-app --timeout=120s
+bash scripts/cluster-health.sh --todo
+```
+
+The [Deployment](manifests/deployment.yaml) configures the Flask listener
+with HOST and PORT. EXERCISE_VERSION, ACCESS_METHOD and PUBLIC_URL
+control the instructions on the page. Changing those labels alone does
+not reconfigure Kubernetes routing.
+
+### Validation
+
+The initial routing change preserved both Pod UIDs and the Todo Service
+IP. Updating the image later replaced the Todo Pod. During a controlled
+rollback and recovery, 563 of 564 samples returned the expected application.
+One request returned HTTP 502.
+
+- [Browser screenshot](../docs/screenshots/exercise-1.8-sentinel-ingress.png)
+- [Measurements and reproducible analysis](../docs/evidence/exercise-1.8/README.md)
+- [Incident 002 and corrected checks](../docs/troubleshooting/002-ingress-health-checks.md)

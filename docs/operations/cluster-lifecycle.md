@@ -9,8 +9,8 @@ The API address is https://127.0.0.1:6444. Run the examples from the repository 
 |---|---|
 | `bash scripts/cluster-start.sh` | Starts a stopped dwk cluster, selects k3d-dwk as the current context, waits for three named nodes and both rollouts, then runs health checks. |
 | `bash scripts/cluster-health.sh` | Reads the lab state using the explicit k3d-dwk context without changing the current context. |
-| `bash scripts/cluster-health.sh --todo` | Adds a GET to http://127.0.0.1:8082/ for the exercise 1.6 NodePort. |
-| `bash scripts/cluster-health.sh --log-output` | Adds a GET to http://127.0.0.1:8081/ after exercise 1.7 configures the root path. |
+| `bash scripts/cluster-health.sh --todo` | Checks HTTP 200 and the Sentinel title at http://127.0.0.1:8081/ through Traefik. |
+| `bash scripts/cluster-health.sh --log-output` | Queries http://log-output-svc/ from the Todo Pod and checks HTTP 200, plain text and timestamp/UUID format. |
 | `bash scripts/cluster-stop.sh` | Stops dwk and checks the four containers. Keeps k3s-default, Docker and WSL untouched. |
 
 ## Interpreting the checks
@@ -18,9 +18,9 @@ The API address is https://127.0.0.1:6444. Run the examples from the repository 
 The health command checks the four Docker container states, API readiness,
 node readiness and the Available condition on each course Deployment.
 Pod listings and restart counts are diagnostic output. An old restart count
-alone does not fail the check. HTTP probes require status 200 and do not
-validate the response body. Update the optional URLs as later exercises
-change routing.
+alone does not fail the check. The optional probes check application identity.
+The internal probe requires kubectl exec access and Python in the Todo Pod.
+Recheck both paths after every routing change. See [Incident 002](../troubleshooting/002-ingress-health-checks.md).
 
 A successful command exits with zero. A failed check or command returns a
 nonzero status. If startup is partial, inspect the lab before taking action.
