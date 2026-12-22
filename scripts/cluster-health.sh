@@ -29,15 +29,54 @@ echo
 for app in log-output todo-app; do
     "${k[@]}" -n default wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
 done
-case ${1:-} in
-    --todo) url=http://127.0.0.1:8082/ ;;
-    --log-output) url=http://127.0.0.1:8081/ ;;
-    *) url= ;;
-esac
-if [[ -n $url ]]; then
-    code=$(curl --noproxy '*' -sS --max-time 5 -o /dev/null -w '%{http_code}' "$url") || failed=1
+
+check_todo() {
+    local url=http://127.0.0.1:8081/ result code body
+    if ! result=$(curl --noproxy '*' -sS --max-time 5 -w '\n%{http_code}' "$url"); then
+        echo "Sentinel transport failure at $url" >&2
+        return 1
+    fi
+    code=${result##*$'\n'}
+    body=${result%$'\n'*}
     echo "$url HTTP $code"
-    if [[ $code != 200 ]]; then failed=1; fi
-fi
+    [[ $code == 200 ]] || return 1
+    if [[ $body != *'<title>Sentinel | Todo App</title>'* ]]; then
+        echo "Unexpected page. Sentinel title missing." >&2
+        return 1
+    fi
+    echo "Sentinel title verified."
+}
+
+check_log_output() {
+    # Probe the internal Service from the Todo Pod in the same namespace.
+    "${k[@]}" -n default exec -i deployment/todo-app -- python - <<'PY'
+import re
+from http.client import HTTPConnection, HTTPException
+
+conn = HTTPConnection("log-output-svc", 80, timeout=5)
+try:
+    conn.request("GET", "/")
+    response = conn.getresponse()
+    print(f"http://log-output-svc/ HTTP {response.status}")
+    if response.status != 200:
+        raise SystemExit(1)
+    if response.headers.get_content_type() != "text/plain":
+        raise SystemExit("Expected plain text from Log Output.")
+    pattern = (rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z: "
+               rb"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
+    if not re.fullmatch(pattern, response.read(1024).strip(), re.I):
+        raise SystemExit("Unexpected Log Output timestamp or UUID format.")
+    print("Log Output timestamp and UUID format verified.")
+except (OSError, HTTPException) as error:
+    raise SystemExit(f"Internal Service request failed: {error}")
+finally:
+    conn.close()
+PY
+}
+
+case ${1:-} in
+    --todo) check_todo || failed=1 ;;
+    --log-output) check_log_output || failed=1 ;;
+esac
 if (( failed )); then echo "One or more checks failed." >&2; exit 1; fi
 echo "Requested checks passed."
