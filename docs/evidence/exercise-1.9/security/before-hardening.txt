@@ -1,0 +1,46 @@
+=== Container Security Baseline ===
+
+=== log-output ===
+uid=10001 gid=0(root) groups=0(root)
+Name:	python
+Pid:	1
+Uid:	10001	10001	10001	10001
+Gid:	0	0	0	0
+Groups:	0
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+
+=== todo-app ===
+uid=10001 gid=0(root) groups=0(root)
+Name:	the-project
+Pid:	1
+Uid:	10001	10001	10001	10001
+Gid:	0	0	0	0
+Groups:	0
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+
+=== ping-pong ===
+uid=10001 gid=0(root) groups=0(root)
+Name:	python
+Pid:	1
+Uid:	10001	10001	10001	10001
+Gid:	0	0	0	0
+Groups:	0
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
