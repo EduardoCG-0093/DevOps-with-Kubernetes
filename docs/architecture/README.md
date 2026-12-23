@@ -20,3 +20,7 @@ Kubernetes laboratory.
 
 This documentation evolves alongside the laboratory as new
 Kubernetes concepts and infrastructure components are introduced.
+
+## Shared storage
+
+[Kubernetes storage](kubernetes-storage.md) covers emptyDir and the Log Output Pod.

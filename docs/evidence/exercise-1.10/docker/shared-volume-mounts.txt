@@ -1,0 +1,19 @@
+=== Docker Shared Storage Configuration ===
+
+=== log-writer-test ===
+Image: log-writer:1.10
+Type: volume
+Volume: dwk-110-logs-1798001335
+Destination: /data
+Read-write: true
+uid=10001 gid=10001 groups=10001
+Device: 2096 | Inode: 201138 | Permissions: 644 | UID: 10001 | GID: 10001
+
+=== log-reader-test ===
+Image: log-reader:1.10
+Type: volume
+Volume: dwk-110-logs-1798001335
+Destination: /data
+Read-write: false
+uid=10001 gid=10001 groups=10001
+Device: 2096 | Inode: 201138 | Permissions: 644 | UID: 10001 | GID: 10001

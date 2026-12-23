@@ -1,0 +1,32 @@
+=== Current Deployment ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES           SELECTOR
+log-output   1/1     1            1           4d4h   log-output   log-output:1.7   app=log-output
+
+=== ReplicaSets ===
+NAME                    DESIRED   CURRENT   READY   AGE
+log-output-54dc59b7f9   0         0         0       4d4h
+log-output-5cc6599c48   1         1         1       24h
+
+=== Pods ===
+NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-5cc6599c48-7xnfg   1/1     Running   0          22h   10.42.2.10   k3d-dwk-agent-0   <none>           <none>
+
+=== Container Images ===
+log-output -> log-output:1.7
+
+=== Pod Volumes ===
+kube-api-access-84vzd
+
+=== Service ===
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+log-output-svc   ClusterIP   10.43.193.250   <none>        80/TCP    23h   app=log-output
+
+=== Ingress ===
+NAME                 CLASS     HOSTS   ADDRESS                            PORTS   AGE
+log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      3h
+
+=== Deployment History ===
+deployment.apps/log-output
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Exercise 1.7 - Add HTTP status endpoint to Log Output

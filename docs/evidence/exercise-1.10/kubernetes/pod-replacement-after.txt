@@ -1,0 +1,32 @@
+=== Post-Replacement State ===
+Pod: log-output-699fb98d46-kf24p
+Pod UID: 1830e287-3468-45ab-aeb9-801825970710
+Pod IP: 10.42.2.15
+Node: k3d-dwk-agent-0
+
+=== Storage Identity ===
+Device: 2096 | Inode: 201335
+
+=== Service Identity ===
+Service UID: 36c4f259-3029-4861-b7dd-1c7594784b8e
+ClusterIP: 10.43.193.250
+
+=== Captured Record Count ===
+21
+
+=== Captured UUID Distribution ===
+     21 dc80c1ed-5e1d-4327-a878-0531f5f8b5c2
+
+=== First Five Records ===
+2026-12-23T06:24:22.693Z: dc80c1ed-5e1d-4327-a878-0531f5f8b5c2
+2026-12-23T06:24:27.694Z: dc80c1ed-5e1d-4327-a878-0531f5f8b5c2
+2026-12-23T06:24:32.694Z: dc80c1ed-5e1d-4327-a878-0531f5f8b5c2
+2026-12-23T06:24:37.694Z: dc80c1ed-5e1d-4327-a878-0531f5f8b5c2
+2026-12-23T06:24:42.695Z: dc80c1ed-5e1d-4327-a878-0531f5f8b5c2
+
+=== Deployment History ===
+deployment.apps/log-output
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Exercise 1.7 - Add HTTP status endpoint to Log Output
+3         Exercise 1.10 - Share log records between Writer and Reader using emptyDir

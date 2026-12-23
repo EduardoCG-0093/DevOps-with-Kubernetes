@@ -1,0 +1,47 @@
+=== Experiment 12A - Reader Restart ===
+
+=== Pod Identity ===
+Name: log-output-699fb98d46-48242
+UID: 2afd0c83-9f1d-4ab2-a449-210e077e3c8a
+IP: 10.42.0.18
+Node: k3d-dwk-server-0
+
+=== Container Identity ===
+log-reader
+containerd://71ea0d712caf3ef06cc972e8564c307c9187b09e3e7c381b89ef43a3bf89c783
+Restarts: 1
+
+log-writer
+containerd://c791cb262badde5bec46385b56a71fb734d88362a15aa45a4ba14e065a99191d
+Restarts: 0
+
+=== Previous Reader State ===
+{
+    "terminated": {
+        "containerID": "containerd://d21962e154923f0fde6099d89e0563e08a516e493323b4b0f03ce4849b25f628",
+        "exitCode": 0,
+        "finishedAt": "2026-12-23T05:40:36Z",
+        "reason": "Completed",
+        "startedAt": "2026-12-23T05:29:31Z"
+    }
+}
+
+=== Current Reader State ===
+{
+    "running": {
+        "startedAt": "2026-12-23T05:40:37Z"
+    }
+}
+
+=== Storage Identity ===
+Device: 2096 | Inode: 201302
+
+=== Record Counts ===
+Before: 128
+After: 202
+
+=== UUID Distribution ===
+    202 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+
+=== Content Integrity ===
+PASS: All previous records preserved.

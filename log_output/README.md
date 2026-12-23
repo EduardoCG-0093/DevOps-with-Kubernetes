@@ -293,3 +293,37 @@ The [Ingress](manifests/ingress.yaml) now sends the exact path `/pingpong`
 to Ping Pong. Log Output still serves `/` on port 8081. Both Services are
 in the default namespace. Follow the [combined deployment instructions](../ping_pong/README.md)
 to install both applications and check the counter.
+
+## Exercise 1.10 — Even more services
+
+The [Deployment](manifests/deployment.yaml) runs one Pod with two containers.
+The [Writer](writer/main.py) generates a UUID at startup and appends a UTC timestamp
+and that UUID to `/data/output.log` every five seconds. The [Reader](reader/main.py)
+mounts the same `emptyDir` read-only. Each GET request to `/` returns the complete
+file as plain text. A missing or empty file produces HTTP 503 during startup.
+
+### Run from the repository root
+
+Use the existing k3d cluster `dwk` with Traefik mapped to 127.0.0.1:8081.
+The shared Ingress also references the [Ping Pong Service](../ping_pong/manifests/service.yaml)
+from exercise 1.9.
+
+```bash
+docker build -t log-writer:1.10 log_output/writer
+docker build -t log-reader:1.10 log_output/reader
+k3d image import log-writer:1.10 log-reader:1.10 -c dwk
+kubectl --context k3d-dwk -n default apply -f log_output/manifests/
+kubectl --context k3d-dwk -n default rollout status deployment/log-output --timeout=120s
+kubectl --context k3d-dwk -n default get pods -l app=log-output
+kubectl --context k3d-dwk -n default logs deployment/log-output -c log-writer --tail=5
+kubectl --context k3d-dwk -n default logs deployment/log-output -c log-reader --tail=5
+curl -fsS http://127.0.0.1:8081/
+```
+
+Expect one Pod with two ready containers. Refresh after five seconds to see
+additional lines. An individual Writer restart changes its UUID while retaining
+earlier lines. A replacement Pod starts with a fresh volume.
+
+![Log Output through Ingress](../docs/screenshots/exercise-1.10-log-output-emptydir.png)
+
+[Storage design](../docs/architecture/kubernetes-storage.md) · [Validation and replacement results](../docs/evidence/exercise-1.10/README.md)

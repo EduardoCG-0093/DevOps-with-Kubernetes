@@ -1,0 +1,20 @@
+=== Writer Restart Availability ===
+Timezone: UTC-06:00
+Endpoint: http://127.0.0.1:8081/
+
+Total requests: 120
+Successful requests: 116
+Failed requests: 4
+Success rate: 96.67%
+Failure rate: 3.33%
+Average latency: 3.550 ms
+Minimum latency: 2.579 ms
+Maximum latency: 5.927 ms
+
+=== HTTP Status Distribution ===
+HTTP 200: 116
+HTTP 503: 4
+
+=== Observed Failure Window ===
+First failure: 23:56:35.393
+Last failure: 23:56:36.950

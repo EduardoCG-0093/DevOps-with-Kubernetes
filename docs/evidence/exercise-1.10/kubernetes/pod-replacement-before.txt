@@ -1,0 +1,22 @@
+=== Pre-Replacement State ===
+Pod: log-output-699fb98d46-48242
+Pod UID: 2afd0c83-9f1d-4ab2-a449-210e077e3c8a
+Pod IP: 10.42.0.18
+Node: k3d-dwk-server-0
+Device/Inode: 2096:201302
+Service UID: 36c4f259-3029-4861-b7dd-1c7594784b8e
+ClusterIP: 10.43.193.250
+
+=== Record Count ===
+461
+
+=== UUID Distribution ===
+    325 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+    136 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+
+=== Last Five Records ===
+2026-12-23T06:07:30.507Z: 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+2026-12-23T06:07:35.507Z: 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+2026-12-23T06:07:40.508Z: 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+2026-12-23T06:07:45.508Z: 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+2026-12-23T06:07:50.508Z: 4fdc0959-bb16-4585-bb2b-14d3b3176f03

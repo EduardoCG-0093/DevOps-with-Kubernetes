@@ -51,3 +51,15 @@ in this WSL environment could not resolve `sentinel.localhost`.
 ```bash
 curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS http://sentinel.localhost:8081/
 ```
+
+## Exercise 1.10 — Health checks
+
+Run `bash scripts/cluster-health.sh --all` after startup. The Log Output check
+uses the Todo Pod to validate complete records from the internal Service.
+Multiple Writer UUIDs are valid. The Ping Pong TCP check uses the Reader and
+leaves the request counter unchanged. Check external routing separately with
+`curl -fsS http://127.0.0.1:8081/`.
+
+Run `python3 scripts/emptydir-monitor.py --output /tmp/dwk-sample --seconds 120`
+with a new output directory for each run. Ctrl+C preserves partial samples and
+returns 130. The monitor only observes the cluster.

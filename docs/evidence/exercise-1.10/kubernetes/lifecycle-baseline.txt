@@ -1,0 +1,30 @@
+=== Pod Identity ===
+Name: log-output-699fb98d46-48242
+UID: 2afd0c83-9f1d-4ab2-a449-210e077e3c8a
+IP: 10.42.0.18
+Node: k3d-dwk-server-0
+
+=== Container Identity ===
+log-reader
+containerd://d21962e154923f0fde6099d89e0563e08a516e493323b4b0f03ce4849b25f628
+Restarts: 0
+
+log-writer
+containerd://c791cb262badde5bec46385b56a71fb734d88362a15aa45a4ba14e065a99191d
+Restarts: 0
+
+=== Storage Identity ===
+Device: 2096 | Inode: 201302 | Size: 5607
+
+=== Record Count ===
+90 /data/output.log
+
+=== UUID Distribution ===
+     90 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+
+=== Last Five Records ===
+2026-12-23T05:36:36.681Z: 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+2026-12-23T05:36:41.681Z: 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+2026-12-23T05:36:46.681Z: 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+2026-12-23T05:36:51.682Z: 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+2026-12-23T05:36:56.682Z: 42a45487-5cb5-4e7f-9198-3856c0ccebd5

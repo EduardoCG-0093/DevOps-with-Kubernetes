@@ -1,0 +1,44 @@
+=== Current Deployment ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS              IMAGES                            SELECTOR
+log-output   1/1     1            1           4d4h   log-writer,log-reader   log-writer:1.10,log-reader:1.10   app=log-output
+
+=== ReplicaSets ===
+NAME                    DESIRED   CURRENT   READY   AGE
+log-output-54dc59b7f9   0         0         0       4d4h
+log-output-5cc6599c48   0         0         0       24h
+log-output-699fb98d46   1         1         1       6m48s
+
+=== Pods ===
+NAME                          READY   STATUS    RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+log-output-699fb98d46-48242   2/2     Running   0          6m48s   10.42.0.18   k3d-dwk-server-0   <none>           <none>
+
+=== Container Images ===
+log-writer -> log-writer:1.10
+log-reader -> log-reader:1.10
+
+=== Pod Volumes ===
+[
+    {
+        "emptyDir": {},
+        "name": "shared-logs"
+    }
+]
+
+=== Service ===
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+log-output-svc   ClusterIP   10.43.193.250   <none>        80/TCP    23h   app=log-output
+
+=== EndpointSlices ===
+NAME                   ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+log-output-svc-chc9m   IPv4          8080    10.42.0.18   23h
+
+=== Ingress ===
+NAME                 CLASS     HOSTS   ADDRESS                            PORTS   AGE
+log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      3h10m
+
+=== Deployment History ===
+deployment.apps/log-output
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Exercise 1.7 - Add HTTP status endpoint to Log Output
+3         Exercise 1.10 - Share log records between Writer and Reader using emptyDir

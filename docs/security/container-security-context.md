@@ -33,3 +33,11 @@ kubectl --context k3d-dwk -n default exec deployment/ping-pong -- grep -E '^(Uid
 
 Seven internal HTTP requests returned `pong 0` through `pong 6` after the change.
 The replacement Pod later reported UID and GID 10001.
+
+## Exercise 1.10 — Log Output
+
+Both containers run as UID and GID 10001 with fsGroup 10001, RuntimeDefault
+seccomp, privilege escalation disabled and all capabilities dropped. The Pod
+disables automatic ServiceAccount token mounting. The observed directory mode
+was 2777. The Reader mount enforced read-only access even with the same UID as
+the Writer. [Process evidence](../evidence/exercise-1.10/security/container-security-context.txt).

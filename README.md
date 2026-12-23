@@ -54,6 +54,7 @@ and practical exercises.
 | 1.7 | Log Output — External Access with Ingress | [Exercise 1.7](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.7/log_output) |
 | 1.8 | The Project, Step 5 — Ingress | [Exercise 1.8](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.8/the_project) |
 | 1.9 | Ping Pong and Log Output — Shared Ingress | [Exercise 1.9](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.9/ping_pong) |
+| 1.10 | Log Output — Even more services | [Exercise 1.10](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.10/log_output) |
 
 ## Technical Documentation
 

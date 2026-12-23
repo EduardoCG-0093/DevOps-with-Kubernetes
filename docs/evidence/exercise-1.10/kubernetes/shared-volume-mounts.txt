@@ -1,0 +1,13 @@
+=== Kubernetes Shared Storage ===
+
+=== log-writer ===
+uid=10001 gid=10001 groups=10001
+Directory: /data | Permissions: 2777 | UID: 0 | GID: 10001
+Device: 2096 | Inode: 201302 | Permissions: 644 | UID: 10001 | GID: 10001
+1710 1702 8:48 /var/lib/docker/volumes/2f691b45288594ec90c839630573e84578e644be835b1200c18f3b5cfb63da41/_data/pods/2afd0c83-9f1d-4ab2-a449-210e077e3c8a/volumes/kubernetes.io~empty-dir/shared-logs /data rw,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered
+
+=== log-reader ===
+uid=10001 gid=10001 groups=10001
+Directory: /data | Permissions: 2777 | UID: 0 | GID: 10001
+Device: 2096 | Inode: 201302 | Permissions: 644 | UID: 10001 | GID: 10001
+1760 1752 8:48 /var/lib/docker/volumes/2f691b45288594ec90c839630573e84578e644be835b1200c18f3b5cfb63da41/_data/pods/2afd0c83-9f1d-4ab2-a449-210e077e3c8a/volumes/kubernetes.io~empty-dir/shared-logs /data ro,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered

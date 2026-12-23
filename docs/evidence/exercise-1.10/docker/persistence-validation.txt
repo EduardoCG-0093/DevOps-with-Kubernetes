@@ -1,0 +1,31 @@
+=== Docker Shared Volume Validation ===
+
+=== Record Counts ===
+   86 records-before.txt
+   86 http-response-before.txt
+  104 records-after.txt
+  276 total
+
+=== File Sizes ===
+ 5418 records-before.txt
+ 5418 http-response-before.txt
+ 6552 records-after.txt
+17388 total
+
+=== SHA256 Checksums ===
+f2452f748111f3d91e328a19e4eee6da7de8149fad91ceaac5f6182000f346bc  records-before.txt
+f2452f748111f3d91e328a19e4eee6da7de8149fad91ceaac5f6182000f346bc  http-response-before.txt
+a4f56afc436166fa999acc3d486bf88afed2fe81ae0432da55e83a6326d45a46  records-after.txt
+
+=== Original UUID Distribution ===
+     86 27feaeff-ab4f-4362-a7d9-edfcfe155427
+
+=== Final UUID Distribution ===
+     86 27feaeff-ab4f-4362-a7d9-edfcfe155427
+     18 9cfb6a79-a94c-448d-83f0-3eef902f1539
+
+=== HTTP Content Integrity ===
+PASS: HTTP response matches stored content.
+
+=== Previous Records Preservation ===
+PASS: Previous records preserved.

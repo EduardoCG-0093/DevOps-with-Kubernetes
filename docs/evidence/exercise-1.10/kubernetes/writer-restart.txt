@@ -1,0 +1,53 @@
+=== Experiment 12B - Writer Restart ===
+
+=== Pod Identity ===
+Name: log-output-699fb98d46-48242
+UID: 2afd0c83-9f1d-4ab2-a449-210e077e3c8a
+IP: 10.42.0.18
+Node: k3d-dwk-server-0
+
+=== Container Identity ===
+log-reader
+containerd://71ea0d712caf3ef06cc972e8564c307c9187b09e3e7c381b89ef43a3bf89c783
+Restarts: 1
+
+log-writer
+containerd://58a837ded26e3b4aaf1482546a9cd297be8d5346562c1bc76008c31444310332
+Restarts: 1
+
+=== Previous Writer State ===
+{
+    "terminated": {
+        "containerID": "containerd://c791cb262badde5bec46385b56a71fb734d88362a15aa45a4ba14e065a99191d",
+        "exitCode": 0,
+        "finishedAt": "2026-12-23T05:56:34Z",
+        "reason": "Completed",
+        "startedAt": "2026-12-23T05:29:31Z"
+    }
+}
+
+=== Current Writer State ===
+{
+    "running": {
+        "startedAt": "2026-12-23T05:56:35Z"
+    }
+}
+
+=== Storage Identity ===
+Device: 2096 | Inode: 201302
+
+=== Record Counts ===
+Before: 292
+After: 346
+
+=== UUID Distribution ===
+    325 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+     21 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+
+=== UUID Transition ===
+Previous record: 2026-12-23T05:56:31.759Z: 42a45487-5cb5-4e7f-9198-3856c0ccebd5
+Current record: 2026-12-23T05:56:35.459Z: 4fdc0959-bb16-4585-bb2b-14d3b3176f03
+Transition line: 326
+
+=== Content Integrity ===
+PASS: All previous records preserved.

@@ -1,0 +1,40 @@
+=== Pod Security Context ===
+{
+    "fsGroup": 10001,
+    "runAsGroup": 10001,
+    "runAsNonRoot": true,
+    "runAsUser": 10001,
+    "seccompProfile": {
+        "type": "RuntimeDefault"
+    }
+}
+
+=== log-writer ===
+uid=10001 gid=10001 groups=10001
+Name:	python
+Pid:	1
+Uid:	10001	10001	10001	10001
+Gid:	10001	10001	10001	10001
+Groups:	10001
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+
+=== log-reader ===
+uid=10001 gid=10001 groups=10001
+Name:	python
+Pid:	1
+Uid:	10001	10001	10001	10001
+Gid:	10001	10001	10001	10001
+Groups:	10001
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
