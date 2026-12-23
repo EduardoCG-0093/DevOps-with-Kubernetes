@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Read-only snapshot for the local course lab, including optional HTTP checks.
 set -euo pipefail
-if (( $# > 1 )) || [[ ${1:-} != "" && $1 != --todo && $1 != --log-output ]]; then
-    echo "Usage: $0 [--todo|--log-output]" >&2
+if (( $# > 1 )) || [[ ${1:-} != "" && $1 != --todo && $1 != --log-output && $1 != --ping && $1 != --all ]]; then
+    echo "Usage: $0 [--todo|--log-output|--ping|--all]" >&2
     exit 2
 fi
 k=(kubectl --context k3d-dwk --request-timeout=10s)
@@ -26,13 +26,13 @@ echo
     node/k3d-dwk-server-0 node/k3d-dwk-agent-0 node/k3d-dwk-agent-1 || failed=1
 "${k[@]}" get pods -A
 "${k[@]}" -n default get deployments,services,ingress
-for app in log-output todo-app; do
+for app in log-output todo-app ping-pong; do
     "${k[@]}" -n default wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
 done
 
 check_todo() {
-    local url=http://127.0.0.1:8081/ result code body
-    if ! result=$(curl --noproxy '*' -sS --max-time 5 -w '\n%{http_code}' "$url"); then
+    local url=http://sentinel.localhost:8081/ result code body
+    if ! result=$(curl --resolve sentinel.localhost:8081:127.0.0.1 --noproxy '*' -sS --max-time 5 -w '\n%{http_code}' "$url"); then
         echo "Sentinel transport failure at $url" >&2
         return 1
     fi
@@ -74,9 +74,25 @@ finally:
 PY
 }
 
+check_ping() {
+    # GET /pingpong increments the counter. Only test DNS and TCP here.
+    "${k[@]}" -n default exec -i deployment/log-output -- python - <<'PYTHON'
+import socket
+
+with socket.create_connection(("ping-pong-svc", 80), timeout=5):
+    print("ping-pong-svc:80 TCP connected. No HTTP request sent.")
+PYTHON
+}
+
 case ${1:-} in
     --todo) check_todo || failed=1 ;;
     --log-output) check_log_output || failed=1 ;;
+    --ping) check_ping || failed=1 ;;
+    --all)
+        check_todo || failed=1
+        check_log_output || failed=1
+        check_ping || failed=1
+        ;;
 esac
 if (( failed )); then echo "One or more checks failed." >&2; exit 1; fi
 echo "Requested checks passed."

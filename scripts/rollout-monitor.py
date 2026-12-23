@@ -10,7 +10,17 @@ from datetime import datetime, timezone
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+SENTINEL_URL = "http://sentinel.localhost:8081/"
+
+
+def request_target(url):
+    # Keep the Ingress host even when WSL cannot resolve *.localhost.
+    if url == SENTINEL_URL:
+        return Request("http://127.0.0.1:8081/", headers={"Host": "sentinel.localhost:8081"})
+    return url
+
 
 FIELDS = ["timestamp", "request", "http_status", "version", "latency_ms"]
 VERSION = re.compile(r"\d+(?:\.\d+)+")
@@ -27,7 +37,7 @@ def sample(client, url, timeout, number):
     start = time.monotonic()
     code, version = 0, "CONNECTION_ERROR"
     try:
-        with client.open(url, timeout=timeout) as response:
+        with client.open(request_target(url), timeout=timeout) as response:
             body = response.read(1_048_576).decode("utf-8", errors="replace")
             code = response.status
             match = FOOTER.search(body)
@@ -108,7 +118,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output", type=Path, help="New CSV, never overwritten")
     mode.add_argument("--analyze", type=Path, help="Read a CSV without contacting the app")
-    parser.add_argument("--url", default="http://127.0.0.1:8081/")
+    parser.add_argument("--url", default=SENTINEL_URL)
     parser.add_argument("--samples", type=int, default=600, help="Maximum number of requests")
     parser.add_argument("--interval", type=float, default=0.5, help="Seconds between requests")
     parser.add_argument("--timeout", type=float, default=2)
