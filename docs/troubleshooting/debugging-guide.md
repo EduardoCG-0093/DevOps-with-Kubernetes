@@ -117,3 +117,19 @@ Keep the chronology in a numbered incident report. Add one reusable diagnostic s
 - [Kubernetes · Self-Healing](https://kubernetes.io/docs/concepts/architecture/self-healing/)
 - [Kubernetes · Deployment revisions](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#checking-rollout-history-of-a-deployment)
 - [K3s issue 12639 · Similar network initialization failure](https://github.com/k3s-io/k3s/issues/12639)
+
+## Exercise 1.9 — Identify the source of a 404
+
+Send a request and compare its path and time with the backend logs. During
+the host migration, unmatched requests returned a plain-text 404 without
+a new Sentinel log entry. After the shared rule was added, Log Output logged
+the 404 for `/pingpong/`. Removing the trailing slash selected Ping Pong.
+
+```bash
+curl -i http://127.0.0.1:8081/pingpong/
+kubectl --context k3d-dwk -n default logs deployment/log-output --since=2m
+kubectl --context k3d-dwk -n default describe ingress log-output-ingress
+```
+
+Compare the [observed routes](../evidence/exercise-1.9/networking/shared-ingress-routing.txt).
+A response status alone cannot identify the backend.

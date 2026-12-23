@@ -1,0 +1,4 @@
+POD                           UID                                    IP           NODE
+log-output-5cc6599c48-7xnfg   55a04b27-5e51-4e61-94e4-e89ab405d3b7   10.42.2.10   k3d-dwk-agent-0
+ping-pong-5b8db4cd4d-tsvbz    1fb51a9f-64dc-45b4-9604-b58d853bdaa8   10.42.0.16   k3d-dwk-server-0
+todo-app-76f557fd65-9mxc9     2d22b6a7-999e-4a1d-b3ed-91bc577ac57b   10.42.0.17   k3d-dwk-server-0

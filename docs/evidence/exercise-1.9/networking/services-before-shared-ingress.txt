@@ -1,0 +1,5 @@
+SERVICE          UID                                    TYPE        IP
+kubernetes       aac6978e-dc74-4aeb-95ab-afb0a703af1e   ClusterIP   10.43.0.1
+log-output-svc   36c4f259-3029-4861-b7dd-1c7594784b8e   ClusterIP   10.43.193.250
+ping-pong-svc    92fe23c1-fd44-4d93-9f6b-4c2566603341   ClusterIP   10.43.76.181
+todo-app-svc     7e80dee9-dadf-44c6-b7dc-e362e7f0970c   ClusterIP   10.43.237.55

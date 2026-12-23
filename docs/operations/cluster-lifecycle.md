@@ -35,3 +35,19 @@ kubectl --context k3d-dwk get events -A --sort-by=.metadata.creationTimestamp
 Start once per study session. Close monitoring terminals independently.
 Stop once after the last exercise. The scripts never delete clusters,
 rebuild images, modify manifests or edit shell aliases.
+
+## Exercise 1.9 — Three-application health checks
+
+From the repository root, run `bash scripts/cluster-health.sh --all`.
+The check expects all three Deployments in the default namespace. It verifies
+Sentinel through the host rule, Log Output internally from the Todo Pod and
+Ping Pong over TCP from the Log Output Pod. The TCP check preserves the counter.
+
+For external validation use the [two shared routes](../../ping_pong/README.md).
+Each HTTP GET to Ping Pong advances the count. The Sentinel monitor connects
+to loopback with the expected Host header for its default URL because Python
+in this WSL environment could not resolve `sentinel.localhost`.
+
+```bash
+curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS http://sentinel.localhost:8081/
+```

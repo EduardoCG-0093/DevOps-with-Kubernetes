@@ -1,0 +1,9 @@
+=== Shared Ingress Routing Validation ===
+/                                   HTTP 200 | text/plain; charset=utf-8
+/pingpong                           HTTP 200 | text/plain; charset=utf-8
+/pingpong/                          HTTP 404 | text/html;charset=utf-8
+/pingpong/test                      HTTP 404 | text/html;charset=utf-8
+/pingpong123                        HTTP 404 | text/html;charset=utf-8
+/PINGPONG                           HTTP 404 | text/html;charset=utf-8
+/unknown                            HTTP 404 | text/html;charset=utf-8
+/pingpong?test=validation           HTTP 200 | text/plain; charset=utf-8

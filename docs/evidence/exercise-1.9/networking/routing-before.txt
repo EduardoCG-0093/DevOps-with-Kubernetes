@@ -1,0 +1,5 @@
+=== Ingress Routing Before Host Configuration ===
+127.0.0.1                 HTTP 200 | text/html; charset=utf-8
+sentinel.localhost        HTTP 200 | text/html; charset=utf-8
+log-output.localhost      HTTP 200 | text/html; charset=utf-8
+laboratorio.invalid       HTTP 200 | text/html; charset=utf-8

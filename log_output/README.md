@@ -286,3 +286,10 @@ The timestamps can differ because requests and log writes run independently.
 
 The [networking guide](../docs/architecture/kubernetes-networking.md)
 explains how to trace the two different 404 responses.
+
+## Exercise 1.9 — Shared Ingress
+
+The [Ingress](manifests/ingress.yaml) now sends the exact path `/pingpong`
+to Ping Pong. Log Output still serves `/` on port 8081. Both Services are
+in the default namespace. Follow the [combined deployment instructions](../ping_pong/README.md)
+to install both applications and check the counter.

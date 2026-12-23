@@ -148,3 +148,31 @@ restore a competing rule. Apply only its Deployment and Service here.
 
 The [measurements](../evidence/exercise-1.8/README.md) distinguish the
 routing change from the later application rollout.
+
+## Exercise 1.9 — Routing by host and path
+
+Traefik receives HTTP traffic on the lab's published port 8081. The diagram
+shows logical backend references. Each Service maps port 80 to the named
+container port `http` on 8080.
+
+```mermaid
+flowchart TD
+    T[Traefik] --> S[Sentinel Ingress]
+    T --> L[Shared Ingress]
+    S -->|sentinel.localhost| A[todo-app-svc]
+    L -->|Exact /pingpong| B[ping-pong-svc]
+    L -->|Prefix /| C[log-output-svc]
+```
+
+The [host and path matrix](../evidence/exercise-1.9/networking/host-path-routing-matrix.txt)
+captures how the two Ingress resources interacted in this lab. On the IP
+address, `/pingpong?test=validation` reached Ping Pong. The trailing slash in
+`/pingpong/` led to the prefix backend, where Log Output returned 404.
+For `sentinel.localhost/pingpong`, the observed response was HTTP 404 with
+HTML. Treat this result as specific to the tested controller configuration.
+
+The shared rule has no host constraint. A request sent to loopback with
+`Host: laboratorio.invalid` also matched. This test supplied the header
+directly and did not require DNS for that name.
+
+[Sentinel browser view](../screenshots/exercise-1.9-sentinel-host.png) · [Shared manifest](../../log_output/manifests/ingress.yaml)
