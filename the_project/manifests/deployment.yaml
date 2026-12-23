@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.8 - Configure Sentinel for Ingress access"
+    kubernetes.io/change-cause: "Exercise 1.9 - Configure Sentinel for host-based Ingress routing"
 spec:
   replicas: 1
   selector:
@@ -30,6 +30,6 @@ spec:
             - name: ACCESS_METHOD
               value: "ingress"
             - name: PUBLIC_URL
-              value: "http://127.0.0.1:8081/"
+              value: "http://sentinel.localhost:8081/"
             - name: PORT
               value: "8080"

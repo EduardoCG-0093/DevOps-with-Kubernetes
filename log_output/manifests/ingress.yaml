@@ -3,12 +3,21 @@ kind: Ingress
 metadata:
   name: log-output-ingress
   labels:
-    app: log-output
+    app.kubernetes.io/name: log-output
+    app.kubernetes.io/component: ingress
 spec:
   ingressClassName: traefik
   rules:
     - http:
         paths:
+          - path: /pingpong
+            pathType: Exact
+            backend:
+              service:
+                name: ping-pong-svc
+                port:
+                  number: 80
+
           - path: /
             pathType: Prefix
             backend:
