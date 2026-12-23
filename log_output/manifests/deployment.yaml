@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: log-output
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.7 - Add HTTP status endpoint to Log Output"
+    kubernetes.io/change-cause: "Exercise 1.10 - Share log records between Writer and Reader using emptyDir"
 spec:
   replicas: 1
   selector:
@@ -14,16 +14,72 @@ spec:
       labels:
         app: log-output
     spec:
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
+      volumes:
+        - name: shared-logs
+          emptyDir: {}
+
       containers:
-        - name: log-output
-          image: log-output:1.7
+        - name: log-writer
+          image: log-writer:1.10
           imagePullPolicy: IfNotPresent
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+          env:
+            - name: LOG_FILE
+              value: "/data/output.log"
+
+          volumeMounts:
+            - name: shared-logs
+              mountPath: /data
+              readOnly: false
+
+        - name: log-reader
+          image: log-reader:1.10
+          imagePullPolicy: IfNotPresent
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
+
           env:
             - name: HOST
               value: "0.0.0.0"
             - name: PORT
               value: "8080"
+            - name: LOG_FILE
+              value: "/data/output.log"
+
+          volumeMounts:
+            - name: shared-logs
+              mountPath: /data
+              readOnly: true
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
