@@ -23,7 +23,7 @@ if [[ $api != https://127.0.0.1:6444 ]]; then echo "Unexpected API address." >&2
 kubectl config use-context k3d-dwk
 kubectl --context k3d-dwk wait --for=condition=Ready --timeout=120s \
     node/k3d-dwk-server-0 node/k3d-dwk-agent-0 node/k3d-dwk-agent-1
-for app in log-output todo-app; do
+for app in log-output todo-app ping-pong; do
     kubectl --context k3d-dwk -n default rollout status "deployment/$app" --timeout=120s
 done
 exec bash "$here/cluster-health.sh"

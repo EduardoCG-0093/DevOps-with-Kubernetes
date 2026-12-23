@@ -64,9 +64,19 @@ try:
         raise SystemExit("Expected plain text from Log Output.")
     pattern = (rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z: "
                rb"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
-    if not re.fullmatch(pattern, response.read(1024).strip(), re.I):
-        raise SystemExit("Unexpected Log Output timestamp or UUID format.")
-    print("Log Output timestamp and UUID format verified.")
+    records = 0
+    writers = set()
+    while True:
+        line = response.readline(128)
+        if not line:
+            break
+        if not line.endswith(b"\n") or not re.fullmatch(pattern, line[:-1], re.I):
+            raise SystemExit(f"Invalid Log Output record {records + 1}.")
+        records += 1
+        writers.add(line.split()[1])
+    if not records or response.length not in (None, 0):
+        raise SystemExit("Empty or incomplete Log Output response.")
+    print(f"Log Output verified: {records} records, {len(writers)} Writer UUID(s).")
 except (OSError, HTTPException) as error:
     raise SystemExit(f"Internal Service request failed: {error}")
 finally:
@@ -76,7 +86,7 @@ PY
 
 check_ping() {
     # GET /pingpong increments the counter. Only test DNS and TCP here.
-    "${k[@]}" -n default exec -i deployment/log-output -- python - <<'PYTHON'
+    "${k[@]}" -n default exec -i deployment/log-output -c log-reader -- python - <<'PYTHON'
 import socket
 
 with socket.create_connection(("ping-pong-svc", 80), timeout=5):
