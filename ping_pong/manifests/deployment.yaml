@@ -5,38 +5,67 @@ metadata:
   labels:
     app: ping-pong
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.9 - Harden Ping Pong container security context"
+    kubernetes.io/change-cause: "Exercise 1.11 - Persist Ping Pong request counter using a shared PVC"
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: ping-pong
+
   template:
     metadata:
       labels:
         app: ping-pong
+
     spec:
+      automountServiceAccountToken: false
+
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
         runAsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
+
+      volumes:
+        - name: shared-counter
+          persistentVolumeClaim:
+            claimName: dwk-shared-pvc
+
       containers:
         - name: ping-pong
-          image: ping-pong:1.9
+          image: ping-pong:1.11
           imagePullPolicy: IfNotPresent
+
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
               drop:
                 - ALL
+
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
+
           env:
             - name: HOST
               value: "0.0.0.0"
             - name: PORT
               value: "8080"
+            - name: COUNTER_FILE
+              value: "/shared/counter.txt"
+
+          volumeMounts:
+            - name: shared-counter
+              mountPath: /shared
+              readOnly: false
+
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
