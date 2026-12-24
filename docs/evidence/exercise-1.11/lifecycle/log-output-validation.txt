@@ -1,0 +1,18 @@
+=== Log Output Persistence Validation ===
+Previous records: 569
+Current records: 57
+Previous UUID: 3a0dc161-d52f-4438-8c3e-a3dd40f3e9d2
+Current UUID: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+
+PASS: Log Output Pod replaced
+PASS: Ping Pong Pod preserved
+PASS: Persistent Volume preserved
+PASS: Persistent Volume Claim preserved
+PASS: New Writer UUID generated
+PASS: Previous emptyDir records absent
+PASS: Persistent counter preserved
+PASS: HTTP counter consistency
+PASS: HTTP response contains new Writer UUID
+
+Passed: 9/9
+PASS: Storage lifecycle verified

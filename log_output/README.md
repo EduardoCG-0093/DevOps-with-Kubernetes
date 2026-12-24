@@ -1,5 +1,16 @@
 # Log Output
 
+## Exercise 1.11 — Persisting data
+
+The Writer appends a UTC timestamp and its startup UUID to an `emptyDir` every five seconds.
+The Reader mounts that directory and the shared PVC read-only. GET / returns the latest complete
+record and the persisted request count. Missing or invalid data returns HTTP 503.
+The Writer has no mount for the counter.
+
+[Deployment instructions](../infrastructure/storage/README.md) · [Evidence](../docs/evidence/exercise-1.11/README.md)
+
+Earlier sections describe their respective Git tags.
+
 ## Exercise 1.1 — Getting Started
 
 A lightweight Python application that generates a random UUID at startup, stores it in memory, and prints it with a UTC timestamp every five seconds.

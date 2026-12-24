@@ -1,0 +1,4 @@
+NAME             STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc   Pending                                      dwk-local      <unset>                 3h42m
+dwk-shared-pvc   Pending   dwk-shared-pv   0                         dwk-local      <unset>                 3h42m
+dwk-shared-pvc   Bound     dwk-shared-pv   1Gi        RWO            dwk-local      <unset>                 3h42m

@@ -36,6 +36,9 @@ and practical exercises.
 | Directory | Description |
 |---|---|
 | [log_output/](log_output/) | Log Output application and Kubernetes manifests. |
+| [ping_pong/](ping_pong/) | Persistent request counter. |
+| [infrastructure/storage/](infrastructure/storage/) | Local storage setup and cluster resources. |
+| [shared/](shared/) | Namespaced claim shared by both applications. |
 | [the_project/](the_project/) | Todo application developed incrementally throughout the course. |
 | [docs/](docs/) | Technical documentation and operational knowledge base. |
 
@@ -55,6 +58,7 @@ and practical exercises.
 | 1.8 | The Project, Step 5 — Ingress | [Exercise 1.8](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.8/the_project) |
 | 1.9 | Ping Pong and Log Output — Shared Ingress | [Exercise 1.9](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.9/ping_pong) |
 | 1.10 | Log Output — Even more services | [Exercise 1.10](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.10/log_output) |
+| 1.11 | Persisting data | [Exercise 1.11](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.11) |
 
 ## Technical Documentation
 

@@ -1,0 +1,4 @@
+=== Read-only Health Check Validation ===
+Counter before: 3
+Counter after:  3
+PASS: Health checks preserved the request counter

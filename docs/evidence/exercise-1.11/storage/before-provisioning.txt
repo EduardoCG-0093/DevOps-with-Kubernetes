@@ -1,0 +1,25 @@
+=== Kubernetes Context ===
+k3d-dwk
+
+=== Storage Classes ===
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  4d23h
+
+=== Persistent Volumes ===
+No resources found
+
+=== Persistent Volume Claims ===
+No resources found
+
+=== Application Pods ===
+NAME                          READY   STATUS    RESTARTS       AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-699fb98d46-kf24p   2/2     Running   12 (21m ago)   17h   10.42.2.46   k3d-dwk-agent-0   <none>           <none>
+ping-pong-5b8db4cd4d-5775t    1/1     Running   5 (21m ago)    21h   10.42.2.47   k3d-dwk-agent-0   <none>           <none>
+todo-app-76f557fd65-m5c57     1/1     Running   2 (22m ago)    17h   10.42.1.28   k3d-dwk-agent-1   <none>           <none>
+
+=== Storage Node ===
+NAME              STATUS   ROLES    AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-dwk-agent-0   Ready    <none>   4d23h   v1.35.5+k3s1   172.19.0.2    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+
+=== Storage Directory ===
+drwxr-x--- 2 10001 10001 4096 Dec 24 00:14 /var/lib/dwk/storage/shared

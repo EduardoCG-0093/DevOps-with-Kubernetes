@@ -1,0 +1,22 @@
+=== Before Ping Pong Pod Replacement ===
+Pod: ping-pong-768f57d5c7-7vfvq
+Pod UID: 5ef1bcdc-797d-4f2f-afcf-0b1f23f76314
+Log Output UID: 3ed024dc-1fec-4585-89c1-f260d9cf5c13
+PV UID: bf18f063-2ea0-441a-a098-4b2c7a10cdb1
+PVC UID: ab372db0-494a-4981-92b6-5cb679c79e5d
+Counter: 3
+
+=== Application Pods ===
+NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-6b6ccc5449-5js49   2/2     Running   0          44m   10.42.2.50   k3d-dwk-agent-0   <none>           <none>
+ping-pong-768f57d5c7-7vfvq    1/1     Running   0          58m   10.42.2.49   k3d-dwk-agent-0   <none>           <none>
+
+=== Storage ===
+NAME            CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+dwk-shared-pv   1Gi        RWO            Retain           Bound    default/dwk-shared-pvc   dwk-local      <unset>                          4h42m
+NAME             STATUS   VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc   Bound    dwk-shared-pv   1Gi        RWO            dwk-local      <unset>                 4h41m
+
+=== HTTP Response ===
+2026-12-24T05:04:53.450Z: 3a0dc161-d52f-4438-8c3e-a3dd40f3e9d2.
+Ping / Pongs: 3

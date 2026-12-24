@@ -1,0 +1,28 @@
+=== After Log Output Pod Replacement ===
+Pod: log-output-6b6ccc5449-d675k
+Pod UID: df65cc6c-a6f9-49f1-92cf-dc8dc1702e04
+Ping Pong UID: 4e2c7e1b-53cc-4a4a-b66d-3ffe45d39af3
+PV UID: bf18f063-2ea0-441a-a098-4b2c7a10cdb1
+PVC UID: ab372db0-494a-4981-92b6-5cb679c79e5d
+Writer UUID: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+Log records: 57
+Persistent counter: 3
+
+=== First Five Records ===
+2026-12-24T05:08:15.078Z: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+2026-12-24T05:08:20.078Z: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+2026-12-24T05:08:25.079Z: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+2026-12-24T05:08:30.080Z: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+2026-12-24T05:08:35.080Z: 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+
+=== UUID Distribution ===
+     57 5a042afd-bce1-4a2b-89f1-bbc3a763265b
+
+=== HTTP Response ===
+2026-12-24T05:13:05.115Z: 5a042afd-bce1-4a2b-89f1-bbc3a763265b.
+Ping / Pongs: 3
+
+=== Application Pods ===
+NAME                          READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-6b6ccc5449-d675k   2/2     Running   0          4m55s   10.42.2.52   k3d-dwk-agent-0   <none>           <none>
+ping-pong-768f57d5c7-g4cwm    1/1     Running   0          8m6s    10.42.2.51   k3d-dwk-agent-0   <none>           <none>

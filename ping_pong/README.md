@@ -1,5 +1,15 @@
 # Ping Pong
 
+## Exercise 1.11 — Persisting data
+
+GET /pingpong returns the previous count and persists the increment in `/shared/counter.txt`.
+A file lock serializes updates. Ping Pong writes a temporary file and replaces the counter
+atomically. A fresh volume starts at zero. The TCP readiness probe leaves the count unchanged.
+
+[Deployment instructions](../infrastructure/storage/README.md) · [Evidence](../docs/evidence/exercise-1.11/README.md)
+
+Earlier sections describe their respective Git tags.
+
 ## Exercise 1.9 — Shared Ingress with Log Output
 
 A fresh Python process returns `pong 0` for its first `GET /pingpong`.

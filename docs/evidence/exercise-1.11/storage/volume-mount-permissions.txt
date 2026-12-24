@@ -1,0 +1,9 @@
+=== Ping Pong ===
+/shared rw,relatime
+
+=== Log Reader ===
+/data ro,relatime
+/shared ro,relatime
+
+=== Log Writer ===
+/data rw,relatime

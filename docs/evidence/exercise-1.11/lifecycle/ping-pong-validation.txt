@@ -1,0 +1,7 @@
+=== Ping Pong Persistence Validation ===
+PASS: Ping Pong Pod replaced
+PASS: Log Output Pod preserved
+PASS: Persistent Volume preserved
+PASS: Persistent Volume Claim preserved
+PASS: Persistent counter preserved
+PASS: HTTP counter consistency

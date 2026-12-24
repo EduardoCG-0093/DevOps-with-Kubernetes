@@ -1,0 +1,11 @@
+PASS: Missing log returns 503
+PASS: Missing counter stays absent
+PASS: Initial count is zero
+PASS: pong 0
+PASS: pong 1
+PASS: pong 2
+PASS: Latest complete record and count 3
+PASS: Repeated GET / does not increment the counter
+PASS: Unknown route returns 404
+PASS: Ping Pong restart preserves count
+PASS: Invalid counter returns 503 without modification

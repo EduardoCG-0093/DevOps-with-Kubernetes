@@ -1,0 +1,38 @@
+=== Shared Persistent Volume ===
+NAME            CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+dwk-shared-pv   1Gi        RWO            Retain           Bound    default/dwk-shared-pvc   dwk-local      <unset>                          4h10m
+
+=== Shared Persistent Volume Claim ===
+Name:          dwk-shared-pvc
+Namespace:     default
+StorageClass:  dwk-local
+Status:        Bound
+Volume:        dwk-shared-pv
+Labels:        app.kubernetes.io/component=storage
+               app.kubernetes.io/part-of=dwk
+Annotations:   pv.kubernetes.io/bind-completed: yes
+               pv.kubernetes.io/bound-by-controller: yes
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      1Gi
+Access Modes:  RWO
+VolumeMode:    Filesystem
+Used By:       log-output-6b6ccc5449-5js49
+               ping-pong-768f57d5c7-7vfvq
+Events:
+  Type    Reason                Age                   From                         Message
+  ----    ------                ----                  ----                         -------
+  Normal  WaitForFirstConsumer  31m (x522 over 4h9m)  persistentvolume-controller  waiting for first consumer to be created before binding
+
+=== Application Pods ===
+NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-6b6ccc5449-5js49   2/2     Running   0          12m   10.42.2.50   k3d-dwk-agent-0   <none>           <none>
+ping-pong-768f57d5c7-7vfvq    1/1     Running   0          26m   10.42.2.49   k3d-dwk-agent-0   <none>           <none>
+
+=== Ping Pong Storage ===
+Device: 187 | Inode: 205455 | UID: 10001 | GID: 10001 | Mode: 640
+
+=== Log Reader Storage ===
+Device: 187 | Inode: 205455 | UID: 10001 | GID: 10001 | Mode: 640
+
+=== Node Storage ===
+Device: 187 | Inode: 205455 | UID: 10001 | GID: 10001 | Mode: 640

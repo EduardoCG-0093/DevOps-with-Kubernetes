@@ -1,0 +1,6 @@
+PASS: Initial file contains 0
+PASS: Unknown path does not increment the counter
+PASS: Three GETs return pong 0..2 and store 3
+PASS: Restart preserves count
+PASS: 100 concurrent requests across two processes, final count 104
+PASS: Corrupt data returns 503 without resetting the counter

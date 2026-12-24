@@ -1,0 +1,36 @@
+=== Persistent Volumes ===
+NAME            CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE   VOLUMEMODE
+dwk-shared-pv   1Gi        RWO            Retain           Available           dwk-local      <unset>                          61s   Filesystem
+
+=== Persistent Volume Claims ===
+NAME             STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+dwk-shared-pvc   Pending                                      dwk-local      <unset>                 25s   Filesystem
+
+=== Claim Details ===
+Name:          dwk-shared-pvc
+Namespace:     default
+StorageClass:  dwk-local
+Status:        Pending
+Volume:
+Labels:        app.kubernetes.io/component=storage
+               app.kubernetes.io/part-of=dwk
+Annotations:   <none>
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:
+Access Modes:
+VolumeMode:    Filesystem
+Used By:       <none>
+Events:
+  Type    Reason                Age               From                         Message
+  ----    ------                ----              ----                         -------
+  Normal  WaitForFirstConsumer  1s (x3 over 26s)  persistentvolume-controller  waiting for first consumer to be created before binding
+
+=== Binding Events ===
+LAST SEEN   TYPE     REASON                 OBJECT                                 MESSAGE
+1s          Normal   WaitForFirstConsumer   persistentvolumeclaim/dwk-shared-pvc   waiting for first consumer to be created before binding
+
+=== Existing Application Pods ===
+NAME                          READY   STATUS    RESTARTS       AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-699fb98d46-kf24p   2/2     Running   12 (22m ago)   17h   10.42.2.46   k3d-dwk-agent-0   <none>           <none>
+ping-pong-5b8db4cd4d-5775t    1/1     Running   5 (22m ago)    21h   10.42.2.47   k3d-dwk-agent-0   <none>           <none>
+todo-app-76f557fd65-m5c57     1/1     Running   2 (23m ago)    17h   10.42.1.28   k3d-dwk-agent-1   <none>           <none>

@@ -1,0 +1,44 @@
+=== Storage Classes ===
+NAME                   PROVISIONER                    RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+dwk-local              kubernetes.io/no-provisioner   Retain          WaitForFirstConsumer   false                  42s
+local-path (default)   rancher.io/local-path          Delete          WaitForFirstConsumer   false                  4d23h
+
+=== Storage Class Details ===
+Name:            dwk-local
+IsDefaultClass:  No
+Annotations:     kubectl.kubernetes.io/last-applied-configuration={"apiVersion":"storage.k8s.io/v1","kind":"StorageClass","metadata":{"annotations":{},"labels":{"app.kubernetes.io/component":"storage","app.kubernetes.io/part-of":"dwk"},"name":"dwk-local"},"provisioner":"kubernetes.io/no-provisioner","reclaimPolicy":"Retain","volumeBindingMode":"WaitForFirstConsumer"}
+
+Provisioner:           kubernetes.io/no-provisioner
+Parameters:            <none>
+AllowVolumeExpansion:  <unset>
+MountOptions:          <none>
+ReclaimPolicy:         Retain
+VolumeBindingMode:     WaitForFirstConsumer
+Events:                <none>
+
+=== Persistent Volume ===
+NAME            CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE   VOLUMEMODE
+dwk-shared-pv   1Gi        RWO            Retain           Available           dwk-local      <unset>                          31s   Filesystem
+
+=== Persistent Volume Details ===
+Name:              dwk-shared-pv
+Labels:            app.kubernetes.io/component=storage
+                   app.kubernetes.io/part-of=dwk
+                   storage=shared
+Annotations:       <none>
+Finalizers:        [kubernetes.io/pv-protection]
+StorageClass:      dwk-local
+Status:            Available
+Claim:
+Reclaim Policy:    Retain
+Access Modes:      RWO
+VolumeMode:        Filesystem
+Capacity:          1Gi
+Node Affinity:
+  Required Terms:
+    Term 0:        kubernetes.io/hostname in [k3d-dwk-agent-0]
+Message:
+Source:
+    Type:  LocalVolume (a persistent volume backed by local storage on a node)
+    Path:  /var/lib/dwk/storage/shared
+Events:    <none>
