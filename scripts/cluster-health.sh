@@ -30,6 +30,34 @@ for app in log-output todo-app ping-pong; do
     "${k[@]}" -n default wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
 done
 
+echo '=== Persistent storage ==='
+
+"${k[@]}" get pv dwk-shared-pv || failed=1
+
+"${k[@]}" -n default get pvc dwk-shared-pvc || failed=1
+
+if pv_phase=$("${k[@]}" get pv dwk-shared-pv \
+    -o jsonpath='{.status.phase}') &&
+    [[ "$pv_phase" == "Bound" ]]; then
+
+    echo "Persistent Volume is Bound."
+
+else
+    echo "Persistent Volume is unavailable or not Bound." >&2
+    failed=1
+fi
+
+if pvc_status=$("${k[@]}" -n default get pvc dwk-shared-pvc \
+    -o jsonpath='{.status.phase}{" "}{.spec.volumeName}') &&
+    [[ "$pvc_status" == "Bound dwk-shared-pv" ]]; then
+
+    echo "Persistent Volume Claim binding verified."
+
+else
+    echo "Unexpected Persistent Volume Claim binding." >&2
+    failed=1
+fi
+
 check_todo() {
     local url=http://sentinel.localhost:8081/ result code body
     if ! result=$(curl --resolve sentinel.localhost:8081:127.0.0.1 --noproxy '*' -sS --max-time 5 -w '\n%{http_code}' "$url"); then
@@ -64,19 +92,18 @@ try:
         raise SystemExit("Expected plain text from Log Output.")
     pattern = (rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z: "
                rb"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
-    records = 0
-    writers = set()
-    while True:
-        line = response.readline(128)
-        if not line:
-            break
-        if not line.endswith(b"\n") or not re.fullmatch(pattern, line[:-1], re.I):
-            raise SystemExit(f"Invalid Log Output record {records + 1}.")
-        records += 1
-        writers.add(line.split()[1])
-    if not records or response.length not in (None, 0):
-        raise SystemExit("Empty or incomplete Log Output response.")
-    print(f"Log Output verified: {records} records, {len(writers)} Writer UUID(s).")
+    body = response.read(257)
+
+    match = re.fullmatch(
+        pattern + rb"\.\nPing / Pongs: ([0-9]+)\n",
+        body,
+        re.I,
+    )
+
+    if not match or response.length not in (None, 0):
+        raise SystemExit("Invalid or incomplete Log Output response.")
+
+    print(f"Log Output verified. Ping / Pongs: {int(match[1])}")
 except (OSError, HTTPException) as error:
     raise SystemExit(f"Internal Service request failed: {error}")
 finally:
