@@ -3,16 +3,20 @@ kind: Deployment
 metadata:
   name: log-output
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.10 - Share log records between Writer and Reader using emptyDir"
+    kubernetes.io/change-cause: "Exercise 1.11 - Read persistent Ping Pong counter from shared PVC"
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: log-output
+
   template:
     metadata:
       labels:
         app: log-output
+
     spec:
       automountServiceAccountToken: false
 
@@ -27,6 +31,11 @@ spec:
       volumes:
         - name: shared-logs
           emptyDir: {}
+
+        - name: shared-counter
+          persistentVolumeClaim:
+            claimName: dwk-shared-pvc
+            readOnly: true
 
       containers:
         - name: log-writer
@@ -49,7 +58,7 @@ spec:
               readOnly: false
 
         - name: log-reader
-          image: log-reader:1.10
+          image: log-reader:1.11
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -70,10 +79,16 @@ spec:
               value: "8080"
             - name: LOG_FILE
               value: "/data/output.log"
+            - name: COUNTER_FILE
+              value: "/shared/counter.txt"
 
           volumeMounts:
             - name: shared-logs
               mountPath: /data
+              readOnly: true
+
+            - name: shared-counter
+              mountPath: /shared
               readOnly: true
 
           readinessProbe:
