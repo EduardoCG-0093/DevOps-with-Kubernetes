@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dwk-shared-pvc
+  namespace: default
+  labels:
+    app.kubernetes.io/part-of: dwk
+    app.kubernetes.io/component: storage
+spec:
+  storageClassName: dwk-local
+
+  volumeMode: Filesystem
+
+  accessModes:
+    - ReadWriteOnce
+
+  resources:
+    requests:
+      storage: 1Gi
+
+  selector:
+    matchLabels:
+      storage: shared

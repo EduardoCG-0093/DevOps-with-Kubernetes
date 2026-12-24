@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: dwk-shared-pv
+  labels:
+    app.kubernetes.io/part-of: dwk
+    app.kubernetes.io/component: storage
+    storage: shared
+spec:
+  storageClassName: dwk-local
+
+  capacity:
+    storage: 1Gi
+
+  volumeMode: Filesystem
+
+  accessModes:
+    - ReadWriteOnce
+
+  persistentVolumeReclaimPolicy: Retain
+
+  local:
+    path: /var/lib/dwk/storage/shared
+
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - k3d-dwk-agent-0
