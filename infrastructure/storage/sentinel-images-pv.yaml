@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: sentinel-images-pv
+  labels:
+    app.kubernetes.io/part-of: dwk
+    app.kubernetes.io/component: storage
+    storage: sentinel-images
+spec:
+  storageClassName: dwk-local
+
+  capacity:
+    storage: 1Gi
+
+  volumeMode: Filesystem
+
+  accessModes:
+    - ReadWriteOnce
+
+  persistentVolumeReclaimPolicy: Retain
+
+  local:
+    path: /var/lib/dwk/storage/sentinel-images
+
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - k3d-dwk-agent-1
