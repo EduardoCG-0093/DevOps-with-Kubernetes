@@ -3,33 +3,86 @@ kind: Deployment
 metadata:
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.9 - Configure Sentinel for host-based Ingress routing"
+    kubernetes.io/change-cause: "Exercise 1.12 - Add persistent image caching to Sentinel"
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: todo-app
+
   template:
     metadata:
       labels:
         app: todo-app
+
     spec:
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+
+      volumes:
+        - name: image-cache
+          persistentVolumeClaim:
+            claimName: sentinel-images-pvc
+
       containers:
         - name: todo-app
-          image: todo-app:1.8
+          image: todo-app:1.12
           imagePullPolicy: IfNotPresent
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
+
           env:
             - name: HOST
               value: "0.0.0.0"
-            - name: EXERCISE_VERSION
-              value: "1.8"
-            - name: ACCESS_METHOD
-              value: "ingress"
-            - name: PUBLIC_URL
-              value: "http://sentinel.localhost:8081/"
+
             - name: PORT
               value: "8080"
+
+            - name: EXERCISE_VERSION
+              value: "1.12"
+
+            - name: ACCESS_METHOD
+              value: "ingress"
+
+            - name: PUBLIC_URL
+              value: "http://sentinel.localhost:8081/"
+
+            - name: IMAGE_CACHE_DIR
+              value: "/data/images"
+
+            - name: IMAGE_CACHE_TTL
+              value: "600"
+
+            - name: IMAGE_TIMEOUT
+              value: "10"
+
+          volumeMounts:
+            - name: image-cache
+              mountPath: /data/images
+              readOnly: false
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+            successThreshold: 1

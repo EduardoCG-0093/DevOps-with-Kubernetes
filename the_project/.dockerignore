@@ -1,13 +1,36 @@
+# Python
 .venv/
 __pycache__/
 *.py[cod]
-.git/
-.gitignore
-.env
-.env.*
 .python-version
+
+# Testing and development
+tests/
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+
+# Version control
+.git/
+.gitignore
+
+# Environment files
+.env
+.env.*
+
+# IDE
 .idea/
 .vscode/
+
+# Kubernetes
 manifests/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Runtime artifacts
+*.log
+*.tmp
