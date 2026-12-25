@@ -19,52 +19,71 @@
     <section class="hero" aria-labelledby="title">
       <div class="radar" aria-hidden="true"><i></i></div>
       <div class="intro">
-        <small>NETWORKING LAB &nbsp; / &nbsp; {{ lab_number }}</small>
+        <small>STORAGE LAB &nbsp; / &nbsp; {{ lab_number }}</small>
         <h1 id="title">Task console<span>_</span></h1>
-        <p>{{ description }}</p>
+        <p>Check how Sentinel keeps a snapshot across requests and Pod replacements.</p>
       </div>
     </section>
-    <section class="panel" aria-labelledby="checklist">
-      <div class="heading">
-        <h2 id="checklist">Access checklist</h2>
-        <output aria-live="polite"></output>
+    <div class="grid">
+      <figure class="panel" data-url="{{ url_for('image') }}">
+        <div id="placeholder" role="status">Loading snapshot…</div>
+        <img id="photo" hidden width="1200" height="1200" alt="Random photograph from Lorem Picsum">
+        <noscript>
+          <style>#placeholder,.interactive,.details { display:none }</style>
+          <img src="{{ url_for('image') }}" alt="Random photograph from Lorem Picsum">
+        </noscript>
+        <a class="expand interactive" hidden target="_blank" rel="noopener" aria-label="Open current photograph in a new tab">Full size ↗</a>
+        <figcaption>
+          <div><small id="status" aria-live="polite">LOREM PICSUM</small><strong>Snapshot</strong></div>
+          <span id="dimensions"></span>
+        </figcaption>
+      </figure>
+      <div>
+        <section class="panel" aria-labelledby="checklist">
+          <div class="heading">
+            <h2 id="checklist">Storage checklist</h2>
+            <output aria-live="polite"></output>
+          </div>
+          <progress aria-label="Tasks completed" value="0" max="3"></progress>
+          <form autocomplete="off">
+            <label>
+              <input type="checkbox">
+              <span>Check the image endpoint<code>GET /image</code></span>
+              <b>HTTP</b>
+            </label>
+            <label>
+              <input type="checkbox">
+              <span>Compare two downloads<code>Same SHA-256 within {{ ttl }} seconds</code></span>
+              <b>CACHE</b>
+            </label>
+            <label>
+              <input type="checkbox">
+              <span>{{ 'Restart Flask' if method == 'local' else 'Replace the Pod' }}<code>Verify the cached image survives</code></span>
+              <b>{{ 'LOCAL' if method == 'local' else 'PVC' }}</b>
+            </label>
+            <footer>
+              <span>Manual checks · Saved in this tab</span>
+              <button type="reset">Reset</button>
+            </footer>
+          </form>
+        </section>
+        <section class="panel meta" aria-label="Image cache">
+          <small>IMAGE CACHE &nbsp; / &nbsp; {{ method | upper }}</small>
+          <dl>
+            <dt>Source</dt><dd>Lorem Picsum <span id="image-id"></span></dd>
+            <dt>Lifetime</dt><dd>{{ ttl }} s</dd>
+          </dl>
+          <dl class="details">
+            <dt>File size</dt><dd id="bytes">—</dd>
+            <dt>Saved (UTC)</dt><dd id="saved">—</dd>
+            <dt id="timer-label">Refresh in</dt><dd id="timer">—</dd>
+          </dl>
+          <p id="notice" role="status" hidden></p>
+        </section>
       </div>
-      <progress aria-label="Tasks completed" value="0" max="3"></progress>
-      <form autocomplete="off">
-        <label>
-          <input type="checkbox">
-          <span>{{ action }}<code>{{ command }}</code></span>
-          <b>{{ badge }}</b>
-        </label>
-        <label>
-          <input type="checkbox">
-          <span>Check the HTTP endpoint<code>{{ curl_command }}</code></span>
-          <b>HTTP</b>
-        </label>
-        <label>
-          <input type="checkbox">
-          <span>Find the GET request in Flask logs<code>{{ log_command }}</code></span>
-          <b>LOGS</b>
-        </label>
-        <footer>
-          <span>Manual checks · Changes last until reload.</span>
-          <button type="reset">Reset</button>
-        </footer>
-      </form>
-    </section>
+    </div>
     <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE {{ version }}</aside>
   </main>
-  <script>
-    const form = document.querySelector('form');
-    const progress = document.querySelector('progress');
-    function updateProgress() {
-      const done = form.querySelectorAll(':checked').length;
-      progress.value = done;
-      document.querySelector('output').textContent = done + ' / ' + progress.max + ' complete';
-    }
-    form.addEventListener('change', updateProgress);
-    form.addEventListener('reset', () => requestAnimationFrame(updateProgress));
-    updateProgress();
-  </script>
+  <script defer src="{{ url_for('static', filename='js/sentinel.js') }}"></script>
 </body>
 </html>

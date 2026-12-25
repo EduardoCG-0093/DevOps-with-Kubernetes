@@ -1,60 +1,59 @@
 import os
-import shlex
+import time
 
-from flask import Flask, render_template
+from flask import Flask, Response, render_template
+
+from .image_cache import ImageCache, ImageUnavailable, RETRY_SECONDS
 
 app = Flask(__name__)
 
 PORT = int(os.getenv("PORT", "8080"))
-VERSION = os.getenv("EXERCISE_VERSION", "1.8")
+VERSION = os.getenv("EXERCISE_VERSION", "1.12")
 METHOD = os.getenv("ACCESS_METHOD", "local").strip().lower()
 URL = os.getenv("PUBLIC_URL", f"http://127.0.0.1:{PORT}/")
 
-ACCESS = {
-    "local": (
-        "Verify the local Flask server.",
-        "Start the local server",
-        "uv run the-project",
-        "LOCAL",
-    ),
-    "ingress": (
-        "Verify access to Sentinel through the Kubernetes Ingress controller.",
-        "Inspect the Ingress",
-        "kubectl get ingress todo-app-ingress",
-        "INGRESS",
-    ),
-    "nodeport": (
-        "Verify access to Sentinel through the NodePort Service.",
-        "Inspect the Service",
-        "kubectl get service todo-app-svc",
-        "NODEPORT",
-    ),
-}
+cache = ImageCache()
 
-if METHOD not in ACCESS:
+if METHOD not in {"local", "ingress", "nodeport"}:
     raise ValueError("ACCESS_METHOD must be local, ingress or nodeport")
 if METHOD != "local" and not os.getenv("PUBLIC_URL"):
     raise ValueError("Set PUBLIC_URL to the browser URL for Kubernetes access")
 
 
-@app.route("/")
+@app.get("/")
 def home():
-    description, action, command, badge = ACCESS[METHOD]
     return render_template(
         "index.html",
         version=VERSION,
         lab_number=".".join(part.zfill(2) for part in VERSION.split(".")),
-        description=description,
-        action=action,
-        command=command,
-        badge=badge,
-        curl_command=f"curl -i -- {shlex.quote(URL)}",
-        log_command=(
-            "Check the terminal running Flask"
-            if METHOD == "local"
-            else "kubectl logs deployment/todo-app --tail=15"
-        ),
+        method=METHOD,
+        public_url=URL,
+        ttl=cache.ttl,
     )
+
+
+@app.get("/image")
+def image():
+    try:
+        item = cache.get()
+    except ImageUnavailable as error:
+        app.logger.warning("Image unavailable: %s", error)
+        return Response(
+            "Snapshot unavailable. Please try again later.\n",
+            status=503, mimetype="text/plain",
+            headers={"Cache-Control": "no-store", "Retry-After": str(RETRY_SECONDS)},
+        )
+
+    response = Response(item.data, mimetype="image/jpeg")
+    response.headers.update({
+        "Cache-Control": "no-store",
+        "X-Image-Cache": item.status,
+        "X-Picsum-Id": item.image_id,
+        "X-Saved-At": str(item.saved_at),
+        "X-Remaining-Ms": str(max(0, int((item.expires_at - time.time()) * 1000))),
+        "X-Retry-Seconds": str(RETRY_SECONDS),
+    })
+    return response
 
 
 @app.route("/favicon.ico")
