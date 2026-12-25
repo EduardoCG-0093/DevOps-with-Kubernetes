@@ -41,3 +41,12 @@ seccomp, privilege escalation disabled and all capabilities dropped. The Pod
 disables automatic ServiceAccount token mounting. The observed directory mode
 was 2777. The Reader mount enforced read-only access even with the same UID as
 the Writer. [Process evidence](../evidence/exercise-1.10/security/container-security-context.txt).
+
+## Exercise 1.12 — Sentinel
+
+The Pod runs with UID, GID and fsGroup 10001. It disables automatic token
+mounting, drops all capabilities, disables privilege escalation and selects
+RuntimeDefault seccomp. In this run the directory showed mode 2770 and the
+JPEG showed 0600. The Flask process could create and replace files on the mount.
+
+[Runtime identity](../evidence/exercise-1.12/security/container-security-context.txt) · [Mount](../evidence/exercise-1.12/storage/container-mount.txt)

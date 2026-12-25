@@ -6,6 +6,77 @@ A Python-based web application developed as part of the University of Helsinki's
 
 This application will be progressively extended throughout the course, introducing containerization, Kubernetes networking, persistent storage, microservices, and deployment automation.
 
+## Exercise 1.12 — Persistent image cache
+
+Sentinel serves a random 1200 × 1200 JPEG from Lorem Picsum. Open
+[Sentinel](http://sentinel.localhost:8081/) through Traefik. The page
+shows the image ID, size, UTC save time and time left before renewal.
+
+![Sentinel with its persistent snapshot](../docs/screenshots/exercise-1.12-sentinel-persistent-cache.png)
+
+### Run on the dwk cluster
+
+Start from the repository root with the existing three-node k3d lab.
+[Prepare the local volume](../infrastructure/storage/README.md#sentinel-image-storage)
+before applying the Deployment. The claim may remain Pending until a Pod uses it.
+
+```bash
+(
+  set -eu
+  docker build -t todo-app:1.12 the_project
+  k3d image import todo-app:1.12 --cluster dwk
+  lab=(kubectl --context k3d-dwk -n default)
+  "${lab[@]}" apply -f the_project/manifests/
+  "${lab[@]}" rollout status deployment/todo-app --timeout=180s
+  "${lab[@]}" get pvc sentinel-images-pvc
+  curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS \
+    --max-time 45 -D - -o /dev/null http://sentinel.localhost:8081/image
+)
+```
+
+### How the cache works
+
+The [Flask routes](src/the_project/__init__.py) serve HTML on `/` and the snapshot
+on `/image`. The [cache](src/the_project/image_cache.py) locks the directory's
+snapshot operation, validates the JPEG with Pillow and publishes it with
+`os.replace`. The file modification time preserves the original expiry across
+process and Pod replacements.
+
+| Setting | Deployment value | Purpose |
+|---|---|---|
+| IMAGE_CACHE_DIR | /data/images | Mounted PVC directory |
+| IMAGE_CACHE_TTL | 600 | Seconds from save time until expiry |
+| IMAGE_TIMEOUT | 10 | Network timeout in seconds |
+
+| X-Image-Cache | Meaning |
+|---|---|
+| MISS | First successful download |
+| HIT | Existing JPEG still valid |
+| REFRESH | Expired JPEG replaced |
+| STALE | Last valid JPEG served during an upstream failure or retry delay |
+
+With no usable JPEG and a failed download, `/image` returns HTTP 503 with
+`Retry-After: 30`. The readiness probe checks `/` so the UI can still load.
+The [browser script](src/the_project/static/js/sentinel.js) requests an image
+when the visible tab reaches expiry and checks again on visibility changes.
+The server refreshes on demand. A closed tab can leave an expired file on disk.
+
+### Local verification
+
+Run these commands from the repository root. The lifecycle test uses simulated
+Picsum responses, fresh Python processes and a separate 15-second test TTL.
+
+```bash
+cd the_project
+uv run --locked python tests/test_image_cache.py
+uv run --locked python tests/test_snapshot_lifecycle.py
+```
+
+[Deployment](manifests/deployment.yaml) · [Claim](manifests/persistentvolumeclaim.yaml) · [Lab evidence](../docs/evidence/exercise-1.12/README.md)
+
+Earlier exercises below describe historical configurations. Use their matching
+Git tags to reproduce them, especially the previous Ingress setup.
+
 ## Exercise 1.2 — The Project, Step 1
 
 ### Objectives

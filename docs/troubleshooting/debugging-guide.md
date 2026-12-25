@@ -133,3 +133,16 @@ kubectl --context k3d-dwk -n default describe ingress log-output-ingress
 
 Compare the [observed routes](../evidence/exercise-1.9/networking/shared-ingress-routing.txt).
 A response status alone cannot identify the backend.
+
+## Exercise 1.12 — An expired image remains on disk
+
+Check the browser Network panel for a fetch to `/image` and inspect
+`kubectl --context k3d-dwk -n default logs deployment/todo-app --since=30m`.
+The readiness probe requests only `/`. Hidden tabs defer refresh checks.
+A direct request to `/image` may itself renew the file, so observe browser
+traffic first. A STALE result indicates a failed refresh or retry delay.
+
+The first passive observation timed out 120 seconds after expiry. A new
+image appeared 182.681 seconds after expiry. The logs show no completed
+image request in that gap until renewal. The exact cause remains unknown.
+[Timeline](../evidence/exercise-1.12/cache/expiration-analysis.txt) · [Later browser fetch](../screenshots/exercise-1.12-automatic-fetch.png)

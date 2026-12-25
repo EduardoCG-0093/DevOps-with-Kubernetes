@@ -1,0 +1,54 @@
+=== Docker containers: state and restart count ===
+server-0 running 0
+agent-0 running 8
+agent-1 running 0
+serverlb running 0
+=== Kubernetes API: k3d-dwk ===
+https://127.0.0.1:6444
+ok
+NAME               STATUS   ROLES           AGE    VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-dwk-agent-0    Ready    <none>          6d5h   v1.35.5+k3s1   172.19.0.4    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-agent-1    Ready    <none>          6d5h   v1.35.5+k3s1   172.19.0.3    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-server-0   Ready    control-plane   6d5h   v1.35.5+k3s1   172.19.0.2    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+node/k3d-dwk-server-0 condition met
+node/k3d-dwk-agent-0 condition met
+node/k3d-dwk-agent-1 condition met
+NAMESPACE     NAME                                      READY   STATUS    RESTARTS         AGE
+default       log-output-6b6ccc5449-d675k               2/2     Running   2 (3h39m ago)    25h
+default       ping-pong-768f57d5c7-g4cwm                1/1     Running   1 (3h39m ago)    25h
+default       todo-app-5895bfd44c-6fbhm                 1/1     Running   0                36m
+kube-system   coredns-8db54c48d-ls7xj                   1/1     Running   7 (3h39m ago)    5d23h
+kube-system   local-path-provisioner-5d9d9885bc-fxl85   1/1     Running   6 (3h39m ago)    5d23h
+kube-system   metrics-server-786d997795-dbrpv           1/1     Running   5 (3h39m ago)    5d23h
+kube-system   svclb-traefik-f8d74004-6pzfk              2/2     Running   12 (3h39m ago)   6d5h
+kube-system   svclb-traefik-f8d74004-bccbm              2/2     Running   12 (3h39m ago)   6d5h
+kube-system   svclb-traefik-f8d74004-swflr              2/2     Running   19 (3h39m ago)   6d5h
+kube-system   traefik-9bcdbbd9-whs6f                    1/1     Running   6 (3h39m ago)    6d5h
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/log-output   1/1     1            1           6d5h
+deployment.apps/ping-pong    1/1     1            1           2d4h
+deployment.apps/todo-app     1/1     1            1           6d5h
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes       ClusterIP   10.43.0.1       <none>        443/TCP   6d5h
+service/log-output-svc   ClusterIP   10.43.193.250   <none>        80/TCP    3d
+service/ping-pong-svc    ClusterIP   10.43.76.181    <none>        80/TCP    2d4h
+service/todo-app-svc     ClusterIP   10.43.237.55    <none>        80/TCP    6d5h
+
+NAME                                           CLASS     HOSTS                ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/log-output-ingress   traefik   *                    172.19.0.2,172.19.0.3,172.19.0.4   80      2d4h
+ingress.networking.k8s.io/todo-app-ingress     traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      2d9h
+deployment.apps/log-output condition met
+deployment.apps/todo-app condition met
+deployment.apps/ping-pong condition met
+=== Persistent storage ===
+dwk-shared-pv -> Bound default/dwk-shared-pvc | dwk-shared-pvc -> Bound dwk-shared-pv
+sentinel-images-pv -> Bound default/sentinel-images-pvc | sentinel-images-pvc -> Bound sentinel-images-pv
+http://sentinel.localhost:8081/ HTTP 200
+Sentinel title, exercise 1.12 and snapshot UI verified.
+Sentinel cache mount verified. TTL 600 s.
+snapshot-379.jpg | 215746 bytes | age 545 s | fresh
+http://log-output-svc/ HTTP 200
+Log Output verified. Ping / Pongs: 3
+ping-pong-svc:80 TCP connected. No HTTP request sent.
+Requested checks passed.

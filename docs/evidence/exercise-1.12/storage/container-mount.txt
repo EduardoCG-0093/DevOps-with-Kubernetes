@@ -1,0 +1,22 @@
+=== Container Identity ===
+uid=10001 gid=10001 groups=10001
+
+=== Cache Directory ===
+drwxrws--- 2 10001 10001 4096 Dec 25 04:14 /data/images
+
+=== Cache Contents ===
+total 8
+drwxrws--- 2 10001 10001 4096 Dec 25 04:14 .
+drwxr-xr-x 3     0     0 4096 Dec 25 05:45 ..
+
+=== Filesystem ===
+Filesystem      Size  Used Avail Use% Mounted on
+overlay        1007G  9.9G  946G   2% /data/images
+
+=== Mount Information ===
+1668 1660 0:88 /var/lib/dwk/storage/sentinel-images /data/images rw,relatime - overlay overlay rw,lowerdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/141/fs:/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/7/fs,upperdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/142/fs,workdir=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/142/work
+
+=== Cache Configuration ===
+/data/images
+600
+10

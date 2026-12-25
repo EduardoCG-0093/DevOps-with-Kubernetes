@@ -1,0 +1,44 @@
+=== Before Pod Replacement ===
+Pod: todo-app-5895bfd44c-qxqdw
+Pod UID: d7592249-43dc-476e-92a4-4b0be1b4df10
+PV UID: ed0a2be9-0004-4a5e-a6b7-20e3f4351f35
+PVC UID: 71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+Image ID: 499
+Cache status: HIT
+Saved at: 1798177928.6756248
+Remaining TTL: 259400 ms
+Device/Inode: 88:113455
+SHA256: e2587a4a06f52cf1e909252aa03c24e574867e0360d370806a462289fca401fa
+
+=== Replacing Sentinel Pod ===
+pod "todo-app-5895bfd44c-qxqdw" deleted from default namespace
+pod/todo-app-5895bfd44c-6fbhm condition met
+
+=== Storage Before New HTTP Request ===
+total 96
+drwxrws--- 2 10001 10001  4096 Dec 25 05:52 .
+drwxr-xr-x 3     0     0  4096 Dec 25 05:57 ..
+-rw-r--r-- 1 10001 10001     0 Dec 25 05:52 .snapshot.lock
+-rw------- 1 10001 10001 86115 Dec 25 05:52 snapshot-499.jpg
+Stored SHA256: e2587a4a06f52cf1e909252aa03c24e574867e0360d370806a462289fca401fa
+
+=== After Pod Replacement ===
+Pod: todo-app-5895bfd44c-6fbhm
+Pod UID: f6bf36ff-059b-4e42-a680-eec492d7b83b
+PV UID: ed0a2be9-0004-4a5e-a6b7-20e3f4351f35
+PVC UID: 71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+Image ID: 499
+Cache status: HIT
+Saved at: 1798177928.6756248
+Remaining TTL: 221062 ms
+Device/Inode: 88:113455
+SHA256: e2587a4a06f52cf1e909252aa03c24e574867e0360d370806a462289fca401fa
+
+=== Persistence Validation ===
+PASS: Pod replaced successfully
+PASS: PV and PVC identities preserved
+PASS: File device and inode preserved
+PASS: Image content preserved
+PASS: Cache metadata and original TTL preserved
+
+PASS: Persistent image cache survived Pod replacement

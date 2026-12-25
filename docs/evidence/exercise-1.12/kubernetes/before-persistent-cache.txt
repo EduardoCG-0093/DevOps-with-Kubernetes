@@ -1,0 +1,44 @@
+=== Current Deployment ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES         SELECTOR
+todo-app   1/1     1            1           6d4h   todo-app     todo-app:1.8   app=todo-app
+
+=== Current ReplicaSets ===
+NAME                  DESIRED   CURRENT   READY   AGE
+todo-app-56ff7f45bc   0         0         0       6d4h
+todo-app-76f557fd65   1         1         1       2d3h
+todo-app-85d8bb4dcc   0         0         0       2d7h
+
+=== Current Pods ===
+NAME                        READY   STATUS    RESTARTS       AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+todo-app-76f557fd65-m5c57   1/1     Running   3 (164m ago)   46h   10.42.1.34   k3d-dwk-agent-1   <none>           <none>
+
+=== Current Image ===
+todo-app:1.8
+
+=== Current Container Identity ===
+uid=10001 gid=0(root) groups=0(root)
+
+=== Current Service ===
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE    SELECTOR
+todo-app-svc   ClusterIP   10.43.237.55   <none>        80/TCP    6d4h   app=todo-app
+
+=== Current Ingress ===
+NAME               CLASS     HOSTS                ADDRESS                            PORTS   AGE
+todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      2d8h
+
+=== Persistent Volumes ===
+NAME                 CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM                    STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+dwk-shared-pv        1Gi        RWO            Retain           Bound       default/dwk-shared-pvc   dwk-local      <unset>                          29h
+sentinel-images-pv   1Gi        RWO            Retain           Available                            dwk-local      <unset>                          80m
+
+=== Persistent Volume Claims ===
+NAMESPACE   NAME                  STATUS    VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+default     dwk-shared-pvc        Bound     dwk-shared-pv   1Gi        RWO            dwk-local      <unset>                 29h
+default     sentinel-images-pvc   Pending                                             dwk-local      <unset>                 79m
+
+=== Deployment History ===
+deployment.apps/todo-app
+REVISION  CHANGE-CAUSE
+3         Exercise 1.5 - Serve Sentinel UI at GET / with todo-app:1.5
+4         Exercise 1.8 - Configure Sentinel for Ingress access
+5         Exercise 1.9 - Configure Sentinel for host-based Ingress routing

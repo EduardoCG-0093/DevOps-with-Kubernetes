@@ -1,0 +1,27 @@
+=== Sentinel Cache Expiration Analysis ===
+
+Previous image ID: 931
+Previous image bytes: 31716
+Previous SHA256: abe795c3df728d5852288fc10828e43bd12b1d4977ad647e2ca6dd6b0305fb98
+Previous saved UTC: 2026-12-25T06:02:14.785000+00:00
+Expected expiry UTC: 2026-12-25T06:12:14.785000+00:00
+
+New image ID: 62
+New image bytes: 114675
+New saved UTC: 2026-12-25T06:15:17.466382+00:00
+Subsequent cache status: HIT
+
+Configured TTL: 600 seconds
+Observed storage interval: 782.681 seconds
+Renewal after expiry: 182.681 seconds
+
+PASS: Configured TTL is 600 seconds
+PASS: Original TTL respected
+PASS: Renewal occurred after expiry
+PASS: Picsum image ID changed
+PASS: Image size changed
+PASS: New image is JPEG
+PASS: Renewed image reused
+
+PASS: Persistent cache renewal verified
+NOTE: Automatic browser refresh timing remains unverified.

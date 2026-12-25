@@ -1,0 +1,63 @@
+=== Persistent Volumes ===
+NAME                 CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                         STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE   VOLUMEMODE
+dwk-shared-pv        1Gi        RWO            Retain           Bound    default/dwk-shared-pvc        dwk-local      <unset>                          29h   Filesystem
+sentinel-images-pv   1Gi        RWO            Retain           Bound    default/sentinel-images-pvc   dwk-local      <unset>                          87m   Filesystem
+
+=== Persistent Volume Claims ===
+NAMESPACE   NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+default     dwk-shared-pvc        Bound    dwk-shared-pv        1Gi        RWO            dwk-local      <unset>                 29h   Filesystem
+default     sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 87m   Filesystem
+
+=== Sentinel Persistent Volume ===
+Name:              sentinel-images-pv
+Labels:            app.kubernetes.io/component=storage
+                   app.kubernetes.io/part-of=dwk
+                   storage=sentinel-images
+Annotations:       pv.kubernetes.io/bound-by-controller: yes
+Finalizers:        [kubernetes.io/pv-protection]
+StorageClass:      dwk-local
+Status:            Bound
+Claim:             default/sentinel-images-pvc
+Reclaim Policy:    Retain
+Access Modes:      RWO
+VolumeMode:        Filesystem
+Capacity:          1Gi
+Node Affinity:
+  Required Terms:
+    Term 0:        kubernetes.io/hostname in [k3d-dwk-agent-1]
+Message:
+Source:
+    Type:  LocalVolume (a persistent volume backed by local storage on a node)
+    Path:  /var/lib/dwk/storage/sentinel-images
+Events:    <none>
+
+=== Sentinel Persistent Volume Claim ===
+Name:          sentinel-images-pvc
+Namespace:     default
+StorageClass:  dwk-local
+Status:        Bound
+Volume:        sentinel-images-pv
+Labels:        app.kubernetes.io/component=storage
+               app.kubernetes.io/name=todo-app
+               app.kubernetes.io/part-of=dwk
+Annotations:   pv.kubernetes.io/bind-completed: yes
+               pv.kubernetes.io/bound-by-controller: yes
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      1Gi
+Access Modes:  RWO
+VolumeMode:    Filesystem
+Used By:       todo-app-5895bfd44c-qxqdw
+Events:
+  Type    Reason                Age                    From                         Message
+  ----    ------                ----                   ----                         -------
+  Normal  WaitForFirstConsumer  7m24s (x322 over 87m)  persistentvolume-controller  waiting for first consumer to be created before binding
+
+=== Pod Placement ===
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+todo-app-5895bfd44c-qxqdw   1/1     Running   0          2m31s   10.42.1.37   k3d-dwk-agent-1   <none>           <none>
+
+=== Pod Volume References ===
+image-cache -> sentinel-images-pvc
+
+=== Container Volume Mounts ===
+image-cache -> /data/images

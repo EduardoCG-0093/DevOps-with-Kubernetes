@@ -1,0 +1,15 @@
+Flask test client | simulated Picsum | fresh process per request | TTL 15s
+GET /image 200 MISS downloads=1 sha256=083f35ff3b790efce300816320e3b893e740fdd8c874e8824672d108b0ad2f38
+GET /image 200 HIT downloads=0 sha256=083f35ff3b790efce300816320e3b893e740fdd8c874e8824672d108b0ad2f38
+PASS restart preserved image and expiry. Waiting for TTL...
+GET /image 200 REFRESH downloads=1 sha256=bb89077471b8bd7e89715f77032f3c9d5702df7351dde8419c400cb24eeed028
+GET /image 200 STALE downloads=1 sha256=bb89077471b8bd7e89715f77032f3c9d5702df7351dde8419c400cb24eeed028
+GET /image 200 STALE downloads=0 sha256=bb89077471b8bd7e89715f77032f3c9d5702df7351dde8419c400cb24eeed028
+GET /image 200 REFRESH downloads=1 sha256=539a7cc24d30d8be762bd255387f305a749175d6a8f6a82f54b5ccd7159dff2b
+GET /image 503 UNAVAILABLE downloads=1 sha256=126ad0d3f932eec0e3a7c7d32d45e22bc6c1e68306bd0b53618797182cade006
+.
+----------------------------------------------------------------------
+Ran 1 test in 24.311s
+
+OK
+PASS expiry, fallback, retry, recovery and offline startup

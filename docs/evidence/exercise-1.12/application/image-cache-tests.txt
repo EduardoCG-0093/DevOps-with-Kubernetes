@@ -1,0 +1,20 @@
+test_atomic_failure (__main__.CacheTests.test_atomic_failure) ... ok
+test_bad_jpegs (__main__.CacheTests.test_bad_jpegs) ... ok
+test_bad_settings (__main__.CacheTests.test_bad_settings) ... ok
+test_before_and_at_expiry (__main__.CacheTests.test_before_and_at_expiry) ... ok
+test_concurrent_requests (__main__.CacheTests.test_concurrent_requests) ... ok
+test_corruption (__main__.CacheTests.test_corruption) ... ok
+test_default_ttl (__main__.CacheTests.test_default_ttl) ... ok
+test_duplicate_retry (__main__.CacheTests.test_duplicate_retry) ... ok
+test_environment (__main__.CacheTests.test_environment) ... ok
+test_first_download (__main__.CacheTests.test_first_download) ... ok
+test_http_headers (__main__.CacheTests.test_http_headers) ... ok
+test_invalid_download_preserves_old (__main__.CacheTests.test_invalid_download_preserves_old) ... ok
+test_new_process (__main__.CacheTests.test_new_process) ... ok
+test_offline_without_image (__main__.CacheTests.test_offline_without_image) ... ok
+test_stale_and_retry (__main__.CacheTests.test_stale_and_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.934s
+
+OK

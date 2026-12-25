@@ -1,0 +1,33 @@
+=== Runtime Identity ===
+UID: 10001
+GID: 10001
+=== Python Runtime ===
+3.13.18 (main, Dec 19 2026, 03:03:39) [GCC 14.2.0]
+=== Dependencies ===
+flask: 3.1.3
+werkzeug: 3.1.9
+pillow: 13.0.0
+=== Installed Package ===
+/app/.venv/lib/python3.13/site-packages/the_project
+=== Application Files ===
+PASS: image_cache.py (5339 bytes)
+PASS: templates/index.html (3904 bytes)
+PASS: static/css/style.css (5687 bytes)
+PASS: static/js/sentinel.js (3745 bytes)
+PASS: static/images/favicon.svg (208 bytes)
+=== Flask Routes ===
+/static/<path:filename>        static
+/                              home
+/image                         image
+/favicon.ico                   favicon
+=== Cache Defaults ===
+Directory: /data/images
+TTL: 600
+Timeout: 10
+=== Offline HTTP Validation ===
+/ | HTTP 200
+/static/css/style.css | HTTP 200
+/static/js/sentinel.js | HTTP 200
+/static/images/favicon.svg | HTTP 200
+/favicon.ico | HTTP 200
+PASS: Container packaging verified

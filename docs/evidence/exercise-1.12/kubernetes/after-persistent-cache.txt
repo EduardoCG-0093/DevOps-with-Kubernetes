@@ -1,0 +1,55 @@
+=== Deployment ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES          SELECTOR
+todo-app   1/1     1            1           6d4h   todo-app     todo-app:1.12   app=todo-app
+
+=== ReplicaSets ===
+NAME                  DESIRED   CURRENT   READY   AGE
+todo-app-56ff7f45bc   0         0         0       6d4h
+todo-app-5895bfd44c   1         1         1       3m57s
+todo-app-76f557fd65   0         0         0       2d3h
+todo-app-85d8bb4dcc   0         0         0       2d7h
+
+=== Pods ===
+NAME                          READY   STATUS    RESTARTS       AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-6b6ccc5449-d675k   2/2     Running   2 (173m ago)   24h     10.42.2.57   k3d-dwk-agent-0   <none>           <none>
+ping-pong-768f57d5c7-g4cwm    1/1     Running   1 (173m ago)   24h     10.42.2.56   k3d-dwk-agent-0   <none>           <none>
+todo-app-5895bfd44c-qxqdw     1/1     Running   0              3m56s   10.42.1.37   k3d-dwk-agent-1   <none>           <none>
+
+=== Deployment History ===
+deployment.apps/todo-app
+REVISION  CHANGE-CAUSE
+3         Exercise 1.5 - Serve Sentinel UI at GET / with todo-app:1.5
+4         Exercise 1.8 - Configure Sentinel for Ingress access
+5         Exercise 1.9 - Configure Sentinel for host-based Ingress routing
+6         Exercise 1.12 - Add persistent image caching to Sentinel
+
+
+=== Service ===
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE    SELECTOR
+todo-app-svc   ClusterIP   10.43.237.55   <none>        80/TCP    6d4h   app=todo-app
+
+=== EndpointSlices ===
+NAME                 ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+todo-app-svc-vf9ng   IPv4          8080    10.42.1.37   6d4h
+
+=== Ingress ===
+NAME                 CLASS     HOSTS                ADDRESS                            PORTS   AGE
+log-output-ingress   traefik   *                    172.19.0.2,172.19.0.3,172.19.0.4   80      2d3h
+todo-app-ingress     traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      2d8h
+
+=== Application Logs ===
+10.42.1.1 - - [25/Dec/2026 05:48:26] "GET / HTTP/1.1" 200 -
+10.42.1.1 - - [25/Dec/2026 05:48:31] "GET / HTTP/1.1" 200 -
+10.42.1.1 - - [25/Dec/2026 05:48:36] "GET / HTTP/1.1" 200 -
+10.42.1.1 - - [25/Dec/2026 05:48:41] "GET / HTTP/1.1" 200 -
+10.42.1.1 - - [25/Dec/2026 05:48:46] "GET / HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:48] "GET / HTTP/1.1" 200 -
+10.42.1.1 - - [25/Dec/2026 05:48:51] "GET / HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:53] "GET / HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:53] "GET /static/css/style.css HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:53] "GET /static/js/sentinel.js HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:53] "GET /static/images/favicon.svg HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:53] "GET /favicon.ico HTTP/1.1" 200 -
+10.42.1.33 - - [25/Dec/2026 05:48:53] "[33mGET /unknown HTTP/1.1[0m" 404 -
+10.42.1.1 - - [25/Dec/2026 05:48:56] "GET / HTTP/1.1" 200 -
+10.42.1.1 - - [25/Dec/2026 05:49:01] "GET / HTTP/1.1" 200 -

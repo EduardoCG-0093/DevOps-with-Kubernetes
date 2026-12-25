@@ -1,0 +1,23 @@
+=== Container Cache ===
+total 96
+drwxrws--- 2 10001 10001  4096 Dec 25 05:52 .
+drwxr-xr-x 3     0     0  4096 Dec 25 05:45 ..
+-rw-r--r-- 1 10001 10001     0 Dec 25 05:52 .snapshot.lock
+-rw------- 1 10001 10001 86115 Dec 25 05:52 snapshot-499.jpg
+
+=== Node Cache ===
+total 96
+drwxrws--- 2 10001 10001  4096 Dec 25 05:52 .
+drwxr-xr-x 3     0     0  4096 Dec 25 04:14 ..
+-rw-r--r-- 1 10001 10001     0 Dec 25 05:52 .snapshot.lock
+-rw------- 1 10001 10001 86115 Dec 25 05:52 snapshot-499.jpg
+
+=== Container Image Metadata ===
+  File: /data/images/snapshot-499.jpg
+  Size: 86115     	Blocks: 176        IO Block: 4096   regular file
+Device: 0,88	Inode: 113455      Links: 1
+Access: (0600/-rw-------)  Uid: (10001/ UNKNOWN)   Gid: (10001/ UNKNOWN)
+Access: 2026-12-25 05:52:46.867557144 +0000
+Modify: 2026-12-25 05:52:08.675624793 +0000
+Change: 2026-12-25 05:52:08.679560274 +0000
+ Birth: 2026-12-25 05:52:08.671560274 +0000

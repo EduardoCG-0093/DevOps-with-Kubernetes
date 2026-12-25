@@ -63,3 +63,16 @@ leaves the request counter unchanged. Check external routing separately with
 Run `python3 scripts/emptydir-monitor.py --output /tmp/dwk-sample --seconds 120`
 with a new output directory for each run. Ctrl+C preserves partial samples and
 returns 130. The monitor only observes the cluster.
+
+## Exercise 1.12 — Sentinel health
+
+Run `bash scripts/cluster-health.sh --todo` from the repository root.
+The general check requires both PV/PVC pairs to be Bound. Complete the
+Sentinel rollout first. The Todo check compares the HTML exercise label to
+the Deployment, checks the image and JavaScript references, then inspects the
+mount, permissions, TTL and snapshot metadata from inside the container.
+A cold or expired cache is valid. The health check never calls `/image`.
+
+Use `bash scripts/cluster-health.sh --all` to include Log Output and a TCP
+check of Ping Pong. The [five HTTP samples](../evidence/exercise-1.12/operations/sentinel-version.csv)
+cover the HTML page only.

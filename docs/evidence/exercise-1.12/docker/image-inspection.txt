@@ -1,0 +1,20 @@
+=== Image Configuration ===
+Image ID: sha256:7534e77386b173e424137d060164b2c44133d8a05a4a3d72a972b39c18de0f49
+Created: 2026-12-24T23:22:35.43626189-06:00
+Architecture: amd64
+Operating System: linux
+Size: 273279681 bytes
+Configured User: 10001:10001
+Working Directory: /app
+Command: ["/app/.venv/bin/the-project"]
+Exposed Ports: {"8080/tcp":{}}
+
+=== Environment Variables ===
+PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LANG=C.UTF-8
+GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
+PYTHON_VERSION=3.13.18
+PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68
+UV_PYTHON_DOWNLOADS=0
+PYTHONUNBUFFERED=1
+PORT=8080
