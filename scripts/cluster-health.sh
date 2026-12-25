@@ -32,31 +32,22 @@ done
 
 echo '=== Persistent storage ==='
 
-"${k[@]}" get pv dwk-shared-pv || failed=1
+check_binding() {
+    local pv=$1 pvc=$2 volume claim
+    volume=$("${k[@]}" get pv "$pv" \
+        -o jsonpath='{.status.phase}{" "}{.spec.claimRef.namespace}{"/"}{.spec.claimRef.name}') || return 1
+    claim=$("${k[@]}" -n default get pvc "$pvc" \
+        -o jsonpath='{.status.phase}{" "}{.spec.volumeName}') || return 1
 
-"${k[@]}" -n default get pvc dwk-shared-pvc || failed=1
+    echo "$pv -> $volume | $pvc -> $claim"
+    if [[ $volume != "Bound default/$pvc" || $claim != "Bound $pv" ]]; then
+        echo "Unexpected binding for $pv and default/$pvc." >&2
+        return 1
+    fi
+}
 
-if pv_phase=$("${k[@]}" get pv dwk-shared-pv \
-    -o jsonpath='{.status.phase}') &&
-    [[ "$pv_phase" == "Bound" ]]; then
-
-    echo "Persistent Volume is Bound."
-
-else
-    echo "Persistent Volume is unavailable or not Bound." >&2
-    failed=1
-fi
-
-if pvc_status=$("${k[@]}" -n default get pvc dwk-shared-pvc \
-    -o jsonpath='{.status.phase}{" "}{.spec.volumeName}') &&
-    [[ "$pvc_status" == "Bound dwk-shared-pv" ]]; then
-
-    echo "Persistent Volume Claim binding verified."
-
-else
-    echo "Unexpected Persistent Volume Claim binding." >&2
-    failed=1
-fi
+check_binding dwk-shared-pv dwk-shared-pvc || failed=1
+check_binding sentinel-images-pv sentinel-images-pvc || failed=1
 
 check_todo() {
     local url=http://sentinel.localhost:8081/ result code body
@@ -72,7 +63,47 @@ check_todo() {
         echo "Unexpected page. Sentinel title missing." >&2
         return 1
     fi
-    echo "Sentinel title verified."
+    local version
+    version=$("${k[@]}" -n default get deployment todo-app \
+        -o jsonpath='{.spec.template.spec.containers[?(@.name=="todo-app")].env[?(@.name=="EXERCISE_VERSION")].value}') || return 1
+    if [[ -z $version || $body != *"EXERCISE $version</aside>"* ||
+          $body != *'data-url="/image"'* || $body != *'src="/static/js/sentinel.js"'* ]]; then
+        echo "Unexpected Sentinel version or missing snapshot UI." >&2
+        return 1
+    fi
+    echo "Sentinel title, exercise $version and snapshot UI verified."
+
+    # Inspect the mounted directory without fetching /image or modifying the cache.
+    "${k[@]}" -n default exec -i deployment/todo-app -c todo-app -- python - <<'CACHE'
+import os
+from pathlib import Path
+from time import time
+
+directory = Path("/data/images")
+if os.getenv("IMAGE_CACHE_DIR") != str(directory) or os.getenv("IMAGE_CACHE_TTL") != "600":
+    raise SystemExit("Unexpected Sentinel cache directory or TTL.")
+with open("/proc/self/mountinfo") as mounts:
+    if not any(row[4] == str(directory) and "rw" in row[5].split(",")
+               for row in map(str.split, mounts)):
+        raise SystemExit("Missing read-write mount at /data/images.")
+if not os.access(directory, os.R_OK | os.W_OK | os.X_OK):
+    raise SystemExit("Insufficient access to /data/images.")
+print("Sentinel cache mount verified. TTL 600 s.")
+try:
+    images = list(directory.glob("snapshot-*.jpg"))
+    if images:
+        latest = max(images, key=lambda path: path.stat().st_mtime)
+        info = latest.stat()
+        if not info.st_size:
+            raise SystemExit("Empty Sentinel snapshot.")
+        age = max(0, time() - info.st_mtime)
+        state = "fresh" if age < 600 else "expired, awaiting refresh"
+        print(f"{latest.name} | {info.st_size} bytes | age {int(age)} s | {state}")
+    else:
+        print("No snapshot yet. The cache is populated on demand.")
+except FileNotFoundError:
+    print("Snapshot changed during inspection. Check again if needed.")
+CACHE
 }
 
 check_log_output() {
