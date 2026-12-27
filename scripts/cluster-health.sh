@@ -46,8 +46,33 @@ check_binding() {
     fi
 }
 
-check_binding dwk-shared-pv dwk-shared-pvc || failed=1
 check_binding sentinel-images-pv sentinel-images-pvc || failed=1
+
+# Exercise 2.1: the historical PVC may exist but neither app should use it.
+check_http_layout() {
+    "${k[@]}" -n default get deployment log-output ping-pong -o json |
+        python3 -c '
+import json
+import sys
+
+apps = {d["metadata"]["name"]: d["spec"]["template"]["spec"]
+        for d in json.load(sys.stdin)["items"]}
+for name in ("log-output", "ping-pong"):
+    spec = apps[name]
+    for volume in spec.get("volumes", []):
+        if volume.get("persistentVolumeClaim", {}).get("claimName") == "dwk-shared-pvc":
+            raise SystemExit(f"{name} still uses the counter PVC.")
+    for container in spec["containers"]:
+        if any(e["name"] == "COUNTER_FILE" for e in container.get("env", [])):
+            raise SystemExit(f"{name} still uses COUNTER_FILE.")
+if not any(v["name"] == "shared-logs" and "emptyDir" in v
+           for v in apps["log-output"].get("volumes", [])):
+    raise SystemExit("Log Output needs shared-logs as emptyDir.")
+print("HTTP layout verified. Writer and Reader retain shared-logs.")
+'
+}
+
+check_http_layout || failed=1
 
 check_todo() {
     local url=http://sentinel.localhost:8081/ result code body
@@ -153,12 +178,29 @@ PY
 }
 
 check_ping() {
-    # GET /pingpong increments the counter. Only test DNS and TCP here.
+    # Only read the counter. Never call the incrementing endpoint.
     "${k[@]}" -n default exec -i deployment/log-output -c log-reader -- python - <<'PYTHON'
-import socket
+import os
+from http.client import HTTPConnection, HTTPException
 
-with socket.create_connection(("ping-pong-svc", 80), timeout=5):
-    print("ping-pong-svc:80 TCP connected. No HTTP request sent.")
+if os.getenv("PING_PONG_URL") != "http://ping-pong-svc/pings":
+    raise SystemExit("Unexpected PING_PONG_URL in Log Reader.")
+conn = HTTPConnection("ping-pong-svc", 80, timeout=5)
+try:
+    conn.request("GET", "/pings")
+    response = conn.getresponse()
+    print(f"http://ping-pong-svc/pings HTTP {response.status}")
+    if response.status != 200 or response.headers.get_content_type() != "text/plain":
+        raise SystemExit("Expected HTTP 200 and plain text from Ping Pong.")
+    raw = response.read(128)
+    count = raw.removesuffix(b"\n")
+    if len(raw) >= 128 or response.length not in (0, None) or not count.isdigit():
+        raise SystemExit("Invalid or incomplete Ping Pong counter.")
+    print(f"Ping Pong verified. Read-only counter: {int(count)}")
+except (OSError, HTTPException) as error:
+    raise SystemExit(f"Ping Pong request failed: {error!r}")
+finally:
+    conn.close()
 PYTHON
 }
 
