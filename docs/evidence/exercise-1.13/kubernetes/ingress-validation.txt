@@ -1,0 +1,20 @@
+=== Sentinel 1.13 Ingress Validation ===
+
+PASS: Ingress HTTP 200
+PASS: Sentinel title
+PASS: Exercise version
+PASS: Todo form
+PASS: Todo input
+PASS: Character limit
+PASS: Send button
+PASS: Three predefined todos
+PASS: Progress indicator
+PASS: Snapshot integration
+PASS: JavaScript available
+PASS: Todo JavaScript
+PASS: Stylesheet available
+PASS: Todo styles
+
+Total: 14
+Passed: 14
+Failed: 0

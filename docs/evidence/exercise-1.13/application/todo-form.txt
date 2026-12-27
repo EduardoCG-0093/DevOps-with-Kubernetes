@@ -1,0 +1,13 @@
+            <output id="completed" aria-live="polite">0 / 3 complete</output>
+          <progress aria-label="Tasks completed" value="0" max="3"></progress>
+          <form id="composer" autocomplete="off">
+            <label for="task">New todo</label>
+            <input id="task" type="text" maxlength="140" required
+                   placeholder="What needs doing?" aria-describedby="count task-note">
+            <button type="submit" disabled>Send</button>
+          <ul id="tasks">
+            <li><label><input type="checkbox"><span>Review the deployment manifest</span></label></li>
+            <li><label><input type="checkbox"><span>Deploy Sentinel to the cluster</span></label></li>
+            <li><label><input type="checkbox"><span>Verify the snapshot after a Pod restart</span></label></li>
+          <footer id="task-note">Changes stay on this page until you reload.</footer>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.13</aside>

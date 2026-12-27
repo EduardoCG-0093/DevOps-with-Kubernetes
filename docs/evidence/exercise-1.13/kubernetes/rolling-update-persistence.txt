@@ -1,0 +1,40 @@
+=== Sentinel Rolling Update ===
+Pod before: todo-app-5895bfd44c-6fbhm
+Pod after:  todo-app-5dbcb499f-hpj6s
+
+=== Pod Identity ===
+Before: f6bf36ff-059b-4e42-a680-eec492d7b83b
+After:  801e92c4-75d8-48f5-a84a-bd802a6c5d7d
+
+=== PVC Identity ===
+Before: 71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+After:  71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+
+=== PV Identity ===
+Before: ed0a2be9-0004-4a5e-a6b7-20e3f4351f35
+After:  ed0a2be9-0004-4a5e-a6b7-20e3f4351f35
+
+=== Previous Image ===
+Content-Length: 102274
+Content-Type: image/jpeg
+X-Image-Cache: REFRESH
+X-Picsum-Id: 109
+X-Remaining-Ms: 599991
+X-Retry-Seconds: 30
+X-Saved-At: 1798351875.6048079
+
+=== Current Image ===
+Content-Length: 102274
+Content-Type: image/jpeg
+X-Image-Cache: HIT
+X-Picsum-Id: 109
+X-Remaining-Ms: 386253
+X-Retry-Seconds: 30
+X-Saved-At: 1798351875.6048079
+
+=== Image Integrity ===
+ef03a1bb1d8451df4094b697c7d18b0d14ceeb9e26e151d78c16eb1777216ad1  before.jpg
+ef03a1bb1d8451df4094b697c7d18b0d14ceeb9e26e151d78c16eb1777216ad1  after.jpg
+
+=== Content Comparison ===
+PASS: Original cached image preserved

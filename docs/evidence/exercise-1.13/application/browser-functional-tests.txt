@@ -1,0 +1,33 @@
+=== Sentinel 1.13 - Browser Functional Tests ===
+Timestamp: 2026-12-27T05:38:08.459Z
+URL: http://127.0.0.1:9094/
+
+PASS: Three initial todos
+PASS: Maximum length configured
+PASS: Input required
+PASS: Empty input disabled
+PASS: Empty submission rejected
+PASS: Whitespace input disabled
+PASS: Whitespace submission rejected
+PASS: 139 characters accepted
+PASS: 139 character counter
+PASS: 139 character todo created
+PASS: 140 characters accepted
+PASS: 140 character todo created
+PASS: Input cleared after submission
+PASS: Counter reset
+PASS: 141 characters disabled
+PASS: 141 character submission rejected
+PASS: Whitespace trimmed
+PASS: HTML displayed as plain text
+PASS: No injected HTML element
+PASS: Dynamic checkbox works
+PASS: Progress value updated
+PASS: Progress maximum updated
+PASS: Completion text updated
+PASS: Unchecking restores progress
+PASS: Final todo count
+
+Total: 25
+Passed: 25
+Failed: 0

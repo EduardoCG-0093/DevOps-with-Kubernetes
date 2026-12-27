@@ -1,0 +1,50 @@
+=== Sentinel After Rolling Update ===
+UTC: 2026-12-27T06:18:22Z
+
+=== Deployment ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES          SELECTOR
+todo-app   1/1     1            1           8d    todo-app     todo-app:1.13   app=todo-app
+
+=== ReplicaSets ===
+NAME                  DESIRED   CURRENT   READY   AGE
+todo-app-56ff7f45bc   0         0         0       8d
+todo-app-5895bfd44c   0         0         0       2d
+todo-app-5dbcb499f    1         1         1       3m46s
+todo-app-76f557fd65   0         0         0       4d4h
+todo-app-85d8bb4dcc   0         0         0       4d8h
+
+=== Current Pod ===
+NAME                       READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+todo-app-5dbcb499f-hpj6s   1/1     Running   0          3m47s   10.42.1.50   k3d-dwk-agent-1   <none>           <none>
+
+=== Pod Identity ===
+todo-app-5dbcb499f-hpj6s | 801e92c4-75d8-48f5-a84a-bd802a6c5d7d
+
+=== Container Image ===
+todo-app:1.13
+
+=== Persistent Storage ===
+NAME                 CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                         STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+sentinel-images-pv   1Gi        RWO            Retain           Bound    default/sentinel-images-pvc   dwk-local      <unset>                          2d1h
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 2d1h
+
+=== PVC Identity ===
+71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+
+=== Service ===
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+todo-app-svc   ClusterIP   10.43.237.55   <none>        80/TCP    8d    app=todo-app
+
+=== Ingress ===
+NAME               CLASS     HOSTS                ADDRESS                            PORTS   AGE
+todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.5   80      4d8h
+
+=== Deployment History ===
+deployment.apps/todo-app
+REVISION  CHANGE-CAUSE
+3         Exercise 1.5 - Serve Sentinel UI at GET / with todo-app:1.5
+4         Exercise 1.8 - Configure Sentinel for Ingress access
+5         Exercise 1.9 - Configure Sentinel for host-based Ingress routing
+6         Exercise 1.12 - Add persistent image caching to Sentinel
+7         Exercise 1.13 - Add interactive todo functionality to Sentinel

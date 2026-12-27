@@ -1,0 +1,35 @@
+=== Sentinel 1.13 Docker Persistence ===
+Container before: e06a0df0522e3bf1d8b6bde68d8ac05cf0dfbb27d014e9b89265beda1ec64813
+Container after: a040ddc85e82869f0e30c36938f012796b590ac095f45c19de7726d5891d272d
+
+Request: first
+Cache: MISS
+Image ID: 657
+Saved at: 1798350382.07013
+SHA256: 8a9e1196b7bfcee438042d0b150458abff9bd99fd74021c9cfdb9dd4e81f687d
+
+Request: second
+Cache: HIT
+Image ID: 657
+Saved at: 1798350382.07013
+SHA256: 8a9e1196b7bfcee438042d0b150458abff9bd99fd74021c9cfdb9dd4e81f687d
+
+Request: after
+Cache: HIT
+Image ID: 657
+Saved at: 1798350382.07013
+SHA256: 8a9e1196b7bfcee438042d0b150458abff9bd99fd74021c9cfdb9dd4e81f687d
+
+=== Validation Results ===
+PASS: Container recreated
+PASS: Initial cache MISS
+PASS: Second request HIT
+PASS: Cache HIT after recreation
+PASS: Identical image content
+PASS: Original image ID preserved
+PASS: Original save timestamp preserved
+PASS: JPEG content type
+
+Total: 8
+Passed: 8
+Failed: 0

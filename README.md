@@ -60,6 +60,7 @@ and practical exercises.
 | 1.10 | Log Output — Even more services | [Exercise 1.10](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.10/log_output) |
 | 1.11 | Persisting data | [Exercise 1.11](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.11) |
 | 1.12 | The Project — Persistent image cache | [Exercise 1.12](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.12/the_project) |
+| 1.13 | The Project, Step 7 | [Exercise 1.13](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.13/the_project) |
 
 ## Technical Documentation
 

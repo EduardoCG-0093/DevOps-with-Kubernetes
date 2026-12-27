@@ -6,6 +6,41 @@ A Python-based web application developed as part of the University of Helsinki's
 
 This application will be progressively extended throughout the course, introducing containerization, Kubernetes networking, persistent storage, microservices, and deployment automation.
 
+## Exercise 1.13 — The Project, Step 7
+
+Open [Sentinel](http://sentinel.localhost:8081/) and enter a todo. Press **Send**
+or Enter to append it to the three predefined tasks. Check a task to update
+the progress bar. Reloading restores the original list.
+
+![Sentinel todo list through Ingress](../docs/screenshots/exercise-1.13-sentinel-ingress.png)
+
+The [form](src/the_project/templates/index.html) limits input to 140 UTF-16
+code units using `maxlength`. The [browser script](src/the_project/static/js/sentinel.js)
+also rejects blank and over-limit submissions and inserts task labels as plain
+text. Tasks live in the page. Only the picture cache uses persistent storage.
+
+### Run version 1.13
+
+From the repository root, use the existing dwk cluster with the
+[local image volume](../infrastructure/storage/README.md#sentinel-image-storage).
+The upgrade reuses the existing claim.
+
+```bash
+(
+  set -e
+  docker build -t todo-app:1.13 the_project
+  k3d image import todo-app:1.13 --cluster dwk
+  kubectl --context k3d-dwk -n default apply -f the_project/manifests/
+  kubectl --context k3d-dwk -n default rollout status deployment/todo-app --timeout=180s
+  bash scripts/cluster-health.sh --todo
+)
+```
+
+[Tests and rollout results](../docs/evidence/exercise-1.13/README.md) · [Deployment](manifests/deployment.yaml)
+
+The following sections describe earlier releases. Check out the corresponding
+tag before running their deployment commands.
+
 ## Exercise 1.12 — Persistent image cache
 
 Sentinel serves a random 1200 × 1200 JPEG from Lorem Picsum. Open

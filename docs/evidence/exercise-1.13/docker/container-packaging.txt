@@ -1,0 +1,37 @@
+=== Runtime Environment ===
+Python: 3.13.18
+Flask: 3.1.3
+Pillow: 13.0.0
+UID: 10001
+GID: 10001
+Package: /app/.venv/lib/python3.13/site-packages/the_project
+
+=== Packaged Resources ===
+
+=== Container Validation ===
+PASS: image_cache.py
+PASS: templates/index.html
+PASS: static/css/style.css
+PASS: static/js/sentinel.js
+PASS: static/images/favicon.svg
+PASS: Non-root UID
+PASS: Expected GID
+PASS: Home endpoint
+PASS: Exercise version
+PASS: Todo form
+PASS: Todo input
+PASS: Character limit
+PASS: Send button
+PASS: Three predefined todos
+PASS: Progress bar
+PASS: JavaScript endpoint
+PASS: JavaScript todo handling
+PASS: CSS endpoint
+PASS: Image endpoint registered
+PASS: Tests excluded
+PASS: Manifests excluded
+
+Total: 21
+Passed: 21
+Failed: 0
+PASS: Sentinel 1.13 container packaging verified.

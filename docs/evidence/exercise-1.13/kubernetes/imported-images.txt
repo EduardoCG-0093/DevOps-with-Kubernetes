@@ -1,0 +1,19 @@
+=== Sentinel Container Images ===
+
+=== k3d-dwk-server-0 ===
+docker.io/library/todo-app:1.5
+docker.io/library/todo-app:1.8
+docker.io/library/todo-app:1.12
+docker.io/library/todo-app:1.13
+
+=== k3d-dwk-agent-0 ===
+docker.io/library/todo-app:1.5
+docker.io/library/todo-app:1.8
+docker.io/library/todo-app:1.12
+docker.io/library/todo-app:1.13
+
+=== k3d-dwk-agent-1 ===
+docker.io/library/todo-app:1.5
+docker.io/library/todo-app:1.8
+docker.io/library/todo-app:1.12
+docker.io/library/todo-app:1.13

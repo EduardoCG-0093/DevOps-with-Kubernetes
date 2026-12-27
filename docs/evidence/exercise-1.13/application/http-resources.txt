@@ -1,0 +1,6 @@
+/ | HTTP: 200 | text/html; charset=utf-8
+/image | HTTP: 200 | image/jpeg
+/static/css/style.css | HTTP: 200 | text/css; charset=utf-8
+/static/js/sentinel.js | HTTP: 200 | text/javascript; charset=utf-8
+/static/images/favicon.svg | HTTP: 200 | image/svg+xml; charset=utf-8
+/favicon.ico | HTTP: 200 | image/svg+xml; charset=utf-8

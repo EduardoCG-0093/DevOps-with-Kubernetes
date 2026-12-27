@@ -1,0 +1,16 @@
+=== Sentinel Docker Image ===
+ID: sha256:f59232f682b05ade544ab5e83d0d46d04506b860e7a9966a7bed0bf3da35869f
+Tags: ["todo-app:1.13"]
+Created: 2026-12-26T23:43:54.396842879-06:00
+Architecture: amd64
+OS: linux
+Size: 273292428 bytes
+User: 10001:10001
+Working directory: /app
+Command: ["/app/.venv/bin/the-project"]
+Exposed ports: {"8080/tcp":{}}
+
+=== Application Environment ===
+UV_PYTHON_DOWNLOADS=0
+PYTHONUNBUFFERED=1
+PORT=8080
