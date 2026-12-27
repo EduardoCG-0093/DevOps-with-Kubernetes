@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Check evidence from a DWK repository. Only normalize the end of UTF-8 .txt logs."""
+import argparse
+import os
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+def replace(path, old, new):
+    mode = stat.S_IMODE(path.stat().st_mode)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+        temp = Path(out.name)
+        try:
+            out.write(new)
+            out.close()
+            temp.chmod(mode)
+            if path.is_symlink() or path.read_bytes() != old:
+                raise OSError(f"File changed during check: {path}")
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Exit 0 clean, 1 findings, 2 usage or I/O error.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true", help="read only (default)")
+    modes.add_argument("--fix", action="store_true", help="normalize final line breaks in one exercise")
+    parser.add_argument("version", nargs="?", help="e.g. 1.13 (default: check all exercises)")
+    args = parser.parse_args()
+    if args.version is not None and not re.fullmatch(r"[0-9]+\.[0-9]+", args.version):
+        parser.error("Expected a version like 1.13")
+    if args.fix and not args.version:
+        parser.error("--fix requires a version, e.g. --fix 1.13")
+    base = os.environ.get("DWK_HOME") or "."
+    top = subprocess.check_output(["git", "-C", base, "rev-parse", "--show-toplevel"], text=True).strip()
+    root = Path(top)
+    folder = root / "docs" / "evidence"
+    if args.version:
+        folder /= "exercise-" + args.version
+    if folder.resolve() != folder or not folder.is_dir():
+        parser.error(f"Expected a real evidence directory: {folder}")
+
+    checked = fixed = issues = 0
+    def fail(error):
+        raise error
+
+    for directory, dirs, files in os.walk(folder, onerror=fail):
+        dirs.sort()
+        for name in sorted(files):
+            path = Path(directory, name)
+            info = path.lstat()
+            if not stat.S_ISREG(info.st_mode):
+                continue
+            checked += 1
+            label = path.relative_to(root)
+            if not info.st_size:
+                print("EMPTY", label)
+                issues += 1
+                continue
+            if path.suffix.lower() != ".txt":
+                continue
+            data = path.read_bytes()
+            try:
+                data.decode("utf-8")
+                if b"\0" in data:
+                    raise ValueError
+            except ValueError:
+                print("REVIEW non-text or non-UTF-8", label)
+                issues += 1
+                continue
+            if not data.strip():
+                print("BLANK", label)
+                issues += 1
+                continue
+            ending = b"\r\n" if b"\r\n" in data else b"\n"
+            clean = re.sub(rb"(?:\r?\n[ \t]*)+\Z", b"", data) + ending
+            if clean == data:
+                continue
+            if args.fix and info.st_nlink == 1:
+                replace(path, data, clean)
+                print("FIXED", label)
+                fixed += 1
+            else:
+                print("REVIEW final newline", label)
+                issues += 1
+    if checked == 0:
+        print("No regular evidence files found.")
+        issues += 1
+    print(f"Files: {checked} | Fixed: {fixed} | Remaining: {issues}")
+    return int(issues > 0)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, subprocess.CalledProcessError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(2)
