@@ -108,3 +108,35 @@ footer { padding-block: 12px }
   .heading { flex-wrap: wrap }
   figcaption span { font-size: 11px }
 }
+
+/* Todo composer and list */
+#composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 22px 19px;
+  border-bottom: 1px solid var(--line);
+}
+#composer label { padding: 0; border: 0; background: none; cursor: text }
+#count { color: var(--muted); font: 12px var(--mono); text-align: right }
+#task {
+  width: 100%; min-width: 0; height: 44px; margin: 0; padding: 0 12px;
+  cursor: text; background: #080e13; color: white; font: 16px system-ui;
+  border: 1px solid #45606b; border-radius: 7px;
+}
+#task::placeholder { color: var(--muted) }
+#composer button {
+  height: 44px; padding: 0 18px; background: var(--green);
+  border: none; color: #082719; font-weight: bold;
+}
+#composer button:disabled { background: #305445; color: #c3e9d5; cursor: default; text-decoration: none }
+#composer :focus-visible, #tasks input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px }
+#tasks { padding: 0; margin: 0; list-style: none }
+#tasks span { overflow-wrap: anywhere }
+#tasks input:checked + span { text-decoration: line-through }
+@media (max-width: 930px) {
+  #composer { padding: 14px }
+  .grid > div { grid-row: 1 }
+  .grid { grid-template-columns: minmax(0, 1fr) }
+}

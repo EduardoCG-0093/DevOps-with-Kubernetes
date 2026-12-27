@@ -19,9 +19,9 @@
     <section class="hero" aria-labelledby="title">
       <div class="radar" aria-hidden="true"><i></i></div>
       <div class="intro">
-        <small>STORAGE LAB &nbsp; / &nbsp; {{ lab_number }}</small>
+        <small>TODO LAB &nbsp; / &nbsp; {{ lab_number }}</small>
         <h1 id="title">Task console<span>_</span></h1>
-        <p>Check how Sentinel keeps a snapshot across requests and Pod replacements.</p>
+        <p>Plan your next deployment and track what’s done.</p>
       </div>
     </section>
     <div class="grid">
@@ -39,33 +39,25 @@
         </figcaption>
       </figure>
       <div>
-        <section class="panel" aria-labelledby="checklist">
+        <section class="panel" aria-labelledby="todos">
           <div class="heading">
-            <h2 id="checklist">Storage checklist</h2>
-            <output aria-live="polite"></output>
+            <h2 id="todos">Todos</h2>
+            <output id="completed" aria-live="polite">0 / 3 complete</output>
           </div>
           <progress aria-label="Tasks completed" value="0" max="3"></progress>
-          <form autocomplete="off">
-            <label>
-              <input type="checkbox">
-              <span>Check the image endpoint<code>GET /image</code></span>
-              <b>HTTP</b>
-            </label>
-            <label>
-              <input type="checkbox">
-              <span>Compare two downloads<code>Same SHA-256 within {{ ttl }} seconds</code></span>
-              <b>CACHE</b>
-            </label>
-            <label>
-              <input type="checkbox">
-              <span>{{ 'Restart Flask' if method == 'local' else 'Replace the Pod' }}<code>Verify the cached image survives</code></span>
-              <b>{{ 'LOCAL' if method == 'local' else 'PVC' }}</b>
-            </label>
-            <footer>
-              <span>Manual checks · Saved in this tab</span>
-              <button type="reset">Reset</button>
-            </footer>
+          <form id="composer" autocomplete="off">
+            <label for="task">New todo</label>
+            <span id="count">0 / 140</span>
+            <input id="task" type="text" maxlength="140" required
+                   placeholder="What needs doing?" aria-describedby="count task-note">
+            <button type="submit" disabled>Send</button>
           </form>
+          <ul id="tasks">
+            <li><label><input type="checkbox"><span>Review the deployment manifest</span></label></li>
+            <li><label><input type="checkbox"><span>Deploy Sentinel to the cluster</span></label></li>
+            <li><label><input type="checkbox"><span>Verify the snapshot after a Pod restart</span></label></li>
+          </ul>
+          <footer id="task-note">Changes stay on this page until you reload.</footer>
         </section>
         <section class="panel meta" aria-label="Image cache">
           <small>IMAGE CACHE &nbsp; / &nbsp; {{ method | upper }}</small>

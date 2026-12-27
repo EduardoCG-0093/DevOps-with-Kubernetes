@@ -8,7 +8,7 @@ from .image_cache import ImageCache, ImageUnavailable, RETRY_SECONDS
 app = Flask(__name__)
 
 PORT = int(os.getenv("PORT", "8080"))
-VERSION = os.getenv("EXERCISE_VERSION", "1.12")
+VERSION = os.getenv("EXERCISE_VERSION", "1.13")
 METHOD = os.getenv("ACCESS_METHOD", "local").strip().lower()
 URL = os.getenv("PUBLIC_URL", f"http://127.0.0.1:{PORT}/")
 

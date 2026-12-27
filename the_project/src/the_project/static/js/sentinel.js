@@ -1,29 +1,47 @@
 "use strict";
 
 const select = selector => document.querySelector(selector);
-const form = select("form");
-const boxes = Array.from(form.querySelectorAll("input"));
-const key = "sentinel.storage.1.12";
+const composer = select("#composer");
+const task = select("#task");
+const tasks = select("#tasks");
 
 function updateProgress() {
-  const done = boxes.filter(box => box.checked).length;
+  const total = tasks.children.length;
+  const done = tasks.querySelectorAll("input:checked").length;
+  select("progress").max = total;
   select("progress").value = done;
-  select("output").textContent = `${done} / ${boxes.length} complete`;
-  try {
-    sessionStorage.setItem(key, JSON.stringify(boxes.map(box => box.checked)));
-  } catch {
-    select("footer span").textContent = "Manual checks · Until reload";
-  }
+  select("#completed").textContent = `${done} / ${total} complete`;
 }
 
-try {
-  const saved = JSON.parse(sessionStorage.getItem(key) || "[]");
-  boxes.forEach((box, i) => { box.checked = saved[i] === true; });
-} catch {
-  // Storage may be unavailable in private browsing.
+function updateComposer() {
+  const length = task.value.length;
+  select("#count").textContent = `${length} / ${task.maxLength}`;
+  composer.querySelector("button").disabled = !task.value.trim() || length > task.maxLength;
 }
-form.addEventListener("change", updateProgress);
-form.addEventListener("reset", () => requestAnimationFrame(updateProgress));
+
+composer.addEventListener("submit", event => {
+  event.preventDefault();
+  const text = task.value.trim();
+  if (!text || task.value.length > task.maxLength) return;
+
+  const item = document.createElement("li");
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  const title = document.createElement("span");
+  title.textContent = text;
+  label.append(box, title);
+  item.append(label);
+  tasks.append(item);
+  task.value = "";
+  updateComposer();
+  updateProgress();
+  task.focus();
+});
+
+task.addEventListener("input", updateComposer);
+tasks.addEventListener("change", updateProgress);
+updateComposer();
 updateProgress();
 
 const photo = select("#photo");
