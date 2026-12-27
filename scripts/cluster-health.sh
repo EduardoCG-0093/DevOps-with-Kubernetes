@@ -71,6 +71,16 @@ check_todo() {
         echo "Unexpected Sentinel version or missing snapshot UI." >&2
         return 1
     fi
+    if [[ $version == 1.13 ]]; then
+        if [[ $body != *'<form id="composer"'* ||
+              $body != *'<input id="task" type="text" maxlength="140" required'* ||
+              $body != *'type="submit" disabled>Send</button>'* ||
+              $body != *'<ul id="tasks">'* ]]; then
+            echo "Sentinel 1.13 todo form or list missing." >&2
+            return 1
+        fi
+        echo "Sentinel 1.13 todo form, 140-character limit, Send button and list verified."
+    fi
     echo "Sentinel title, exercise $version and snapshot UI verified."
 
     # Inspect the mounted directory without fetching /image or modifying the cache.
