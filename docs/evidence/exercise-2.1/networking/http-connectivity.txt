@@ -1,0 +1,19 @@
+=== Internal HTTP Connectivity - Exercise 2.1 ===
+
+=== Test 1 - Short Service DNS ===
+2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+
+=== Test 2 - Fully Qualified Domain Name ===
+2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+
+=== Test 3 - ClusterIP ===
+2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+
+=== Test 4 - Direct Pod IP ===
+2026-12-27T20:39:14.407Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+
+PASS: All four HTTP requests completed successfully.

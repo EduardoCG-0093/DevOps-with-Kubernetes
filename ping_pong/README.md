@@ -1,5 +1,7 @@
 # Ping Pong
 
+**[Exercise 2.1 — Connecting pods](../docs/evidence/exercise-2.1/)** · The HTTP counter replaces the shared counter file described in exercise 1.11.
+
 ## Exercise 1.11 — Persisting data
 
 GET /pingpong returns the previous count and persists the increment in `/shared/counter.txt`.

@@ -1,0 +1,27 @@
+=== Cross-Node Request Correlation ===
+
+Expected source IP: 10.42.2.84
+
+=== Ping Pong Access Logs ===
+10.42.2.84 - - [27/Dec/2026 22:05:26] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:30] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:30] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:30] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:30] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:30] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:31] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:36] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:41] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:46] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:51] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:05:56] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:06:01] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:06:06] "GET /pings HTTP/1.1" 200 -
+10.42.2.84 - - [27/Dec/2026 22:06:11] "GET /pings HTTP/1.1" 200 -
+
+=== EndpointSlices ===
+NAME                   ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+kubernetes             IPv4          6443    172.19.0.2   8d
+log-output-svc-chc9m   IPv4          8080    10.42.2.84   5d15h
+ping-pong-svc-5g9w2    IPv4          8080    10.42.0.27   4d20h
+todo-app-svc-vf9ng     IPv4          8080    10.42.1.52   8d

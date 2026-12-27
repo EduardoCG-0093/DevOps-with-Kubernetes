@@ -1,5 +1,7 @@
 # DevOps with Kubernetes
 
+**[Exercise 2.1 — Connecting pods](docs/evidence/exercise-2.1/)** · [Release notes](docs/releases/2.1.md)
+
 A hands-on Kubernetes laboratory developed throughout the
 **DevOps with Kubernetes** course offered by the University of Helsinki.
 

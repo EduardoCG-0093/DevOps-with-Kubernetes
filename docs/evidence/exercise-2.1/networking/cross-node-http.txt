@@ -1,0 +1,25 @@
+=== Exercise 2.1 - Cross-Node HTTP Communication ===
+
+Source application: Log Output
+Source node:        k3d-dwk-agent-0
+Source Pod IP:      10.42.2.84
+
+Target application: Ping Pong
+Target node:        k3d-dwk-server-0
+Target Pod IP:      10.42.0.27
+
+PASS: Applications are running on different nodes.
+
+=== HTTP Request from Log Reader ===
+Source hostname: log-output-6d79bc77d-q5hgf
+Service DNS: ping-pong-svc
+Service IP: 10.43.76.181
+Endpoint: /pings
+Request 1 | HTTP 200 | Counter: 3 | 2.052 ms
+Request 2 | HTTP 200 | Counter: 3 | 3.278 ms
+Request 3 | HTTP 200 | Counter: 3 | 2.072 ms
+Request 4 | HTTP 200 | Counter: 3 | 3.672 ms
+Request 5 | HTTP 200 | Counter: 3 | 3.633 ms
+PASS: Five successful read-only HTTP requests.
+
+PASS: Cross-node Service communication verified.

@@ -1,0 +1,43 @@
+=== Application Deployments ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS              IMAGES                           SELECTOR
+log-output   1/1     1            1           8d      log-writer,log-reader   log-writer:1.10,log-reader:2.1   app=log-output
+ping-pong    1/1     1            1           4d20h   ping-pong               ping-pong:2.1                    app=ping-pong
+todo-app     1/1     1            1           8d      todo-app                todo-app:1.13                    app=todo-app
+
+=== Pod Distribution ===
+NAME                         READY   STATUS    RESTARTS       AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+dwk-busybox                  1/1     Running   0              5m37s   10.42.0.28   k3d-dwk-server-0   <none>           <none>
+log-output-c69b9666f-zrncg   2/2     Running   0              67s     10.42.0.29   k3d-dwk-server-0   <none>           <none>
+ping-pong-79488c76f6-zl2lf   1/1     Running   0              34m     10.42.0.27   k3d-dwk-server-0   <none>           <none>
+todo-app-5dbcb499f-hpj6s     1/1     Running   1 (106m ago)   15h     10.42.1.52   k3d-dwk-agent-1    <none>           <none>
+
+=== Log Output Volumes ===
+[{"emptyDir":{},"name":"shared-logs"}]
+
+=== Ping Pong Volumes ===
+
+
+=== HTTP Endpoint Configuration ===
+http://ping-pong-svc/pings
+
+=== Shared PVC ===
+Name:          dwk-shared-pvc
+Namespace:     default
+StorageClass:  dwk-local
+Status:        Bound
+Volume:        dwk-shared-pv
+Labels:        app.kubernetes.io/component=storage
+               app.kubernetes.io/part-of=dwk
+Annotations:   pv.kubernetes.io/bind-completed: yes
+               pv.kubernetes.io/bound-by-controller: yes
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      1Gi
+Access Modes:  RWO
+VolumeMode:    Filesystem
+Used By:       <none>
+Events:        <none>
+
+=== Persistent Storage ===
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc        Bound    dwk-shared-pv        1Gi        RWO            dwk-local      <unset>                 3d21h
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 2d17h

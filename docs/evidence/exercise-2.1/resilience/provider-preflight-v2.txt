@@ -1,0 +1,7 @@
+Context k3d-dwk | namespace default | READ ONLY
+ping-pong ['ping-pong:2.1']
+log-output ['log-writer:1.10', 'log-reader:2.1']
+Reader UID: 11e8a821-5811-4e92-9f98-00a5948ddf65 | Ping Pong UID: fc18d989-655a-40ac-9b45-4298dec7a516
+Ingress HTTP 200 2026-12-27T22:13:30.994Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 0
+PASS: Preflight only. No replicas changed.

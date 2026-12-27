@@ -1,0 +1,21 @@
+=== Debug Pod ===
+NAME          READY   STATUS    RESTARTS   AGE    IP           NODE               NOMINATED NODE   READINESS GATES
+dwk-busybox   1/1     Running   0          8m1s   10.42.0.26   k3d-dwk-server-0   <none>           <none>
+
+=== Image Pull Events ===
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  8m     default-scheduler  Successfully assigned default/dwk-busybox to k3d-dwk-server-0
+  Normal  Pulling    8m     kubelet            spec.containers{busybox}: Pulling image "busybox:1.37.0"
+  Normal  Pulled     7m59s  kubelet            spec.containers{busybox}: Successfully pulled image "busybox:1.37.0" in 1.636s (1.636s including waiting). Image size: 2221436 bytes.
+  Normal  Created    7m58s  kubelet            spec.containers{busybox}: Container created
+  Normal  Started    7m58s  kubelet            spec.containers{busybox}: Container started
+
+=== Image Distribution ===
+--- k3d-dwk-server-0 ---
+docker.io/library/busybox:1.37.0
+--- k3d-dwk-agent-0 ---
+Image not listed
+--- k3d-dwk-agent-1 ---
+Image not listed

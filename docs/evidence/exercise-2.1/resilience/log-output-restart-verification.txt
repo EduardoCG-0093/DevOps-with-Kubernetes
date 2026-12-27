@@ -1,0 +1,14 @@
+=== Log Output Replacement Verification ===
+deployment "log-output" successfully rolled out
+PASS: Previous Pod no longer exists.
+pod/log-output-6d79bc77d-q5hgf condition met
+
+=== Current Log Output Pod ===
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-6d79bc77d-q5hgf   2/2     Running   0          4m36s   10.42.2.84   k3d-dwk-agent-0   <none>           <none>
+
+=== HTTP Response ===
+2026-12-27T22:05:15.949Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 3
+
+PASS: Replacement verification completed.

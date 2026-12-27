@@ -1,0 +1,66 @@
+test_bad_response (__main__.CounterTests.test_bad_response) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] Ping Pong unavailable: Invalid counter
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 503 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] Ping Pong unavailable: Invalid counter
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 503 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 500 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] Ping Pong unavailable: Ping Pong returned HTTP 500
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 503 -
+ok
+test_parallel (__main__.CounterTests.test_parallel) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+ok
+test_read_only (__main__.CounterTests.test_read_only) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pingpong HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+ok
+test_timeout_and_recovery (__main__.CounterTests.test_timeout_and_recovery) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] Ping Pong unavailable: TimeoutError
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 503 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 200 -
+ok
+test_unavailable (__main__.CounterTests.test_unavailable) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] Ping Pong unavailable: [Errno 111] Connection refused
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 503 -
+ok
+test_unknown_routes (__main__.CounterTests.test_unknown_routes) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] code 404, message Not Found
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /unknown HTTP/1.1" 404 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] code 404, message Not Found
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 404 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+ok
+test_writer_startup (__main__.CounterTests.test_writer_startup) ... 127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 503 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:43] "GET / HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.370s
+
+OK

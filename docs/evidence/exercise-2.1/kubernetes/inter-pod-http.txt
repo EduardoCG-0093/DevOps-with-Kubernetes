@@ -1,0 +1,9 @@
+=== Direct Inter-Pod Communication ===
+Source hostname: log-output-c69b9666f-zrncg
+Destination: ping-pong-svc
+Resolved IP: 10.43.76.181
+Endpoint: /pings
+Request 1 | HTTP 200 | Counter: 0
+Request 2 | HTTP 200 | Counter: 0
+Request 3 | HTTP 200 | Counter: 0
+PASS: Direct HTTP communication verified

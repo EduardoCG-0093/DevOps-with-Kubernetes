@@ -1,0 +1,28 @@
+Context k3d-dwk | namespace default | OUTAGE TEST
+ping-pong ['ping-pong:2.1']
+log-output ['log-writer:1.10', 'log-reader:2.1']
+Reader UID: 11e8a821-5811-4e92-9f98-00a5948ddf65 | Ping Pong UID: fc18d989-655a-40ac-9b45-4298dec7a516
+Ingress HTTP 200 2026-12-27T22:13:35.994Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 0
+Emergency recovery: kubectl --context k3d-dwk -n default scale deployment/ping-pong --replicas=1
+deployment.apps/ping-pong scaled
+PASS: Ping Pong has no ready endpoints
+PASS: Ping Pong Pod removed (including terminating Pods)
+Direct Reader HTTP 503 Ping Pong unavailable.
+PASS: Reader reports provider unavailable
+PASS: Reader Ready=False
+PASS: Log Output has no ready endpoints
+Ingress during outage (observation only)
+Ingress HTTP 503 no available server
+Restoring Ping Pong to one replica
+deployment.apps/ping-pong scaled
+PASS: Ping Pong has a ready endpoint
+PASS: Log Output has a ready endpoint
+Ingress HTTP 200 2026-12-27T22:14:30.998Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 0
+PASS: Ingress reachable
+Ingress HTTP 200 2026-12-27T22:14:30.998Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 0
+PASS: Ingress recovered with counter zero
+Reader UID: 11e8a821-5811-4e92-9f98-00a5948ddf65 | Ping Pong UID: 119c8a44-5666-4422-88db-40676a1ea08d
+PASS: Provider replaced, consumer Pod preserved, HTTP recovered.

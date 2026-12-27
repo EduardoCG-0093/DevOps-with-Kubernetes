@@ -1,0 +1,43 @@
+Local HTTP | fixed Writer record | independent processes
+PID 27727 | Ping Pong listening on 127.0.0.1:42159
+PID 27728 | Log Reader listening on 127.0.0.1:33239
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pings HTTP/1.1" 200 -
+GET :42159/pings | HTTP 200 | 0
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pingpong HTTP/1.1" 200 -
+GET :42159/pingpong | HTTP 200 | pong 0
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pingpong HTTP/1.1" 200 -
+GET :42159/pingpong | HTTP 200 | pong 1
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pingpong HTTP/1.1" 200 -
+GET :42159/pingpong | HTTP 200 | pong 2
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET / HTTP/1.1" 200 -
+GET :33239/ | HTTP 200 | 2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET / HTTP/1.1" 200 -
+GET :33239/ | HTTP 200 | 2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET /pings HTTP/1.1" 200 -
+GET :42159/pings | HTTP 200 | 3
+127.0.0.1 - - [27/Dec/2026 14:50:53] Ping Pong unavailable: [Errno 111] Connection refused
+127.0.0.1 - - [27/Dec/2026 14:50:53] "GET / HTTP/1.1" 503 -
+GET :33239/ | HTTP 503 | Ping Pong unavailable.
+PID 27740 | Ping Pong listening on 127.0.0.1:42159
+127.0.0.1 - - [27/Dec/2026 14:50:54] "GET /pings HTTP/1.1" 200 -
+GET :42159/pings | HTTP 200 | 0
+127.0.0.1 - - [27/Dec/2026 14:50:54] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:54] "GET / HTTP/1.1" 200 -
+GET :33239/ | HTTP 200 | 2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 0
+127.0.0.1 - - [27/Dec/2026 14:50:54] "GET /pingpong HTTP/1.1" 200 -
+GET :42159/pingpong | HTTP 200 | pong 0
+127.0.0.1 - - [27/Dec/2026 14:50:54] "GET /pings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 14:50:54] "GET / HTTP/1.1" 200 -
+GET :33239/ | HTTP 200 | 2026-12-27T20:39:09.406Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 1
+PASS: Reader PID 27728 survived 200 -> 503 -> 200
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.598s
+
+OK

@@ -1,0 +1,28 @@
+=== Exercise 2.1 - Connecting Pods ===
+
+=== Initial Log Output ===
+2026-12-27T21:52:34.007Z: 41638e6e-58a1-47da-b613-409eca2bd470.
+Ping / Pongs: 0
+
+=== Ping Pong Request 1 ===
+pong 0
+
+=== Log Output ===
+2026-12-27T21:52:34.007Z: 41638e6e-58a1-47da-b613-409eca2bd470.
+Ping / Pongs: 1
+
+=== Ping Pong Request 2 ===
+pong 1
+
+=== Log Output ===
+2026-12-27T21:52:34.007Z: 41638e6e-58a1-47da-b613-409eca2bd470.
+Ping / Pongs: 2
+
+=== Ping Pong Request 3 ===
+pong 2
+
+=== Log Output ===
+2026-12-27T21:52:34.007Z: 41638e6e-58a1-47da-b613-409eca2bd470.
+Ping / Pongs: 3
+
+PASS: Three requests synchronized through HTTP.

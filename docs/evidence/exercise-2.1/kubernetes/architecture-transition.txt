@@ -1,0 +1,17 @@
+=== Exercise 2.1 - Architecture Transition ===
+
+=== Ping Pong 2.1 - In-Memory Counter ===
+0
+
+=== Log Output 1.11 - Persistent Counter ===
+2026-12-27T21:25:19.666Z: 6f2851c5-7736-4090-9078-4ad1e9e742e8.
+Ping / Pongs: 3
+
+=== Persistent Counter File ===
+3
+
+=== Current Deployment Images ===
+DEPLOYMENT   IMAGES
+log-output   log-writer:1.10,log-reader:1.11
+ping-pong    ping-pong:2.1
+todo-app     todo-app:1.13

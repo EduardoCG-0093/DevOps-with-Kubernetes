@@ -1,0 +1,29 @@
+=== ping-pong:2.1 ===
+ID: sha256:5a877620d76123f3ffc871263737c3a6fa4f0037e0624842cd16a9a71f91a321
+Architecture: amd64
+Operating System: linux
+User: 10001:10001
+Working Directory: /app
+Command: ["python","main.py"]
+Size: 176388503 bytes
+Created: 2026-12-27T14:55:36.19370483-06:00
+
+=== log-reader:2.1 ===
+ID: sha256:18778a4c2b93d54c7c23882062edf9e9a78cdc3155cfc037294c9e3b59c03153
+Architecture: amd64
+Operating System: linux
+User: 10001:10001
+Working Directory: /app
+Command: ["python","main.py"]
+Size: 176398018 bytes
+Created: 2026-12-27T14:55:40.529987663-06:00
+
+=== log-writer:1.10 ===
+ID: sha256:f79a5819fbeca1f1731c5b81ef2f52ec313b1198af688bd2b1b1056bdad2d149
+Architecture: amd64
+Operating System: linux
+User: 10001:10001
+Working Directory: /app
+Command: ["python","main.py"]
+Size: 176397129 bytes
+Created: 2026-12-22T22:46:18.362599829-06:00

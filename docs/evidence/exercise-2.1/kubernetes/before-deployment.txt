@@ -1,0 +1,51 @@
+=== Deployments Before HTTP Migration ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS              IMAGES                            SELECTOR
+log-output   1/1     1            1           8d      log-writer,log-reader   log-writer:1.10,log-reader:1.11   app=log-output
+ping-pong    1/1     1            1           4d19h   ping-pong               ping-pong:1.11                    app=ping-pong
+todo-app     1/1     1            1           8d      todo-app                todo-app:1.13                     app=todo-app
+
+=== Pods ===
+NAME                          READY   STATUS    RESTARTS      AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+dwk-busybox                   1/1     Running   0             50m     10.42.0.26   k3d-dwk-server-0   <none>           <none>
+log-output-6b6ccc5449-d675k   2/2     Running   8 (72m ago)   3d16h   10.42.2.83   k3d-dwk-agent-0    <none>           <none>
+ping-pong-768f57d5c7-g4cwm    1/1     Running   4 (72m ago)   3d16h   10.42.2.81   k3d-dwk-agent-0    <none>           <none>
+todo-app-5dbcb499f-hpj6s      1/1     Running   1 (72m ago)   15h     10.42.1.52   k3d-dwk-agent-1    <none>           <none>
+
+=== Persistent Volume Claims ===
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc        Bound    dwk-shared-pv        1Gi        RWO            dwk-local      <unset>                 3d20h
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 2d16h
+
+=== Shared PVC Consumers ===
+Name:          dwk-shared-pvc
+Namespace:     default
+StorageClass:  dwk-local
+Status:        Bound
+Volume:        dwk-shared-pv
+Labels:        app.kubernetes.io/component=storage
+               app.kubernetes.io/part-of=dwk
+Annotations:   pv.kubernetes.io/bind-completed: yes
+               pv.kubernetes.io/bound-by-controller: yes
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      1Gi
+Access Modes:  RWO
+VolumeMode:    Filesystem
+Used By:       log-output-6b6ccc5449-d675k
+               ping-pong-768f57d5c7-g4cwm
+Events:        <none>
+
+=== Ping Pong Revision History ===
+deployment.apps/ping-pong
+REVISION  CHANGE-CAUSE
+1         Exercise 1.9 - Deploy Ping Pong with an in-memory request counter
+2         Exercise 1.9 - Harden Ping Pong container security context
+3         Exercise 1.11 - Persist Ping Pong request counter using a shared PVC
+
+
+=== Log Output Revision History ===
+deployment.apps/log-output
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Exercise 1.7 - Add HTTP status endpoint to Log Output
+3         Exercise 1.10 - Share log records between Writer and Reader using emptyDir
+4         Exercise 1.11 - Read persistent Ping Pong counter from shared PVC

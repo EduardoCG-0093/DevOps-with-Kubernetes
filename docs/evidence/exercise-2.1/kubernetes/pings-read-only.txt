@@ -1,0 +1,8 @@
+=== Ping Pong HTTP Read-Only Endpoint ===
+Request 1 | Counter: 0
+Request 2 | Counter: 0
+Request 3 | Counter: 0
+Request 4 | Counter: 0
+Request 5 | Counter: 0
+
+PASS: Five read-only requests preserved counter zero.

@@ -1,0 +1,28 @@
+Context k3d-dwk | namespace default | OUTAGE TEST
+ping-pong ['ping-pong:2.1']
+log-output ['log-writer:1.10', 'log-reader:2.1']
+Reader UID: 11e8a821-5811-4e92-9f98-00a5948ddf65 | Ping Pong UID: f8a80d47-857f-4fc3-b38f-299bcb21cc2d
+Ingress HTTP 200 2026-12-27T22:09:20.971Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 3
+Emergency recovery: kubectl --context k3d-dwk -n default scale deployment/ping-pong --replicas=1
+deployment.apps/ping-pong scaled
+PASS: Ping Pong has no ready endpoints
+Direct Reader HTTP 200 2026-12-27T22:09:20.971Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 3
+Restoring Ping Pong to one replica
+deployment.apps/ping-pong scaled
+PASS: Ping Pong has a ready endpoint
+PASS: Log Output has a ready endpoint
+Ingress HTTP 200 2026-12-27T22:09:25.972Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 0
+PASS: Ingress recovered with counter zero
+Traceback (most recent call last):
+  File "/mnt/c/Users/_Eddie_/Downloads/dwk-2.1-provider.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/c/Users/_Eddie_/Downloads/dwk-2.1-provider.py", line 131, in main
+    require(direct == "503 Ping Pong unavailable.", "Unexpected Reader response")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/_Eddie_/Downloads/dwk-2.1-provider.py", line 23, in require
+    raise RuntimeError(message)
+RuntimeError: Unexpected Reader response

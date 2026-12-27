@@ -1,0 +1,23 @@
+=== Exercise 2.1 - Consumer Resilience ===
+
+Log Output UID before: 42428b7d-07c0-4ae5-bfda-7758208da0db
+Log Output UID after:  11e8a821-5811-4e92-9f98-00a5948ddf65
+
+Ping Pong UID before: f8a80d47-857f-4fc3-b38f-299bcb21cc2d
+Ping Pong UID after:  f8a80d47-857f-4fc3-b38f-299bcb21cc2d
+
+=== Previous Response ===
+2026-12-27T21:56:09.034Z: 41638e6e-58a1-47da-b613-409eca2bd470.
+Ping / Pongs: 3
+
+=== Current Response ===
+2026-12-27T22:00:50.922Z: d32d9268-0ca3-45ee-b4ce-761e3706913b.
+Ping / Pongs: 3
+
+=== Validation ===
+PASS: Log Output Pod replaced.
+PASS: Ping Pong Pod preserved.
+PASS: Counter preserved across consumer replacement.
+PASS: Writer generated a new UUID.
+
+PASS: HTTP consumer resilience verified.

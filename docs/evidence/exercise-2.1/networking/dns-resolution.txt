@@ -1,0 +1,30 @@
+=== DNS Resolver Configuration ===
+search default.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.43.0.10
+options ndots:5
+
+=== DNS: kubernetes ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	kubernetes.default.svc.cluster.local
+Address: 10.43.0.1
+
+
+=== DNS: log-output-svc ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	log-output-svc.default.svc.cluster.local
+Address: 10.43.193.250
+
+
+=== DNS: ping-pong-svc ===
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+
+Name:	ping-pong-svc.default.svc.cluster.local
+Address: 10.43.76.181

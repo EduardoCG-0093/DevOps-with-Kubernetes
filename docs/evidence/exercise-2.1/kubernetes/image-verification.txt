@@ -1,0 +1,22 @@
+ping-pong:2.1 linux/amd64 10001:10001 sha256:5a877620d76123f3ffc871263737c3a6fa4f0037e0624842cd16a9a71f91a321
+PASS: ping-pong:2.1 /app/main.py matches ping_pong/main.py
+log-reader:2.1 linux/amd64 10001:10001 sha256:18778a4c2b93d54c7c23882062edf9e9a78cdc3155cfc037294c9e3b59c03153
+PASS: log-reader:2.1 /app/main.py matches log_output/reader/main.py
+log-writer:1.10 linux/amd64 10001:10001 sha256:f79a5819fbeca1f1731c5b81ef2f52ec313b1198af688bd2b1b1056bdad2d149
+PASS: log-writer:1.10 /app/main.py matches log_output/writer/main.py
+node/k3d-dwk-server-0 condition met
+node/k3d-dwk-agent-0 condition met
+node/k3d-dwk-agent-1 condition met
+PASS: k3d-dwk-server-0 ping-pong:2.1 config=sha256:8619a1fd1924c539e1e64b23e0e6c3d93347d0b477a79a94fb0ba61e9028bca1
+PASS: k3d-dwk-agent-0 ping-pong:2.1 config=sha256:8619a1fd1924c539e1e64b23e0e6c3d93347d0b477a79a94fb0ba61e9028bca1
+PASS: k3d-dwk-agent-1 ping-pong:2.1 config=sha256:8619a1fd1924c539e1e64b23e0e6c3d93347d0b477a79a94fb0ba61e9028bca1
+PASS: k3d-dwk-server-0 log-reader:2.1 config=sha256:cee65e485c3d919734d8e0bcd54b740b27d513376c50b6ea1bc7190ed8bbd8b6
+PASS: k3d-dwk-agent-0 log-reader:2.1 config=sha256:cee65e485c3d919734d8e0bcd54b740b27d513376c50b6ea1bc7190ed8bbd8b6
+PASS: k3d-dwk-agent-1 log-reader:2.1 config=sha256:cee65e485c3d919734d8e0bcd54b740b27d513376c50b6ea1bc7190ed8bbd8b6
+Keeping existing log-writer:1.10 on k3d-dwk-server-0
+PASS: k3d-dwk-server-0 log-writer:1.10 config=sha256:23229a63b6a250c2bfbe932d31a88da499d02f4b0c6d8ffaee3c2e76196c12c2
+Keeping existing log-writer:1.10 on k3d-dwk-agent-0
+PASS: k3d-dwk-agent-0 log-writer:1.10 config=sha256:23229a63b6a250c2bfbe932d31a88da499d02f4b0c6d8ffaee3c2e76196c12c2
+Keeping existing log-writer:1.10 on k3d-dwk-agent-1
+PASS: k3d-dwk-agent-1 log-writer:1.10 config=sha256:23229a63b6a250c2bfbe932d31a88da499d02f4b0c6d8ffaee3c2e76196c12c2
+PASS: 3 images verified on 3 nodes. No Deployments changed.
