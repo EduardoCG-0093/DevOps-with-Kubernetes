@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.12 - Add persistent image caching to Sentinel"
+    kubernetes.io/change-cause: "Exercise 1.13 - Add interactive todo functionality to Sentinel"
 spec:
   replicas: 1
 
@@ -34,7 +34,7 @@ spec:
 
       containers:
         - name: todo-app
-          image: todo-app:1.12
+          image: todo-app:1.13
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -56,7 +56,7 @@ spec:
               value: "8080"
 
             - name: EXERCISE_VERSION
-              value: "1.12"
+              value: "1.13"
 
             - name: ACCESS_METHOD
               value: "ingress"
