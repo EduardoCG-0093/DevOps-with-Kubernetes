@@ -5,7 +5,7 @@ metadata:
   labels:
     app: ping-pong
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.11 - Persist Ping Pong request counter using a shared PVC"
+    kubernetes.io/change-cause: "Exercise 2.1 - Serve the in-memory counter over HTTP"
 
 spec:
   replicas: 1
@@ -29,14 +29,9 @@ spec:
         seccompProfile:
           type: RuntimeDefault
 
-      volumes:
-        - name: shared-counter
-          persistentVolumeClaim:
-            claimName: dwk-shared-pvc
-
       containers:
         - name: ping-pong
-          image: ping-pong:1.11
+          image: ping-pong:2.1
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -55,16 +50,10 @@ spec:
               value: "0.0.0.0"
             - name: PORT
               value: "8080"
-            - name: COUNTER_FILE
-              value: "/shared/counter.txt"
-
-          volumeMounts:
-            - name: shared-counter
-              mountPath: /shared
-              readOnly: false
 
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /pings
               port: http
             periodSeconds: 5
             timeoutSeconds: 2

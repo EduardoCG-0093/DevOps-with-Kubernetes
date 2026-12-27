@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: log-output
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.11 - Read persistent Ping Pong counter from shared PVC"
+    kubernetes.io/change-cause: "Exercise 2.1 - Fetch the counter from Ping Pong over HTTP"
 
 spec:
   replicas: 1
@@ -32,11 +32,6 @@ spec:
         - name: shared-logs
           emptyDir: {}
 
-        - name: shared-counter
-          persistentVolumeClaim:
-            claimName: dwk-shared-pvc
-            readOnly: true
-
       containers:
         - name: log-writer
           image: log-writer:1.10
@@ -58,7 +53,7 @@ spec:
               readOnly: false
 
         - name: log-reader
-          image: log-reader:1.11
+          image: log-reader:2.1
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -79,16 +74,12 @@ spec:
               value: "8080"
             - name: LOG_FILE
               value: "/data/output.log"
-            - name: COUNTER_FILE
-              value: "/shared/counter.txt"
+            - name: PING_PONG_URL
+              value: "http://ping-pong-svc/pings"
 
           volumeMounts:
             - name: shared-logs
               mountPath: /data
-              readOnly: true
-
-            - name: shared-counter
-              mountPath: /shared
               readOnly: true
 
           readinessProbe:
@@ -96,5 +87,5 @@ spec:
               path: /
               port: http
             periodSeconds: 5
-            timeoutSeconds: 2
+            timeoutSeconds: 4
             failureThreshold: 3
