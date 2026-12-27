@@ -1,13 +1,14 @@
-"""Exercise 1.11 — serve the latest complete Writer record and Ping Pong count."""
+"""Exercise 2.1 — serve the latest complete Writer record and Ping Pong count."""
 
 import os
 import re
+from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
 LOG_FILE = Path(os.getenv("LOG_FILE", "/data/output.log"))
-COUNTER_FILE = Path(os.getenv("COUNTER_FILE", "/shared/counter.txt"))
+PING_PONG_URL = os.getenv("PING_PONG_URL", "http://ping-pong-svc/pings")
 RECORD = re.compile(
     rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z: "
     rb"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
@@ -31,8 +32,20 @@ def latest_record():
 
 
 def read_counter():
-    with COUNTER_FILE.open("rb") as stream:
-        raw = stream.read(128)
+    url = urlsplit(PING_PONG_URL)
+    if url.scheme != "http" or not url.hostname or url.path != "/pings":
+        raise ValueError("Expected an HTTP URL ending in /pings")
+    conn = HTTPConnection(url.hostname, url.port, timeout=2)
+    try:
+        conn.request("GET", url.path)
+        response = conn.getresponse()
+        if response.status != 200:
+            raise ValueError(f"Ping Pong returned HTTP {response.status}")
+        raw = response.read(128)
+        if response.length not in (None, 0):
+            raise ValueError("Incomplete or oversized response")
+    finally:
+        conn.close()
     count = raw.removesuffix(b"\n")
     if len(raw) == 128 or not count.isdigit():
         raise ValueError("Invalid counter")
@@ -57,13 +70,18 @@ class LogReaderHandler(BaseHTTPRequestHandler):
             if record is None:
                 self.send_text(503, b"Waiting for log records.\n")
                 return
-            count = read_counter()
         except FileNotFoundError:
-            self.send_text(503, b"Waiting for shared files.\n")
+            self.send_text(503, b"Waiting for log records.\n")
             return
         except (OSError, ValueError) as error:
-            self.log_error("Shared data unavailable: %s", error)
-            self.send_text(503, b"Shared data unavailable.\n")
+            self.log_error("Log record unavailable: %s", error)
+            self.send_text(503, b"Log record unavailable.\n")
+            return
+        try:
+            count = read_counter()
+        except (OSError, HTTPException, ValueError) as error:
+            self.log_error("Ping Pong unavailable: %s", str(error) or type(error).__name__)
+            self.send_text(503, b"Ping Pong unavailable.\n")
             return
         self.send_text(200, record + b".\nPing / Pongs: " + count + b"\n")
 
@@ -73,7 +91,7 @@ def main():
     port = int(os.getenv("PORT", "8080"))
     with ThreadingHTTPServer((host, port), LogReaderHandler) as server:
         print(f"Log Reader listening on {host}:{server.server_port}", flush=True)
-        print(f"Reading {LOG_FILE} and {COUNTER_FILE}", flush=True)
+        print(f"Reading {LOG_FILE} and {PING_PONG_URL}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
