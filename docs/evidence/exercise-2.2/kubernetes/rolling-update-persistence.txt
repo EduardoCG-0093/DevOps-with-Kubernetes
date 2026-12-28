@@ -1,0 +1,33 @@
+=== Exercise 2.2 - Persistent Cache Validation ===
+
+Baseline source: recovered pre-rollout terminal output
+Baseline UTC: 2026-12-28T04:50:23.006168+00:00
+Original remaining TTL: 80751 ms
+Validation UTC: 2026-12-28T04:59:09Z
+
+=== Frontend ===
+Before: 801e92c4-75d8-48f5-a84a-bd802a6c5d7d
+After:  5ee4775d-8ab2-4cd3-9e57-9239cea1cd22
+
+=== Backend ===
+Before: 8c4b562c-9358-4c75-9339-32a6e1558940
+After:  8c4b562c-9358-4c75-9339-32a6e1558940
+
+=== Persistent Volume Claim ===
+Before: 71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+After:  71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+Volume: sentinel-images-pv
+
+=== Image Integrity ===
+File: snapshot-214.jpg
+Before: c3c877e29488e6ff5ca2c49a58902736667d840493d3ee6b4436f2f7565df05f
+After:  c3c877e29488e6ff5ca2c49a58902736667d840493d3ee6b4436f2f7565df05f
+
+=== Validation ===
+PASS: Frontend Pod replaced.
+PASS: Backend Pod preserved.
+PASS: PersistentVolumeClaim preserved.
+PASS: PersistentVolume preserved.
+PASS: Image SHA-256 unchanged.
+
+PASS: Persistent image survived the rolling update.

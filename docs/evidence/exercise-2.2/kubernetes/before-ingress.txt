@@ -1,0 +1,21 @@
+=== Before Ingress Migration ===
+Name:             todo-app-ingress
+Labels:           app=todo-app
+Namespace:        default
+Address:          172.19.0.2,172.19.0.3,172.19.0.4
+Ingress Class:    traefik
+Default backend:  <default>
+Rules:
+  Host                Path  Backends
+  ----                ----  --------
+  sentinel.localhost
+                      /   todo-app-svc:80 (10.42.1.52:8080)
+Annotations:          <none>
+Events:               <none>
+
+=== Frontend Version ===
+        <small>TODO LAB &nbsp; / &nbsp; 01.13</small>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.13</aside>
+
+=== Current Todos Route ===
+HTTP: 404 | text/html; charset=utf-8

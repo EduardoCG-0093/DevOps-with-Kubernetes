@@ -1,0 +1,13 @@
+=== Exercise 2.2 - Ingress Routing ===
+/ | HTTP: 200 | text/html; charset=utf-8
+/todos | HTTP: 404 | text/html; charset=utf-8
+/image | HTTP: 200 | image/jpeg
+/static/css/style.css | HTTP: 200 | text/css; charset=utf-8
+/static/js/sentinel.js | HTTP: 200 | text/javascript; charset=utf-8
+/unknown | HTTP: 404 | text/html; charset=utf-8
+
+=== Frontend Version ===
+        <small>TODO LAB &nbsp; / &nbsp; 01.13</small>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.13</aside>
+
+=== Backend Response ===

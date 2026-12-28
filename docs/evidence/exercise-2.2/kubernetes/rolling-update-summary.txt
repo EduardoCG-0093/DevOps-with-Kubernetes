@@ -1,0 +1,20 @@
+Recording http://sentinel.localhost:8081/ in docs/evidence/exercise-2.2/kubernetes/rolling-update.csv
+2026-12-28T04:50:29.190+00:00  #1  status=200  1.13  7.179 ms
+Phase 1/2 confirmed: 1.13 at #5
+Waiting for 2.2 ...
+2026-12-28T04:50:42.121+00:00  #51  status=200  2.2  6.499 ms
+2026-12-28T04:50:42.380+00:00  #52  status=200  1.13  3.209 ms
+2026-12-28T04:50:42.634+00:00  #53  status=200  2.2  4.494 ms
+2026-12-28T04:50:42.890+00:00  #54  status=200  1.13  3.232 ms
+2026-12-28T04:50:43.144+00:00  #55  status=200  2.2  9.394 ms
+2026-12-28T04:50:43.406+00:00  #56  status=200  1.13  7.455 ms
+2026-12-28T04:50:43.666+00:00  #57  status=200  2.2  5.991 ms
+2026-12-28T04:50:43.923+00:00  #58  status=200  1.13  4.386 ms
+2026-12-28T04:50:44.179+00:00  #59  status=200  2.2  6.314 ms
+Phase 2/2 confirmed: 2.2 at #63
+Samples: 63 | HTTP 200: 63 | Other HTTP: 0 | Transport errors: 0
+Versions / outcomes: {'1.13': 54, '2.2': 9}
+Recognized Sentinel samples: 63/63 (100.00%)
+Latency (ms): min=2.961 mean=6.074 max=13.728
+Nearest rank: P50=5.876 P95=9.723 P99=13.728
+Expected sequence observed.

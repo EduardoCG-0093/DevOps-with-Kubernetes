@@ -1,0 +1,14 @@
+=== Frontend Replacement ===
+Mon Dec 28 05:05:56 AM UTC 2026
+deployment.apps/todo-app restarted
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+deployment "todo-app" successfully rolled out
+
+=== Updated Pods ===
+NAME                            READY   STATUS        RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+log-output-6d79bc77d-q5hgf      2/2     Running       0          7h5m    10.42.2.84   k3d-dwk-agent-0    <none>           <none>
+ping-pong-79488c76f6-qdr75      1/1     Running       0          6h51m   10.42.0.31   k3d-dwk-server-0   <none>           <none>
+todo-app-8499f76d85-hjhkr       1/1     Terminating   0          15m     10.42.1.56   k3d-dwk-agent-1    <none>           <none>
+todo-app-85d787fdbf-8pz26       1/1     Running       0          3s      10.42.1.57   k3d-dwk-agent-1    <none>           <none>
+todo-backend-7fc5b77c75-2glc4   1/1     Running       0          172m    10.42.0.32   k3d-dwk-server-0   <none>           <none>

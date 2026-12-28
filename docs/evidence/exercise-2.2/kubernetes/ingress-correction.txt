@@ -1,0 +1,21 @@
+=== Ingress Routing Correction ===
+ingress.networking.k8s.io/todo-app-ingress configured (server dry run)
+
+=== Applying Ingress ===
+ingress.networking.k8s.io/todo-app-ingress configured
+
+=== Updated Ingress ===
+Name:             todo-app-ingress
+Labels:           app=todo-app
+Namespace:        default
+Address:          172.19.0.2,172.19.0.3,172.19.0.4
+Ingress Class:    traefik
+Default backend:  <default>
+Rules:
+  Host                Path  Backends
+  ----                ----  --------
+  sentinel.localhost
+                      /todos   todo-backend-svc:80 (10.42.0.32:8080)
+                      /        todo-app-svc:80 (10.42.1.52:8080)
+Annotations:          <none>
+Events:               <none>

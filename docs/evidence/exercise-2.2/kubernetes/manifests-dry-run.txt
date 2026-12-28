@@ -1,0 +1,6 @@
+deployment.apps/todo-backend created (server dry run)
+service/todo-backend-svc created (server dry run)
+deployment.apps/todo-app configured (server dry run)
+ingress.networking.k8s.io/todo-app-ingress configured (server dry run)
+persistentvolumeclaim/sentinel-images-pvc unchanged (server dry run)
+service/todo-app-svc unchanged (server dry run)

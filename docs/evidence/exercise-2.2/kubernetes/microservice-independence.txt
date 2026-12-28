@@ -1,0 +1,20 @@
+=== Exercise 2.2 - Microservice Independence ===
+
+=== Frontend Identity ===
+Before: 5ee4775d-8ab2-4cd3-9e57-9239cea1cd22
+After:  99bf1c5a-92e9-4bea-878d-5b7a65f9202c
+
+=== Backend Identity ===
+Before: 8c4b562c-9358-4c75-9339-32a6e1558940
+After:  8c4b562c-9358-4c75-9339-32a6e1558940
+
+=== Validation ===
+PASS: Frontend Pod replaced.
+PASS: Backend Pod preserved.
+PASS: Backend container preserved.
+PASS: All three todos preserved.
+PASS: Todo IDs and text unchanged.
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 2.2</aside>
+PASS: Frontend 2.2 available.
+
+PASS: Microservice independence verified.

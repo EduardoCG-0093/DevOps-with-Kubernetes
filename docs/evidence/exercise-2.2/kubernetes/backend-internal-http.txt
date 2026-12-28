@@ -1,0 +1,12 @@
+=== Kubernetes Internal HTTP ===
+Service: todo-backend-svc
+Resolved IP: 10.43.9.210
+URL: http://todo-backend-svc/todos
+HTTP status: 200
+Content-Type: application/json
+Cache-Control: no-store
+Response: []
+
+PASS: Kubernetes DNS resolution
+PASS: Inter-pod HTTP communication
+PASS: Empty initial todo list

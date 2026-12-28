@@ -1,0 +1,31 @@
+=== Sentinel 2.2 Rolling Update ===
+Mon Dec 28 04:50:38 AM UTC 2026
+deployment.apps/todo-app configured
+
+=== Rollout Status ===
+Waiting for deployment "todo-app" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+deployment "todo-app" successfully rolled out
+
+=== Updated Deployment ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES         SELECTOR
+todo-app   1/1     1            1           9d    todo-app     todo-app:2.2   app=todo-app
+
+=== Updated Pods ===
+NAME                            READY   STATUS        RESTARTS     AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+log-output-6d79bc77d-q5hgf      2/2     Running       0            6h49m   10.42.2.84   k3d-dwk-agent-0    <none>           <none>
+ping-pong-79488c76f6-qdr75      1/1     Running       0            6h36m   10.42.0.31   k3d-dwk-server-0   <none>           <none>
+todo-app-5dbcb499f-hpj6s        1/1     Terminating   1 (8h ago)   22h     10.42.1.52   k3d-dwk-agent-1    <none>           <none>
+todo-app-8499f76d85-hjhkr       1/1     Running       0            3s      10.42.1.56   k3d-dwk-agent-1    <none>           <none>
+todo-backend-7fc5b77c75-2glc4   1/1     Running       0            156m    10.42.0.32   k3d-dwk-server-0   <none>           <none>
+
+=== Rollout History ===
+deployment.apps/todo-app
+REVISION  CHANGE-CAUSE
+3         Exercise 1.5 - Serve Sentinel UI at GET / with todo-app:1.5
+4         Exercise 1.8 - Configure Sentinel for Ingress access
+5         Exercise 1.9 - Configure Sentinel for host-based Ingress routing
+6         Exercise 1.12 - Add persistent image caching to Sentinel
+7         Exercise 1.13 - Add interactive todo functionality to Sentinel
+8         Exercise 2.2 - Connect Sentinel to the todo API

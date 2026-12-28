@@ -1,0 +1,17 @@
+Exercise 2.2 | Docker runtime | 2026-12-28T02:01:41Z
+Before backend restart
+PASS: Frontend GET / 200 with form and script
+PASS: GET todo-backend-svc:8080/todos 200 with empty list
+PASS: POST /todos length=139 HTTP 201 expected 201
+PASS: Created item matches submitted text and ID
+PASS: POST /todos length=140 HTTP 201 expected 201
+PASS: Created item matches submitted text and ID
+PASS: POST /todos length=141 HTTP 400 expected 400
+PASS: POST /todos length=3 HTTP 400 expected 400
+PASS: POST /todos length=0 HTTP 400 expected 400
+PASS: GET returns exactly the two accepted todos
+After backend restart
+PASS: Frontend GET / 200 with form and script
+PASS: GET todo-backend-svc:8080/todos 200 with empty list
+PASS: Restart cleared the in-memory list
+PASS: Docker runtime and backend lifecycle

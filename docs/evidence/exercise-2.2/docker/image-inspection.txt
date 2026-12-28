@@ -1,0 +1,39 @@
+=== todo-app:2.2 ===
+ID: sha256:1027e32dadcc4286f9c3391ab6f797309b9b72c6a03eba39299607e8a5a50128
+OS: linux
+Architecture: amd64
+User: 10001:10001
+Working directory: /app
+Exposed ports: {'8080/tcp': {}}
+Entrypoint: Not configured
+Command: ['/app/.venv/bin/the-project']
+Size: 260.65 MiB
+
+=== Validation ===
+PASS: Linux OS
+PASS: AMD64 architecture
+PASS: Non-root user
+PASS: Working directory
+PASS: HTTP port
+PASS: Startup command
+
+=== todo-backend:2.2 ===
+ID: sha256:420817fe87c4ffeb645d49b7ad068739fad52450ffe06ea961073996e90083f1
+OS: linux
+Architecture: amd64
+User: 10001:10001
+Working directory: /app
+Exposed ports: {'8080/tcp': {}}
+Entrypoint: Not configured
+Command: ['gunicorn', '--bind', '0.0.0.0:8080', '--workers', '1', '--threads', '4', '--access-logfile', '-', 'main:app']
+Size: 177.70 MiB
+
+=== Validation ===
+PASS: Linux OS
+PASS: AMD64 architecture
+PASS: Non-root user
+PASS: Working directory
+PASS: HTTP port
+PASS: Startup command
+
+PASS: Both container images validated.

@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "text": "Deploy the Todo Backend to Kubernetes"
+    },
+    {
+        "id": 2,
+        "text": "Validate HTTP communication between services"
+    },
+    {
+        "id": 3,
+        "text": "Verify todo availability after frontend replacement"
+    }
+]

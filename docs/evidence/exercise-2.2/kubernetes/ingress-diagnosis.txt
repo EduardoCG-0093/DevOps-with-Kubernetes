@@ -1,0 +1,7 @@
+=== Exercise 2.2 - Routing Diagnosis ===
+Trace ID: dwk-22-1798432189
+
+=== Frontend Logs ===
+10.42.1.53 - - [28/Dec/2026 04:29:55] "[33mGET /todos?trace=dwk-22-1798432189 HTTP/1.1[0m" 404 -
+
+=== Backend Logs ===

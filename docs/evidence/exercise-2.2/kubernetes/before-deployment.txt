@@ -1,0 +1,44 @@
+=== Exercise 2.2 - Before Deployment ===
+Mon Dec 28 02:08:16 AM UTC 2026
+
+=== Cluster Nodes ===
+NAME               STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-dwk-agent-0    Ready    <none>          9d    v1.35.5+k3s1   172.19.0.4    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-agent-1    Ready    <none>          9d    v1.35.5+k3s1   172.19.0.3    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-server-0   Ready    control-plane   9d    v1.35.5+k3s1   172.19.0.2    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+
+=== Deployments ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS              IMAGES                           SELECTOR
+log-output   1/1     1            1           9d    log-writer,log-reader   log-writer:1.10,log-reader:2.1   app=log-output
+ping-pong    1/1     1            1           5d    ping-pong               ping-pong:2.1                    app=ping-pong
+todo-app     1/1     1            1           9d    todo-app                todo-app:1.13                    app=todo-app
+
+=== Pods ===
+NAME                         READY   STATUS    RESTARTS       AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+log-output-6d79bc77d-q5hgf   2/2     Running   0              4h7m    10.42.2.84   k3d-dwk-agent-0    <none>           <none>
+ping-pong-79488c76f6-qdr75   1/1     Running   0              3h53m   10.42.0.31   k3d-dwk-server-0   <none>           <none>
+todo-app-5dbcb499f-hpj6s     1/1     Running   1 (6h2m ago)   19h     10.42.1.52   k3d-dwk-agent-1    <none>           <none>
+
+=== Services ===
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+kubernetes       ClusterIP   10.43.0.1       <none>        443/TCP   9d      <none>
+log-output-svc   ClusterIP   10.43.193.250   <none>        80/TCP    5d19h   app=log-output
+ping-pong-svc    ClusterIP   10.43.76.181    <none>        80/TCP    5d      app=ping-pong
+todo-app-svc     ClusterIP   10.43.237.55    <none>        80/TCP    9d      app=todo-app
+
+=== Ingress ===
+NAME                 CLASS     HOSTS                ADDRESS                            PORTS   AGE
+log-output-ingress   traefik   *                    172.19.0.2,172.19.0.3,172.19.0.4   80      4d23h
+todo-app-ingress     traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      5d4h
+
+=== Persistent Storage ===
+NAME                 CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                         STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+dwk-shared-pv        1Gi        RWO            Retain           Bound    default/dwk-shared-pvc        dwk-local      <unset>                          4d1h
+sentinel-images-pv   1Gi        RWO            Retain           Bound    default/sentinel-images-pvc   dwk-local      <unset>                          2d21h
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc        Bound    dwk-shared-pv        1Gi        RWO            dwk-local      <unset>                 4d1h
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 2d21h
+
+=== Current Sentinel Version ===
+        <small>TODO LAB &nbsp; / &nbsp; 01.13</small>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.13</aside>

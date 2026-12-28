@@ -1,0 +1,26 @@
+=== Exercise 2.2 - Ingress Correction ===
+Trace ID: dwk-22-fixed-1798432667
+
+=== Backend HTTP Response ===
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 3
+Content-Type: application/json
+Date: Mon, 28 Dec 2026 04:37:55 GMT
+Server: gunicorn
+
+[]
+
+=== Frontend Logs ===
+
+=== Backend Logs ===
+10.42.1.53 - - [28/Dec/2026:04:37:55 +0000] "GET /todos?trace=dwk-22-fixed-1798432667 HTTP/1.1" 200 3 "-" "curl/8.14.1"
+
+=== Frontend Version ===
+        <small>TODO LAB &nbsp; / &nbsp; 01.13</small>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 1.13</aside>
+
+=== Todos Validation ===
+PASS: Empty JSON array received
+
+PASS: Backend routing verified.

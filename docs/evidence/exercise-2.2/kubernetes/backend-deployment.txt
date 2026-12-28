@@ -1,0 +1,22 @@
+=== Todo Backend Deployment ===
+deployment.apps/todo-backend created
+service/todo-backend-svc created
+
+=== Rollout Status ===
+Waiting for deployment "todo-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "todo-backend" successfully rolled out
+
+=== Pod Readiness ===
+pod/todo-backend-7fc5b77c75-2glc4 condition met
+
+=== Deployment ===
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS     IMAGES             SELECTOR
+todo-backend   1/1     1            1           4s    todo-backend   todo-backend:2.2   app=todo-backend
+
+=== Pod ===
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+todo-backend-7fc5b77c75-2glc4   1/1     Running   0          4s    10.42.0.32   k3d-dwk-server-0   <none>           <none>
+
+=== Service ===
+NAME               TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+todo-backend-svc   ClusterIP   10.43.9.210   <none>        80/TCP    5s    app=todo-backend

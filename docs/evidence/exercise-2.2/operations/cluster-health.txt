@@ -1,0 +1,62 @@
+=== Docker containers: state and restart count ===
+server-0 running 0
+agent-0 running 8
+agent-1 running 0
+serverlb running 0
+=== Kubernetes API: k3d-dwk ===
+https://127.0.0.1:6444
+ok
+NAME               STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-dwk-agent-0    Ready    <none>          9d    v1.35.5+k3s1   172.19.0.4    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-agent-1    Ready    <none>          9d    v1.35.5+k3s1   172.19.0.3    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-server-0   Ready    control-plane   9d    v1.35.5+k3s1   172.19.0.2    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+node/k3d-dwk-server-0 condition met
+node/k3d-dwk-agent-0 condition met
+node/k3d-dwk-agent-1 condition met
+NAMESPACE     NAME                                      READY   STATUS    RESTARTS      AGE
+default       log-output-6d79bc77d-q5hgf                2/2     Running   0             7h16m
+default       ping-pong-79488c76f6-qdr75                1/1     Running   0             7h3m
+default       todo-app-85d787fdbf-8pz26                 1/1     Running   0             11m
+default       todo-backend-7fc5b77c75-2glc4             1/1     Running   0             3h3m
+kube-system   coredns-8db54c48d-ls7xj                   1/1     Running   10 (9h ago)   8d
+kube-system   local-path-provisioner-5d9d9885bc-fxl85   1/1     Running   9 (9h ago)    8d
+kube-system   metrics-server-786d997795-dbrpv           1/1     Running   8 (9h ago)    8d
+kube-system   svclb-traefik-f8d74004-6pzfk              2/2     Running   18 (9h ago)   9d
+kube-system   svclb-traefik-f8d74004-bccbm              2/2     Running   18 (9h ago)   9d
+kube-system   svclb-traefik-f8d74004-swflr              2/2     Running   30 (9h ago)   9d
+kube-system   traefik-9bcdbbd9-whs6f                    1/1     Running   9 (9h ago)    9d
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/log-output     1/1     1            1           9d
+deployment.apps/ping-pong      1/1     1            1           5d3h
+deployment.apps/todo-app       1/1     1            1           9d
+deployment.apps/todo-backend   1/1     1            1           3h3m
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes         ClusterIP   10.43.0.1       <none>        443/TCP   9d
+service/log-output-svc     ClusterIP   10.43.193.250   <none>        80/TCP    5d23h
+service/ping-pong-svc      ClusterIP   10.43.76.181    <none>        80/TCP    5d3h
+service/todo-app-svc       ClusterIP   10.43.237.55    <none>        80/TCP    9d
+service/todo-backend-svc   ClusterIP   10.43.9.210     <none>        80/TCP    3h3m
+
+NAME                                           CLASS     HOSTS                ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/log-output-ingress   traefik   *                    172.19.0.2,172.19.0.3,172.19.0.4   80      5d2h
+ingress.networking.k8s.io/todo-app-ingress     traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      5d7h
+deployment.apps/log-output condition met
+deployment.apps/todo-app condition met
+deployment.apps/ping-pong condition met
+deployment.apps/todo-backend condition met
+=== Persistent storage ===
+sentinel-images-pv -> Bound default/sentinel-images-pvc | sentinel-images-pvc -> Bound sentinel-images-pv
+HTTP layout verified. Writer and Reader retain shared-logs.
+http://sentinel.localhost:8081/ HTTP 200
+Sentinel 2.2 todo form, 140-character limit, Send button and list verified.
+Sentinel title, exercise 2.2 and snapshot UI verified.
+GET /todos via Ingress HTTP 200
+Todo API verified. Valid tasks: 3
+Sentinel cache mount verified. TTL 600 s.
+snapshot-301.jpg | 218810 bytes | age 1067 s | expired, awaiting refresh
+http://log-output-svc/ HTTP 200
+Log Output verified. Ping / Pongs: 0
+http://ping-pong-svc/pings HTTP 200
+Ping Pong verified. Read-only counter: 0
+Requested checks passed.
