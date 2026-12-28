@@ -1,15 +1,17 @@
 # DevOps with Kubernetes
 
-**[Exercise 2.2 — The Project, Step 8](the_project/README.md#exercise-22--the-project-step-8)** · [Todo Backend](the_project/todo_backend/README.md) · [Evidence](docs/evidence/exercise-2.2/) · [Release notes](docs/releases/2.2.md)
-
-**[Exercise 2.1 — Connecting pods](log_output/README.md#exercise-21--connecting-pods)** · [Ping Pong](ping_pong/README.md#exercise-21--connecting-pods) · [Evidence](docs/evidence/exercise-2.1/) · [Release notes](docs/releases/2.1.md)
-
 A hands-on Kubernetes laboratory developed throughout the
 **DevOps with Kubernetes** course offered by the University of Helsinki.
 
 This repository contains containerized applications, Kubernetes
 manifests, architecture documentation, troubleshooting reports,
 and practical exercises.
+
+## Application guides
+
+**[Exercise 2.1 — Connecting pods](log_output/README.md#exercise-21--connecting-pods)** · [Ping Pong](ping_pong/README.md#exercise-21--connecting-pods) · [Evidence](docs/evidence/exercise-2.1/) · [Release notes](docs/releases/2.1.md)
+
+**[Exercise 2.2 — The Project, Step 8](the_project/README.md#exercise-22--the-project-step-8)** · [Todo Backend](the_project/todo_backend/README.md) · [Evidence](docs/evidence/exercise-2.2/) · [Release notes](docs/releases/2.2.md)
 
 ## Objectives
 
@@ -40,15 +42,17 @@ and practical exercises.
 | Directory | Description |
 |---|---|
 | [log_output/](log_output/) | Log Output application and Kubernetes manifests. |
-| [ping_pong/](ping_pong/) | Persistent request counter. |
+| [ping_pong/](ping_pong/) | In-memory request counter exposed through HTTP since exercise 2.1. |
 | [infrastructure/storage/](infrastructure/storage/) | Local storage setup and cluster resources. |
-| [shared/](shared/) | Namespaced claim shared by both applications. |
-| [the_project/](the_project/) | Todo application developed incrementally throughout the course. |
+| [shared/](shared/) | Historical counter claim for exercise 1.11. |
+| [the_project/](the_project/) | Sentinel frontend, image cache and [Todo Backend](the_project/todo_backend/README.md). |
 | [docs/](docs/) | Technical documentation and operational knowledge base. |
 
 ## Exercises
 
-### Kubernetes Basics
+<a id="kubernetes-basics"></a>
+
+### 1. Kubernetes basics
 
 | Exercise | Application | Submission |
 |---|---|---|
@@ -63,8 +67,13 @@ and practical exercises.
 | 1.9 | Ping Pong and Log Output — Shared Ingress | [Exercise 1.9](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.9/ping_pong) |
 | 1.10 | Log Output — Even more services | [Exercise 1.10](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.10/log_output) |
 | 1.11 | Persisting data | [Exercise 1.11](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.11) |
-| 1.12 | The Project — Persistent image cache | [Exercise 1.12](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.12/the_project) |
+| 1.12 | The Project, Step 6 — Persistent image cache | [Exercise 1.12](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.12/the_project) |
 | 1.13 | The Project, Step 7 | [Exercise 1.13](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.13/the_project) |
+
+### 2. Networking between Pods
+
+| Exercise | Application | Submission |
+|---|---|---|
 | 2.1 | Connecting pods | [Exercise 2.1](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.1/log_output) |
 | 2.2 | The Project, Step 8 | [Exercise 2.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.2/the_project) |
 
@@ -89,11 +98,10 @@ tag, preserving the implementation at each stage of development.
 
 [DevOps with Kubernetes — University of Helsinki](https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026)
 
-## License
-
-See the [LICENSE](LICENSE) file for details.
-
-
 ## Security notes
 
 [Container security and runtime evidence](docs/security/README.md)
+
+## License
+
+See the [LICENSE](LICENSE) file for details.

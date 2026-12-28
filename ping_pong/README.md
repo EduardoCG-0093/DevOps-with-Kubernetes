@@ -1,8 +1,12 @@
 # Ping Pong
 
-[Exercise 1.11](#exercise-111--persisting-data) · [Exercise 2.1](#exercise-21--connecting-pods)
+## Overview
 
-Historical examples use the corresponding Git tags.
+Ping Pong increments the counter on GET `/pingpong`. Log Output reads the count through GET `/pings` without incrementing it.
+
+[1.9](#exercise-19--shared-ingress-with-log-output) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods)
+
+For the current setup, see [exercise 2.1](#exercise-21--connecting-pods). To reproduce an earlier exercise, check out its Git tag before running its commands.
 
 ## Exercise 1.9 — Shared Ingress with Log Output
 
@@ -16,16 +20,16 @@ one replica. Replacing the Pod starts a new sequence.
 | [GET /](http://127.0.0.1:8081/) | log-output-svc | UTC timestamp and process UUID |
 | [GET /pingpong](http://127.0.0.1:8081/pingpong) | ping-pong-svc | pong followed by the current count |
 
-The [shared Ingress](../log_output/manifests/ingress.yaml) forwards the
-original path. The [handler](main.py) matches it directly, including requests
-with a query string. See the [Deployment](manifests/deployment.yaml) and
-[Service](manifests/service.yaml).
+The [shared Ingress](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.9/log_output/manifests/ingress.yaml) forwards the
+original path. The [handler](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.9/ping_pong/main.py) matches it directly, including requests
+with a query string. See the [Deployment](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.9/ping_pong/manifests/deployment.yaml) and
+[Service](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.9/ping_pong/manifests/service.yaml).
 
 ### Reproduce from the repository root
 
 Use the [dwk lab](../docs/architecture/kubernetes-networking.md) with Traefik,
 host port 8081 mapped to port 80 and the default namespace. If upgrading
-from 1.8, first apply the [Sentinel host rule](../the_project/manifests/ingress.yaml)
+from 1.8, first apply the [Sentinel host rule](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.9/the_project/manifests/ingress.yaml)
 to move its catch-all route. A fresh lab only needs the two apps below.
 
 ```bash

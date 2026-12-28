@@ -4,113 +4,11 @@
 
 A Python-based web application developed as part of the University of Helsinki's DevOps with Kubernetes course.
 
-This application will be progressively extended throughout the course, introducing containerization, Kubernetes networking, persistent storage, microservices, and deployment automation.
+Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend keeps tasks in memory. See the [architecture guide](../docs/architecture/sentinel-2.2.md) for the routing and storage design.
 
-## Exercise 1.13 — The Project, Step 7
+[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8)
 
-Open [Sentinel](http://sentinel.localhost:8081/) and enter a todo. Press **Send**
-or Enter to append it to the three predefined tasks. Check a task to update
-the progress bar. Reloading restores the original list.
-
-![Sentinel todo list through Ingress](../docs/screenshots/exercise-1.13-sentinel-ingress.png)
-
-The [form](src/the_project/templates/index.html) limits input to 140 UTF-16
-code units using `maxlength`. The [browser script](src/the_project/static/js/sentinel.js)
-also rejects blank and over-limit submissions and inserts task labels as plain
-text. Tasks live in the page. Only the picture cache uses persistent storage.
-
-### Run version 1.13
-
-From the repository root, use the existing dwk cluster with the
-[local image volume](../infrastructure/storage/README.md#sentinel-image-storage).
-The upgrade reuses the existing claim.
-
-```bash
-(
-  set -e
-  docker build -t todo-app:1.13 the_project
-  k3d image import todo-app:1.13 --cluster dwk
-  kubectl --context k3d-dwk -n default apply -f the_project/manifests/
-  kubectl --context k3d-dwk -n default rollout status deployment/todo-app --timeout=180s
-  bash scripts/cluster-health.sh --todo
-)
-```
-
-[Tests and rollout results](../docs/evidence/exercise-1.13/README.md) · [Deployment](manifests/deployment.yaml)
-
-The following sections describe earlier releases. Check out the corresponding
-tag before running their deployment commands.
-
-## Exercise 1.12 — Persistent image cache
-
-Sentinel serves a random 1200 × 1200 JPEG from Lorem Picsum. Open
-[Sentinel](http://sentinel.localhost:8081/) through Traefik. The page
-shows the image ID, size, UTC save time and time left before renewal.
-
-![Sentinel with its persistent snapshot](../docs/screenshots/exercise-1.12-sentinel-persistent-cache.png)
-
-### Run on the dwk cluster
-
-Start from the repository root with the existing three-node k3d lab.
-[Prepare the local volume](../infrastructure/storage/README.md#sentinel-image-storage)
-before applying the Deployment. The claim may remain Pending until a Pod uses it.
-
-```bash
-(
-  set -eu
-  docker build -t todo-app:1.12 the_project
-  k3d image import todo-app:1.12 --cluster dwk
-  lab=(kubectl --context k3d-dwk -n default)
-  "${lab[@]}" apply -f the_project/manifests/
-  "${lab[@]}" rollout status deployment/todo-app --timeout=180s
-  "${lab[@]}" get pvc sentinel-images-pvc
-  curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS \
-    --max-time 45 -D - -o /dev/null http://sentinel.localhost:8081/image
-)
-```
-
-### How the cache works
-
-The [Flask routes](src/the_project/__init__.py) serve HTML on `/` and the snapshot
-on `/image`. The [cache](src/the_project/image_cache.py) locks the directory's
-snapshot operation, validates the JPEG with Pillow and publishes it with
-`os.replace`. The file modification time preserves the original expiry across
-process and Pod replacements.
-
-| Setting | Deployment value | Purpose |
-|---|---|---|
-| IMAGE_CACHE_DIR | /data/images | Mounted PVC directory |
-| IMAGE_CACHE_TTL | 600 | Seconds from save time until expiry |
-| IMAGE_TIMEOUT | 10 | Network timeout in seconds |
-
-| X-Image-Cache | Meaning |
-|---|---|
-| MISS | First successful download |
-| HIT | Existing JPEG still valid |
-| REFRESH | Expired JPEG replaced |
-| STALE | Last valid JPEG served during an upstream failure or retry delay |
-
-With no usable JPEG and a failed download, `/image` returns HTTP 503 with
-`Retry-After: 30`. The readiness probe checks `/` so the UI can still load.
-The [browser script](src/the_project/static/js/sentinel.js) requests an image
-when the visible tab reaches expiry and checks again on visibility changes.
-The server refreshes on demand. A closed tab can leave an expired file on disk.
-
-### Local verification
-
-Run these commands from the repository root. The lifecycle test uses simulated
-Picsum responses, fresh Python processes and a separate 15-second test TTL.
-
-```bash
-cd the_project
-uv run --locked python tests/test_image_cache.py
-uv run --locked python tests/test_snapshot_lifecycle.py
-```
-
-[Deployment](manifests/deployment.yaml) · [Claim](manifests/persistentvolumeclaim.yaml) · [Lab evidence](../docs/evidence/exercise-1.12/README.md)
-
-Earlier exercises below describe historical configurations. Use their matching
-Git tags to reproduce them, especially the previous Ingress setup.
+For the current setup, see [Step 8](#exercise-22--the-project-step-8). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
 
 ## Exercise 1.2 — The Project, Step 1
 
@@ -660,7 +558,7 @@ Exercise 1.5 — Completed.
 
 ## Exercise 1.6 — The Project, Step 4
 
-Sentinel now serves HTTP through a [NodePort Service](manifests/service.yaml).
+Sentinel now serves HTTP through a [NodePort Service](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.6/the_project/manifests/service.yaml).
 The application still uses `todo-app:1.5`. This exercise changes how clients
 reach the existing Deployment. Access stays available after the terminal
 closes while the cluster and application are running.
@@ -723,8 +621,8 @@ See the [test procedure, measurements and limitations](../docs/evidence/exercise
 ## Exercise 1.8 — The Project, Step 5
 
 Sentinel now serves [the root page](http://127.0.0.1:8081/) through
-Traefik. The [Ingress](manifests/ingress.yaml) sends requests to
-[todo-app-svc](manifests/service.yaml) on port 80. The Service resolves
+Traefik. The [Ingress](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.8/the_project/manifests/ingress.yaml) sends requests to
+[todo-app-svc](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.8/the_project/manifests/service.yaml) on port 80. The Service resolves
 the named target port http to port 8080 on the Todo Pod.
 
 ### Reproduce on the dwk cluster
@@ -743,7 +641,7 @@ kubectl --context k3d-dwk -n default rollout status deployment/todo-app --timeou
 bash scripts/cluster-health.sh --todo
 ```
 
-The [Deployment](manifests/deployment.yaml) configures the Flask listener
+The [Deployment](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.8/the_project/manifests/deployment.yaml) configures the Flask listener
 with HOST and PORT. EXERCISE_VERSION, ACCESS_METHOD and PUBLIC_URL
 control the instructions on the page. Changing those labels alone does
 not reconfigure Kubernetes routing.
@@ -758,6 +656,108 @@ One request returned HTTP 502.
 - [Browser screenshot](../docs/screenshots/exercise-1.8-sentinel-ingress.png)
 - [Measurements and reproducible analysis](../docs/evidence/exercise-1.8/README.md)
 - [Incident 002 and corrected checks](../docs/troubleshooting/002-ingress-health-checks.md)
+
+<a id="exercise-112--persistent-image-cache"></a>
+
+## Exercise 1.12 — The Project, Step 6
+
+Sentinel serves a random 1200 × 1200 JPEG from Lorem Picsum. Open
+[Sentinel](http://sentinel.localhost:8081/) through Traefik. The page
+shows the image ID, size, UTC save time and time left before renewal.
+
+![Sentinel with its persistent snapshot](../docs/screenshots/exercise-1.12-sentinel-persistent-cache.png)
+
+### Run on the dwk cluster
+
+Start from the repository root with the existing three-node k3d lab.
+[Prepare the local volume](../infrastructure/storage/README.md#sentinel-image-storage)
+before applying the Deployment. The claim may remain Pending until a Pod uses it.
+
+```bash
+(
+  set -eu
+  docker build -t todo-app:1.12 the_project
+  k3d image import todo-app:1.12 --cluster dwk
+  lab=(kubectl --context k3d-dwk -n default)
+  "${lab[@]}" apply -f the_project/manifests/
+  "${lab[@]}" rollout status deployment/todo-app --timeout=180s
+  "${lab[@]}" get pvc sentinel-images-pvc
+  curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS \
+    --max-time 45 -D - -o /dev/null http://sentinel.localhost:8081/image
+)
+```
+
+### How the cache works
+
+The [Flask routes](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.12/the_project/src/the_project/__init__.py) serve HTML on `/` and the snapshot
+on `/image`. The [cache](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.12/the_project/src/the_project/image_cache.py) locks the directory's
+snapshot operation, validates the JPEG with Pillow and publishes it with
+`os.replace`. The file modification time preserves the original expiry across
+process and Pod replacements.
+
+| Setting | Deployment value | Purpose |
+|---|---|---|
+| IMAGE_CACHE_DIR | /data/images | Mounted PVC directory |
+| IMAGE_CACHE_TTL | 600 | Seconds from save time until expiry |
+| IMAGE_TIMEOUT | 10 | Network timeout in seconds |
+
+| X-Image-Cache | Meaning |
+|---|---|
+| MISS | First successful download |
+| HIT | Existing JPEG still valid |
+| REFRESH | Expired JPEG replaced |
+| STALE | Last valid JPEG served during an upstream failure or retry delay |
+
+With no usable JPEG and a failed download, `/image` returns HTTP 503 with
+`Retry-After: 30`. The readiness probe checks `/` so the UI can still load.
+The [browser script](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.12/the_project/src/the_project/static/js/sentinel.js) requests an image
+when the visible tab reaches expiry and checks again on visibility changes.
+The server refreshes on demand. A closed tab can leave an expired file on disk.
+
+### Local verification
+
+Run these commands from the repository root. The lifecycle test uses simulated
+Picsum responses, fresh Python processes and a separate 15-second test TTL.
+
+```bash
+cd the_project
+uv run --locked python tests/test_image_cache.py
+uv run --locked python tests/test_snapshot_lifecycle.py
+```
+
+[Deployment](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.12/the_project/manifests/deployment.yaml) · [Claim](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.12/the_project/manifests/persistentvolumeclaim.yaml) · [Lab evidence](../docs/evidence/exercise-1.12/README.md)
+
+## Exercise 1.13 — The Project, Step 7
+
+Open [Sentinel](http://sentinel.localhost:8081/) and enter a todo. Press **Send**
+or Enter to append it to the three predefined tasks. Check a task to update
+the progress bar. Reloading restores the original list.
+
+![Sentinel todo list through Ingress](../docs/screenshots/exercise-1.13-sentinel-ingress.png)
+
+The [form](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.13/the_project/src/the_project/templates/index.html) limits input to 140 UTF-16
+code units using `maxlength`. The [browser script](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.13/the_project/src/the_project/static/js/sentinel.js)
+also rejects blank and over-limit submissions and inserts task labels as plain
+text. Tasks live in the page. Only the picture cache uses persistent storage.
+
+### Run version 1.13
+
+From the repository root, use the existing dwk cluster with the
+[local image volume](../infrastructure/storage/README.md#sentinel-image-storage).
+The upgrade reuses the existing claim.
+
+```bash
+(
+  set -e
+  docker build -t todo-app:1.13 the_project
+  k3d image import todo-app:1.13 --cluster dwk
+  kubectl --context k3d-dwk -n default apply -f the_project/manifests/
+  kubectl --context k3d-dwk -n default rollout status deployment/todo-app --timeout=180s
+  bash scripts/cluster-health.sh --todo
+)
+```
+
+[Tests and rollout results](../docs/evidence/exercise-1.13/README.md) · [Deployment](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.13/the_project/manifests/deployment.yaml)
 
 ## Exercise 2.2 — The Project, Step 8
 

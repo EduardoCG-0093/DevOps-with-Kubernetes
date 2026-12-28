@@ -1,14 +1,18 @@
 # Log Output
 
-[Exercise 1.11](#exercise-111--persisting-data) · [Exercise 2.1](#exercise-21--connecting-pods)
+## Overview
 
-Historical examples use the corresponding Git tags.
+The Writer and Reader share a Pod-local log. The Reader fetches the counter from Ping Pong over HTTP.
+
+[1.1](#exercise-11--getting-started) · [1.3](#exercise-13--declarative-approach) · [1.7](#exercise-17--external-access-with-ingress) · [1.9](#exercise-19--shared-ingress) · [1.10](#exercise-110--even-more-services) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods)
+
+For the current setup, see [exercise 2.1](#exercise-21--connecting-pods). To reproduce an earlier exercise, check out its Git tag before running its commands.
 
 ## Exercise 1.1 — Getting Started
 
 A lightweight Python application that generates a random UUID at startup, stores it in memory, and prints it with a UTC timestamp every five seconds.
 
-## Requirements
+### Requirements
 
 - Docker Engine
 - k3d
@@ -17,7 +21,7 @@ A lightweight Python application that generates a random UUID at startup, stores
 
 Python is optional on the host because the application includes its own Python runtime through Docker.
 
-## Project Structure
+### Project Structure
 
 ```
 log_output/
@@ -29,17 +33,17 @@ log_output/
     └── deployment.yaml
 ```
 
-## Running Locally
+### Running Locally
 
 Execute the following commands from the `log_output` directory.
 
-### Python
+#### Python
 
 ```bash
 python3 main.py
 ```
 
-### Docker
+#### Docker
 
 Build the container image:
 
@@ -53,7 +57,7 @@ Run the container:
 docker run --rm --name log-output-test log-output:1.1
 ```
 
-## Kubernetes Deployment
+### Kubernetes Deployment
 
 Create a local cluster if one does not already exist:
 
@@ -91,7 +95,7 @@ Inspect the application logs:
 kubectl logs deployment/log-output --tail=5
 ```
 
-## Execution Evidence
+### Execution Evidence
 
 The following output was obtained from the running Kubernetes deployment:
 
@@ -105,7 +109,7 @@ The following output was obtained from the running Kubernetes deployment:
 
 The UUID remains unchanged throughout the application execution, while the timestamp is updated every five seconds.
 
-## Cleanup
+### Cleanup
 
 Remove the application deployment:
 
@@ -113,7 +117,7 @@ Remove the application deployment:
 kubectl delete -f manifests/deployment.yaml
 ```
 
-## Concepts Practiced
+### Concepts Practiced
 
 - Container image creation
 - Local container images
@@ -247,7 +251,7 @@ Exercise 1.3 — Completed.
 
 ## Exercise 1.7 — External access with Ingress
 
-The [Python server](main.py) creates a UUID once per process. A background
+The [Python server](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.7/log_output/main.py) creates a UUID once per process. A background
 thread prints it every five seconds. Each GET / computes a fresh UTC
 timestamp and returns it with that same UUID as plain text. The response
 sets Cache-Control to no-store. Restarting the process generates a new UUID.
@@ -255,10 +259,10 @@ sets Cache-Control to no-store. Restarting the process generates a new UUID.
 ### Reproduce the deployment
 
 Run from the repository root with the [dwk cluster](../docs/architecture/kubernetes-networking.md)
-running and Traefik installed. The [Deployment](manifests/deployment.yaml)
-uses one replica. The [ClusterIP Service](manifests/service.yaml) exposes
+running and Traefik installed. The [Deployment](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.7/log_output/manifests/deployment.yaml)
+uses one replica. The [ClusterIP Service](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.7/log_output/manifests/service.yaml) exposes
 port 80 and targets the named HTTP port on 8080. The
-[Ingress](manifests/ingress.yaml) routes the root prefix to that Service.
+[Ingress](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.7/log_output/manifests/ingress.yaml) routes the root prefix to that Service.
 
 ```bash
 docker build -t log-output:1.7 ./log_output
@@ -293,23 +297,23 @@ explains how to trace the two different 404 responses.
 
 ## Exercise 1.9 — Shared Ingress
 
-The [Ingress](manifests/ingress.yaml) now sends the exact path `/pingpong`
+The [Ingress](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.9/log_output/manifests/ingress.yaml) now sends the exact path `/pingpong`
 to Ping Pong. Log Output still serves `/` on port 8081. Both Services are
-in the default namespace. Follow the [combined deployment instructions](../ping_pong/README.md)
+in the default namespace. Follow the [combined deployment instructions](../ping_pong/README.md#exercise-19--shared-ingress-with-log-output)
 to install both applications and check the counter.
 
 ## Exercise 1.10 — Even more services
 
-The [Deployment](manifests/deployment.yaml) runs one Pod with two containers.
-The [Writer](writer/main.py) generates a UUID at startup and appends a UTC timestamp
-and that UUID to `/data/output.log` every five seconds. The [Reader](reader/main.py)
+The [Deployment](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.10/log_output/manifests/deployment.yaml) runs one Pod with two containers.
+The [Writer](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.10/log_output/writer/main.py) generates a UUID at startup and appends a UTC timestamp
+and that UUID to `/data/output.log` every five seconds. The [Reader](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.10/log_output/reader/main.py)
 mounts the same `emptyDir` read-only. Each GET request to `/` returns the complete
 file as plain text. A missing or empty file produces HTTP 503 during startup.
 
 ### Run from the repository root
 
 Use the existing k3d cluster `dwk` with Traefik mapped to 127.0.0.1:8081.
-The shared Ingress also references the [Ping Pong Service](../ping_pong/manifests/service.yaml)
+The shared Ingress also references the [Ping Pong Service](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.10/ping_pong/manifests/service.yaml)
 from exercise 1.9.
 
 ```bash
