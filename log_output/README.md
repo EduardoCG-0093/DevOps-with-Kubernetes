@@ -1,17 +1,8 @@
 # Log Output
 
-**[Exercise 2.1 — Connecting pods](../docs/evidence/exercise-2.1/)** · The HTTP counter replaces the shared counter file described in exercise 1.11.
+[Exercise 1.11](#exercise-111--persisting-data) · [Exercise 2.1](#exercise-21--connecting-pods)
 
-## Exercise 1.11 — Persisting data
-
-The Writer appends a UTC timestamp and its startup UUID to an `emptyDir` every five seconds.
-The Reader mounts that directory and the shared PVC read-only. GET / returns the latest complete
-record and the persisted request count. Missing or invalid data returns HTTP 503.
-The Writer has no mount for the counter.
-
-[Deployment instructions](../infrastructure/storage/README.md) · [Evidence](../docs/evidence/exercise-1.11/README.md)
-
-Earlier sections describe their respective Git tags.
+Historical examples use the corresponding Git tags.
 
 ## Exercise 1.1 — Getting Started
 
@@ -340,3 +331,76 @@ earlier lines. A replacement Pod starts with a fresh volume.
 ![Log Output through Ingress](../docs/screenshots/exercise-1.10-log-output-emptydir.png)
 
 [Storage design](../docs/architecture/kubernetes-storage.md) · [Validation and replacement results](../docs/evidence/exercise-1.10/README.md)
+
+## Exercise 1.11 — Persisting data
+
+The Writer appends a UTC timestamp and its startup UUID to an `emptyDir` every five seconds.
+The Reader mounts that directory and the shared PVC read-only. GET / returns the latest complete
+record and the persisted request count. Missing or invalid data returns HTTP 503.
+The Writer has no mount for the counter.
+
+[Deployment instructions](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/blob/1.11/infrastructure/storage/README.md) · [Evidence](../docs/evidence/exercise-1.11/README.md)
+
+### Recorded result
+
+Both Pods mounted the same claim. After three requests, the counter file held 3 and the Reader displayed `Ping / Pongs: 3`. The 1.11 deployment used the local volume on agent-0.
+
+![Shared counter after three requests](../docs/screenshots/exercise-1.11-shared-counter.png)
+
+[Pod replacement results](../docs/evidence/exercise-1.11/lifecycle/ping-pong-validation.txt)
+
+## Exercise 2.1 — Connecting pods
+
+### Request flow
+
+The Writer appends its startup UUID and a UTC timestamp to `/data/output.log` every five seconds. The Reader mounts the same Pod-local `emptyDir` read-only. For each `GET /`, it combines the latest complete line with a fresh HTTP request to [Ping Pong](../ping_pong/README.md#exercise-21--connecting-pods). The count can change between two Writer updates.
+
+The [Reader](reader/main.py) queries `http://ping-pong-svc/pings`. The Service listens on port 80 and routes to port 8080 in the provider Pod. Neither Deployment mounts the old counter claim. The [Ingress](manifests/ingress.yaml) routes `/pingpong` to Ping Pong and the root path to Log Output.
+
+### Deploy both applications
+
+Use the dwk cluster with Traefik on port 8081. From the repository root, [build and load the lab images](../docs/evidence/exercise-2.1/README.md) before applying these manifests. Deploy the provider first so the Reader can pass its readiness probe.
+
+```bash
+K=(kubectl --context k3d-dwk -n default)
+"${K[@]}" apply -f ping_pong/manifests/
+"${K[@]}" rollout status deployment/ping-pong --timeout=120s
+"${K[@]}" apply -f log_output/manifests/
+"${K[@]}" rollout status deployment/log-output --timeout=120s
+"${K[@]}" get pods,services,endpointslices -o wide
+```
+
+### Verify through Ingress
+
+Run from the repository root on the dwk cluster. Each request to `/pingpong` increments the counter once. Reading `/` leaves it unchanged.
+
+```bash
+base=http://127.0.0.1:8081
+curl -fsS "$base/"
+for i in 1 2 3; do
+    curl -fsS "$base/pingpong" && echo
+    curl -fsS "$base/"
+done
+```
+
+Starting from zero, Ping Pong returned `pong 0`, `pong 1` and `pong 2`. The Reader reported 1, 2 and 3. Before replacing Log Output, the Reader returned
+
+```text
+2026-12-27T21:56:09.034Z: 41638e6e-58a1-47da-b613-409eca2bd470.
+Ping / Pongs: 3
+```
+
+![Log Output showing three pongs through Ingress](../docs/screenshots/exercise-2.1-log-output-browser.png)
+
+### What happened during replacement and failure
+
+| Experiment | Observed result |
+|---|---|
+| [Replace Log Output](../docs/evidence/exercise-2.1/resilience/consumer-resilience.txt) | The Writer UUID changed. Ping Pong kept its Pod UID and count of 3. |
+| [Read across nodes](../docs/evidence/exercise-2.1/networking/cross-node-http.txt) | The Reader on agent-0 reached Ping Pong on server-0. All five responses returned 200 and 3. |
+| [Stop Ping Pong](../docs/evidence/exercise-2.1/resilience/provider-resilience.txt) | The Reader returned 503 and failed readiness. Traefik returned 503 with no available server. |
+| Restore Ping Pong | The same Reader Pod recovered to 200. The new provider started at 0. |
+
+![Five successful queries between nodes](../docs/screenshots/exercise-2.1-cross-node-http.png)
+
+[Ingress transcript](../docs/evidence/exercise-2.1/kubernetes/ingress-http-validation.txt) · [All evidence](../docs/evidence/exercise-2.1/) · [Release notes](../docs/releases/2.1.md)
