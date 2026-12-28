@@ -1,5 +1,7 @@
 # DevOps with Kubernetes
 
+**[Exercise 2.2 — The Project, Step 8](the_project/README.md#exercise-22--the-project-step-8)** · [Todo Backend](the_project/todo_backend/README.md) · [Evidence](docs/evidence/exercise-2.2/) · [Release notes](docs/releases/2.2.md)
+
 **[Exercise 2.1 — Connecting pods](log_output/README.md#exercise-21--connecting-pods)** · [Ping Pong](ping_pong/README.md#exercise-21--connecting-pods) · [Evidence](docs/evidence/exercise-2.1/) · [Release notes](docs/releases/2.1.md)
 
 A hands-on Kubernetes laboratory developed throughout the
@@ -64,6 +66,7 @@ and practical exercises.
 | 1.12 | The Project — Persistent image cache | [Exercise 1.12](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.12/the_project) |
 | 1.13 | The Project, Step 7 | [Exercise 1.13](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/1.13/the_project) |
 | 2.1 | Connecting pods | [Exercise 2.1](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.1/log_output) |
+| 2.2 | The Project, Step 8 | [Exercise 2.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.2/the_project) |
 
 ## Technical Documentation
 

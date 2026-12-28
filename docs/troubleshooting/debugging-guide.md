@@ -146,3 +146,19 @@ The first passive observation timed out 120 seconds after expiry. A new
 image appeared 182.681 seconds after expiry. The logs show no completed
 image request in that gap until renewal. The exact cause remains unknown.
 [Timeline](../evidence/exercise-1.12/cache/expiration-analysis.txt) · [Later browser fetch](../screenshots/exercise-1.12-automatic-fetch.png)
+
+## Exercise 2.2 — Todos returned 404
+
+The internal GET to todo-backend-svc returned 200, but the same path through Traefik returned a Werkzeug 404. A unique query parameter appeared in the frontend logs. Gunicorn had no matching entry.
+
+```bash
+trace="dwk-22-$(date +%s)"
+curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -i "http://sentinel.localhost:8081/todos?trace=$trace"
+for app in todo-app todo-backend; do
+    kubectl --context k3d-dwk -n default logs deployment/"$app" --since=5m | grep -F "$trace"
+done
+```
+
+Changing /todos from Exact to Prefix while keeping / as Prefix restored routing on Traefik 3.6.13. The second trace appeared in Gunicorn with HTTP 200 and an empty JSON array while the frontend still ran 1.13. The change also allows nested API paths. The traces establish the destination before and after the change. Router priorities were not measured directly.
+
+[Original trace](../evidence/exercise-2.2/kubernetes/ingress-diagnosis.txt) · [Corrected trace](../evidence/exercise-2.2/kubernetes/ingress-routing-after-fix.txt)

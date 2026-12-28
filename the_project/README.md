@@ -758,3 +758,54 @@ One request returned HTTP 502.
 - [Browser screenshot](../docs/screenshots/exercise-1.8-sentinel-ingress.png)
 - [Measurements and reproducible analysis](../docs/evidence/exercise-1.8/README.md)
 - [Incident 002 and corrected checks](../docs/troubleshooting/002-ingress-health-checks.md)
+
+## Exercise 2.2 — The Project, Step 8
+
+Sentinel now loads tasks from a separate [Todo Backend](todo_backend/README.md). The browser sends JSON to the same host that serves the page. Traefik selects the Service by path.
+
+| Request | Service | State |
+|---|---|---|
+| GET / and static assets | todo-app-svc | Frontend image |
+| GET /image | todo-app-svc | JPEG on sentinel-images-pvc |
+| GET /todos and POST /todos | todo-backend-svc | List in one Gunicorn worker |
+
+A browser reload fetches the list again. Replacing the frontend preserves the tasks. Restarting the backend process clears them. The image cache has a separate 600-second lifetime.
+
+### Deploy on the existing dwk cluster
+
+Run from the repository root with the exercise 1.12 storage in place, the image PVC bound and Traefik available on port 8081.
+
+```bash
+docker build --platform linux/amd64 --provenance=false --load -t todo-backend:2.2 the_project/todo_backend
+docker build --platform linux/amd64 --provenance=false --load -t todo-app:2.2 the_project
+k3d image import todo-app:2.2 todo-backend:2.2 -c dwk
+K=(kubectl --context k3d-dwk -n default)
+"${K[@]}" apply -f the_project/todo_backend/manifests/
+"${K[@]}" rollout status deployment/todo-backend --timeout=120s
+"${K[@]}" apply -f the_project/manifests/service.yaml
+"${K[@]}" apply -f the_project/manifests/ingress.yaml
+"${K[@]}" apply -f the_project/manifests/deployment.yaml
+"${K[@]}" rollout status deployment/todo-app --timeout=120s
+```
+
+### Browser validation
+
+Open [Sentinel](http://sentinel.localhost:8081/), enter a task and select Send. Reload the page and compare the displayed tasks with the API response.
+
+```bash
+curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS http://sentinel.localhost:8081/todos
+```
+
+The browser created three tasks with HTTP 201. The following GET returned 200. A separate client retrieved the same three IDs and texts.
+
+![Sentinel displaying tasks from the backend](../docs/screenshots/exercise-2.2-sentinel-todos.png)
+
+### Rollout and state ownership
+
+All 63 sampled requests returned HTTP 200 during the 1.13 to 2.2 transition. The frontend Pod changed and the JPEG retained its SHA-256 digest on the same PVC. A later frontend replacement preserved the backend Pod, its container and all three tasks.
+
+![Frontend version transition](../docs/screenshots/exercise-2.2-rolling-update.png)
+
+[Validation records](../docs/evidence/exercise-2.2/) · [Frontend replacement](../docs/evidence/exercise-2.2/kubernetes/microservice-independence.txt) · [Ingress diagnosis](../docs/troubleshooting/debugging-guide.md#exercise-22--todos-returned-404) · [Release notes](../docs/releases/2.2.md)
+
+![Tasks retained across frontend replacement](../docs/screenshots/exercise-2.2-microservice-independence.png)

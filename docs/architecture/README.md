@@ -24,3 +24,7 @@ Kubernetes concepts and infrastructure components are introduced.
 ## Shared storage
 
 [Kubernetes storage](kubernetes-storage.md) covers emptyDir and the Log Output Pod.
+
+## Sentinel 2.2
+
+[Todo architecture, request routing and state ownership](sentinel-2.2.md)
