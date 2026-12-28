@@ -55,6 +55,71 @@ dirs = {str(parent) for f in files for parent in Path(f).parents}
 print(f"Checking exercise {version} at {target}", flush=True)
 v = re.escape(version)
 root = read("README.md")
+
+
+def prose(text):
+    return re.sub(r"(?ms)^ *```.*?^ *``` *$", "", text)
+
+
+def check_order(path, numbers):
+    keys = [tuple(map(int, n.split("."))) for n in numbers]
+    if not keys or keys != sorted(set(keys)):
+        errors.append(f"{path}: missing, duplicate or unordered exercises: {numbers}")
+
+
+def check_guides():
+    # Compare numeric components so 1.10 follows 1.9.
+    guides = {"README.md": prose(root)}
+    for name in ("the_project", "log_output", "ping_pong"):
+        path = f"{name}/README.md"
+        guides[path] = prose(read(path))
+    table = re.findall(r"(?m)^\|\s*(\d+\.\d+)\s*\|([^|]*)\|([^|]*)\|", guides["README.md"])
+    check_order("README.md", [n for n, _, _ in table])
+    steps = {}
+    for n, title, submission in table:
+        if not re.search(rf"/tree/{re.escape(n)}(?:/|\))", submission):
+            errors.append(f"README.md: wrong submission tag for {n}")
+        if "The Project" in title:
+            match = re.search(r"\bStep +(\d+)\b", title)
+            if not match:
+                errors.append(f"README.md: missing Step for {n}")
+            else:
+                steps[n] = int(match[1])
+    anchors = {}
+    for path, text in guides.items():
+        ids = set(re.findall(r'<a\s+id="([^"]+)"', text))
+        for title in re.findall(r"(?m)^#{1,6} +(.+)$", text):
+            slug = re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-")
+            candidate, suffix = slug, 0
+            while candidate in ids:
+                suffix += 1
+                candidate = f"{slug}-{suffix}"
+            ids.add(candidate)
+        anchors[path] = ids
+        if path == "README.md":
+            continue
+        headings = re.findall(r"(?m)^## +Exercise +(\d+\.\d+)\b(.*)$", text)
+        check_order(path, [n for n, _ in headings])
+        if path == "the_project/README.md":
+            for i, (n, title) in enumerate(headings, 1):
+                if steps.get(n) != i or not re.search(rf"\bStep +{i}\b", title):
+                    errors.append(f"{path}: expected Step {i} for exercise {n} in both guides")
+            if list(steps) != [n for n, _ in headings]:
+                errors.append("The Project exercises differ from the submission table")
+    for path, text in guides.items():
+        for raw in re.findall(r'\]\(<?([^\s)>]+)', text):
+            url = urlsplit(raw)
+            if url.scheme or url.netloc:
+                continue
+            dest = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(url.path))) if url.path else path
+            if dest not in files and dest not in dirs:
+                warnings.append(f"{path}: review local target {dest}")
+            if url.fragment and dest in anchors and unquote(url.fragment) not in anchors[dest]:
+                errors.append(f"{path}: broken guide anchor {raw}")
+    print(f"Reviewed exercise order and guide anchors in {len(guides)} READMEs")
+
+
+check_guides()
 rows = re.findall(rf"(?m)^\|\s*{v}\s*\|.*$", root)
 expected = f"{repo}/tree/{version}" + (f"/{folder}" if folder else "")
 if len(rows) != 1 or f"]({expected})" not in rows[0]:
