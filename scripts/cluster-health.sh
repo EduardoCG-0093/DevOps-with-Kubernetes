@@ -26,7 +26,7 @@ echo
     node/k3d-dwk-server-0 node/k3d-dwk-agent-0 node/k3d-dwk-agent-1 || failed=1
 "${k[@]}" get pods -A
 "${k[@]}" -n default get deployments,services,ingress
-for app in log-output todo-app ping-pong; do
+for app in log-output todo-app ping-pong todo-backend; do
     "${k[@]}" -n default wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
 done
 
@@ -74,6 +74,40 @@ print("HTTP layout verified. Writer and Reader retain shared-logs.")
 
 check_http_layout || failed=1
 
+check_todo_api() {
+    # GET only. Keep task text out of the operational evidence.
+    python3 - <<'API'
+import json
+from http.client import HTTPConnection, HTTPException
+
+conn = HTTPConnection("127.0.0.1", 8081, timeout=5)
+try:
+    conn.request("GET", "/todos", headers={"Host": "sentinel.localhost:8081"})
+    response = conn.getresponse()
+    print(f"GET /todos via Ingress HTTP {response.status}")
+    if response.status != 200 or response.headers.get_content_type() != "application/json":
+        raise SystemExit("Expected HTTP 200 and JSON from Todo Backend.")
+    todos = json.loads(response.read())
+    if not isinstance(todos, list):
+        raise SystemExit("Expected a JSON array.")
+    ids = set()
+    for item in todos:
+        if not isinstance(item, dict):
+            raise SystemExit("Expected a todo object.")
+        key, text = item.get("id"), item.get("text")
+        if type(key) is not int or key < 1 or key in ids:
+            raise SystemExit("Invalid or duplicate todo ID.")
+        if not isinstance(text, str) or not text.strip() or len(text.encode("utf-16-le")) > 280:
+            raise SystemExit("Invalid todo text.")
+        ids.add(key)
+    print(f"Todo API verified. Valid tasks: {len(ids)}")
+except (OSError, HTTPException, ValueError) as error:
+    raise SystemExit(f"Todo API check failed: {error}")
+finally:
+    conn.close()
+API
+}
+
 check_todo() {
     local url=http://sentinel.localhost:8081/ result code body
     if ! result=$(curl --resolve sentinel.localhost:8081:127.0.0.1 --noproxy '*' -sS --max-time 5 -w '\n%{http_code}' "$url"); then
@@ -96,17 +130,19 @@ check_todo() {
         echo "Unexpected Sentinel version or missing snapshot UI." >&2
         return 1
     fi
-    if [[ $version == 1.13 ]]; then
+    if [[ $version == 1.13 || $version == 2.2 ]]; then
         if [[ $body != *'<form id="composer"'* ||
               $body != *'<input id="task" type="text" maxlength="140" required'* ||
               $body != *'type="submit" disabled>Send</button>'* ||
               $body != *'<ul id="tasks">'* ]]; then
-            echo "Sentinel 1.13 todo form or list missing." >&2
+            echo "Sentinel $version todo form or list missing." >&2
             return 1
         fi
-        echo "Sentinel 1.13 todo form, 140-character limit, Send button and list verified."
+        echo "Sentinel $version todo form, 140-character limit, Send button and list verified."
     fi
     echo "Sentinel title, exercise $version and snapshot UI verified."
+
+    check_todo_api || return 1
 
     # Inspect the mounted directory without fetching /image or modifying the cache.
     "${k[@]}" -n default exec -i deployment/todo-app -c todo-app -- python - <<'CACHE'
