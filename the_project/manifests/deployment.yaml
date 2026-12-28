@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 1.13 - Add interactive todo functionality to Sentinel"
+    kubernetes.io/change-cause: "Exercise 2.2 - Connect Sentinel to the todo API"
 spec:
   replicas: 1
 
@@ -34,7 +34,7 @@ spec:
 
       containers:
         - name: todo-app
-          image: todo-app:1.13
+          image: todo-app:2.2
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -56,7 +56,7 @@ spec:
               value: "8080"
 
             - name: EXERCISE_VERSION
-              value: "1.13"
+              value: "2.2"
 
             - name: ACCESS_METHOD
               value: "ingress"
