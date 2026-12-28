@@ -5,10 +5,14 @@ const composer = select("#composer");
 const task = select("#task");
 const tasks = select("#tasks");
 
+const taskNote = select("#task-note");
+let saving = false;
+let loaded = false;
+
 function updateProgress() {
   const total = tasks.children.length;
   const done = tasks.querySelectorAll("input:checked").length;
-  select("progress").max = total;
+  select("progress").max = Math.max(1, total);
   select("progress").value = done;
   select("#completed").textContent = `${done} / ${total} complete`;
 }
@@ -16,14 +20,10 @@ function updateProgress() {
 function updateComposer() {
   const length = task.value.length;
   select("#count").textContent = `${length} / ${task.maxLength}`;
-  composer.querySelector("button").disabled = !task.value.trim() || length > task.maxLength;
+  composer.querySelector("button").disabled = saving || !loaded || !task.value.trim() || length > task.maxLength;
 }
 
-composer.addEventListener("submit", event => {
-  event.preventDefault();
-  const text = task.value.trim();
-  if (!text || task.value.length > task.maxLength) return;
-
+function appendTodo(text) {
   const item = document.createElement("li");
   const label = document.createElement("label");
   const box = document.createElement("input");
@@ -33,16 +33,71 @@ composer.addEventListener("submit", event => {
   label.append(box, title);
   item.append(label);
   tasks.append(item);
-  task.value = "";
+}
+
+function showHint() {
+  taskNote.textContent = tasks.children.length
+    ? "Saved in server memory. Checkmarks reset on reload."
+    : "No todos yet. Add your first task above.";
+}
+
+async function requestTodos(options = {}) {
+  const response = await fetch("/todos", {
+    cache: "no-store", signal: AbortSignal.timeout(8000), ...options
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
+}
+
+async function loadTodos() {
+  try {
+    const todos = await requestTodos();
+    if (!Array.isArray(todos)) throw new Error("Invalid list");
+    todos.forEach(todo => appendTodo(todo.text));
+    loaded = true;
+    showHint();
+    updateProgress();
+    updateComposer();
+  } catch {
+    taskNote.textContent = "Cannot load todos. Retrying in 5 seconds…";
+    setTimeout(loadTodos, 5000);
+  }
+}
+
+composer.addEventListener("submit", async event => {
+  event.preventDefault();
+  const text = task.value.trim();
+  if (saving || !loaded || !text || task.value.length > task.maxLength) return;
+  saving = true;
+  task.readOnly = true;
   updateComposer();
-  updateProgress();
-  task.focus();
+  taskNote.textContent = "Saving…";
+  try {
+    const todo = await requestTodos({
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text})
+    });
+    if (typeof todo.text !== "string") throw new Error("Invalid todo");
+    appendTodo(todo.text);
+    task.value = "";
+    updateProgress();
+    showHint();
+  } catch {
+    taskNote.textContent = "Save unconfirmed. Your text is here. Check the list before retrying.";
+  } finally {
+    saving = false;
+    task.readOnly = false;
+    updateComposer();
+    task.focus();
+  }
 });
 
 task.addEventListener("input", updateComposer);
 tasks.addEventListener("change", updateProgress);
 updateComposer();
 updateProgress();
+loadTodos();
 
 const photo = select("#photo");
 const expand = select(".expand");

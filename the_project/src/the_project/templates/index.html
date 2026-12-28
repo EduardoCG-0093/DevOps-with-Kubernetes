@@ -42,9 +42,9 @@
         <section class="panel" aria-labelledby="todos">
           <div class="heading">
             <h2 id="todos">Todos</h2>
-            <output id="completed" aria-live="polite">0 / 3 complete</output>
+            <output id="completed" aria-live="polite">0 / 0 complete</output>
           </div>
-          <progress aria-label="Tasks completed" value="0" max="3"></progress>
+          <progress aria-label="Tasks completed" value="0" max="1"></progress>
           <form id="composer" autocomplete="off">
             <label for="task">New todo</label>
             <span id="count">0 / 140</span>
@@ -52,12 +52,8 @@
                    placeholder="What needs doing?" aria-describedby="count task-note">
             <button type="submit" disabled>Send</button>
           </form>
-          <ul id="tasks">
-            <li><label><input type="checkbox"><span>Review the deployment manifest</span></label></li>
-            <li><label><input type="checkbox"><span>Deploy Sentinel to the cluster</span></label></li>
-            <li><label><input type="checkbox"><span>Verify the snapshot after a Pod restart</span></label></li>
-          </ul>
-          <footer id="task-note">Changes stay on this page until you reload.</footer>
+          <ul id="tasks"></ul>
+          <footer id="task-note" role="status">Loading todos…</footer>
         </section>
         <section class="panel meta" aria-label="Image cache">
           <small>IMAGE CACHE &nbsp; / &nbsp; {{ method | upper }}</small>

@@ -1,14 +1,15 @@
 import os
 import time
+from http.client import HTTPConnection, HTTPException
 
-from flask import Flask, Response, render_template
+from flask import Flask, Response, render_template, request
 
 from .image_cache import ImageCache, ImageUnavailable, RETRY_SECONDS
 
 app = Flask(__name__)
 
 PORT = int(os.getenv("PORT", "8080"))
-VERSION = os.getenv("EXERCISE_VERSION", "1.13")
+VERSION = os.getenv("EXERCISE_VERSION", "2.2")
 METHOD = os.getenv("ACCESS_METHOD", "local").strip().lower()
 URL = os.getenv("PUBLIC_URL", f"http://127.0.0.1:{PORT}/")
 
@@ -18,6 +19,26 @@ if METHOD not in {"local", "ingress", "nodeport"}:
     raise ValueError("ACCESS_METHOD must be local, ingress or nodeport")
 if METHOD != "local" and not os.getenv("PUBLIC_URL"):
     raise ValueError("Set PUBLIC_URL to the browser URL for Kubernetes access")
+
+
+# Local development only. In Kubernetes Traefik routes /todos directly.
+if METHOD == "local":
+    @app.route("/todos", methods=["GET", "POST"])
+    def local_todos():
+        if request.method == "POST" and (request.content_length or 0) > 4096:
+            return {"error": "Payload too large."}, 413
+        conn = HTTPConnection("127.0.0.1", 9095, timeout=4)
+        try:
+            conn.request(request.method, "/todos", body=request.get_data(),
+                         headers={"Content-Type": request.content_type or "text/plain"})
+            reply = conn.getresponse()
+            return Response(reply.read(), status=reply.status,
+                            content_type=reply.getheader("Content-Type"),
+                            headers={"Cache-Control": "no-store"})
+        except (OSError, HTTPException):
+            return {"error": "Todo backend unavailable."}, 503
+        finally:
+            conn.close()
 
 
 @app.get("/")
