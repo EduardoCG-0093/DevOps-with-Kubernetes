@@ -4,7 +4,8 @@ set -euo pipefail
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 usage() {
     cat <<'HELP'
-Usage: dwk-release VERSION [--dry-run | --publish | --resume] [--path DIR] [--notes FILE]
+Usage: dwk-release VERSION [--docs-only | --dry-run | --publish | --resume] [--path DIR] [--notes FILE]
+--docs-only checks local documentation without contacting GitHub.
 Default: read-only preview. VERSION is a course tag such as 1.11.
 --publish creates a new annotated tag and pushes main and tag together.
 --resume reuses an existing annotated tag at HEAD after a partial failure.
@@ -24,7 +25,7 @@ folder=''
 notes="docs/releases/$v.md"
 while (( $# )); do
     case $1 in
-        --dry-run|--publish|--resume)
+        --docs-only|--dry-run|--publish|--resume)
             [[ -z $mode ]] || die 'Choose one mode'
             mode=$1;;
         --path) folder=${2:?Missing directory}; shift;;
@@ -51,9 +52,17 @@ clean() {
     status=$(git status --porcelain --untracked-files=normal) || die 'Git status failed'
     [[ -z $status ]] || die 'Commit or resolve outstanding changes first'
 }
-[[ $mode == --dry-run ]] || clean
+[[ $mode == --dry-run || $mode == --docs-only ]] || clean
 if [[ -n $folder ]]; then
     [[ $folder =~ ^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$ ]] || die 'Invalid folder'
+fi
+check_docs() {
+    python3 -B scripts/check-release-docs.py "$v" "$folder" "$notes" "$1" ||
+        die 'Documentation check failed. Review the findings above.'
+}
+if [[ $mode == --docs-only ]]; then
+    check_docs WORKTREE
+    exit 0
 fi
 check_folder() {
     [[ -z $folder || $(git cat-file -t "$1:$folder" 2>/dev/null || true) == tree ]] || die 'Folder missing at target commit. Check path or fetch tags.'
@@ -94,6 +103,7 @@ if [[ -n $release ]]; then
     exit 0
 fi
 check_folder "$sha"
+check_docs "$sha"
 git merge-base --is-ancestor "$main" "$sha" || die 'Fetch origin and review divergent main'
 local_tag=$(git tag --list "$v")
 if [[ -n $local_tag ]]; then
