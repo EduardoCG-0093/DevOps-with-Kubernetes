@@ -4,7 +4,7 @@ metadata:
   namespace: exercises
   name: log-output
   annotations:
-    kubernetes.io/change-cause: "Exercise 2.1 - Fetch the counter from Ping Pong over HTTP"
+    kubernetes.io/change-cause: "Exercise 2.5 - Read a mounted file and MESSAGE from a ConfigMap"
 
 spec:
   replicas: 1
@@ -32,6 +32,12 @@ spec:
       volumes:
         - name: shared-logs
           emptyDir: {}
+        - name: reader-config
+          configMap:
+            name: log-output-config
+            items:
+              - key: information.txt
+                path: information.txt
 
       containers:
         - name: log-writer
@@ -54,7 +60,7 @@ spec:
               readOnly: false
 
         - name: log-reader
-          image: log-reader:2.1
+          image: log-reader:2.5
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -75,12 +81,22 @@ spec:
               value: "8080"
             - name: LOG_FILE
               value: "/data/output.log"
+            - name: INFORMATION_FILE
+              value: /etc/log-output/information.txt
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-config
+                  key: MESSAGE
             - name: PING_PONG_URL
               value: "http://ping-pong-svc/pings"
 
           volumeMounts:
             - name: shared-logs
               mountPath: /data
+              readOnly: true
+            - name: reader-config
+              mountPath: /etc/log-output
               readOnly: true
 
           readinessProbe:
