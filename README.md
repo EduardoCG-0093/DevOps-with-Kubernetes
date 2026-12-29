@@ -15,6 +15,8 @@ and practical exercises.
 
 **[Exercise 2.3 — Keep them separated](log_output/README.md#exercise-23--keep-them-separated)** · [Ping Pong](ping_pong/README.md#exercise-23--keep-them-separated) · [Evidence](docs/evidence/exercise-2.3/) · [Release notes](docs/releases/2.3.md)
 
+**[Exercise 2.4 — The Project, Step 9](the_project/README.md#exercise-24--the-project-step-9)** · [Namespace layout](docs/architecture/namespace-organization.md) · [Evidence](docs/evidence/exercise-2.4/) · [Release notes](docs/releases/2.4.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -79,12 +81,14 @@ and practical exercises.
 | 2.1 | Connecting pods | [Exercise 2.1](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.1/log_output) |
 | 2.2 | The Project, Step 8 | [Exercise 2.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.2/the_project) |
 | 2.3 | Keep them separated | [Exercise 2.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.3/log_output) |
+| 2.4 | The Project, Step 9 | [Exercise 2.4](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.4/the_project) |
 
 ## Technical Documentation
 
 | Section | Description |
 |---|---|
 | [Architecture](docs/architecture/) | Infrastructure design, container runtimes, and Kubernetes components. |
+| [Storage migration](docs/operations/persistent-volume-migration.md) | Transfer the retained Sentinel volume and verify its contents. |
 | [Troubleshooting](docs/troubleshooting/) | Debugging methodology, incident reports, and recovery procedures. |
 
 ## Versioning

@@ -4,11 +4,11 @@
 
 A Python-based web application developed as part of the University of Helsinki's DevOps with Kubernetes course.
 
-Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend keeps tasks in memory. See the [architecture guide](../docs/architecture/sentinel-2.2.md) for the routing and storage design.
+Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend keeps tasks in memory. Both applications run in the [project namespace](../docs/architecture/namespace-organization.md).
 
-[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8)
+[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9)
 
-For the current setup, see [Step 8](#exercise-22--the-project-step-8). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
+For the current setup, see [Step 9](#exercise-24--the-project-step-9). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
 
 ## Exercise 1.2 — The Project, Step 1
 
@@ -809,3 +809,61 @@ All 63 sampled requests returned HTTP 200 during the 1.13 to 2.2 transition. The
 [Validation records](../docs/evidence/exercise-2.2/) · [Frontend replacement](../docs/evidence/exercise-2.2/kubernetes/microservice-independence.txt) · [Ingress diagnosis](../docs/troubleshooting/debugging-guide.md#exercise-22--todos-returned-404) · [Release notes](../docs/releases/2.2.md)
 
 ![Tasks retained across frontend replacement](../docs/screenshots/exercise-2.2-microservice-independence.png)
+
+## Exercise 2.4 — The Project, Step 9
+
+Sentinel and Todo Backend now run in [project](../infrastructure/namespaces/project.yaml). Both Deployments, both Services, the Ingress and the image claim declare that namespace. The frontend displays 2.4 through `EXERCISE_VERSION`. Both images retain their 2.2 tags.
+
+![Sentinel in project with the three browser-created tasks](../docs/screenshots/exercise-2.4-sentinel-project.png)
+
+### Deploy on a prepared cluster
+
+Run from the repository root. This lab uses k3d cluster `dwk`, Traefik on port 8081 and the storage setup from [Step 6](#exercise-112--the-project-step-6). Check the PV and existing routes first.
+
+```bash
+K=(kubectl --context k3d-dwk)
+"${K[@]}" get pv sentinel-images-pv
+"${K[@]}" get pvc,ingress -A
+```
+
+If the PV belongs to `default`, is Released or still has an old claim reference, follow the [storage migration procedure](../docs/operations/persistent-volume-migration.md) first. The following commands assume a free, prepared PV or one already bound to the correct project claim, with no competing Sentinel Ingress. Build and import the images only if missing.
+
+```bash
+docker build -t todo-app:2.2 the_project
+docker build -t todo-backend:2.2 the_project/todo_backend
+k3d image import todo-app:2.2 todo-backend:2.2 -c dwk
+```
+
+```bash
+K=(kubectl --context k3d-dwk)
+"${K[@]}" apply -f infrastructure/namespaces/project.yaml
+"${K[@]}" -n project apply -f the_project/todo_backend/manifests/
+"${K[@]}" -n project rollout status deployment/todo-backend --timeout=120s
+"${K[@]}" -n project apply -f the_project/manifests/persistentvolumeclaim.yaml
+"${K[@]}" -n project apply -f the_project/manifests/service.yaml
+"${K[@]}" -n project apply -f the_project/manifests/deployment.yaml
+"${K[@]}" -n project rollout status deployment/todo-app --timeout=120s
+"${K[@]}" -n project apply -f the_project/manifests/ingress.yaml
+"${K[@]}" -n project get deployments,services,ingress,pvc
+```
+
+### Verify the browser and API
+
+Open [Sentinel](http://sentinel.localhost:8081/), add a task and reload the page. Compare the list with the response below. The explicit host mapping also works when WSL cannot resolve `sentinel.localhost`.
+
+```bash
+curl --noproxy '*' --resolve sentinel.localhost:8081:127.0.0.1 -fsS http://sentinel.localhost:8081/todos
+```
+
+| Check | Observed result |
+|---|---|
+| Storage | Same PV UID, new claim UID and identical JPEG digest before refresh |
+| Cache writes | REFRESH followed by HIT for image 305 |
+| API | Three browser POSTs returned 201. Only the project backend held the tasks. |
+| Cleanup | All three tasks remained accessible after removal of the old Deployments and Services. |
+
+The tasks reside in backend memory. Restarting that process clears them. Only the JPEG uses persistent storage.
+
+![Final distribution across namespaces](../docs/screenshots/exercise-2.4-namespace-architecture.png)
+
+[Backend checks](todo_backend/README.md#exercise-24--backend-in-project) · [Evidence](../docs/evidence/exercise-2.4/) · [Release notes](../docs/releases/2.4.md)

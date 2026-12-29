@@ -33,3 +33,30 @@ In Kubernetes, todo-backend-svc listens on port 80 and targets port 8080. The fr
 [Deployment and browser test](../README.md#exercise-22--the-project-step-8) · [API tests](../../docs/evidence/exercise-2.2/application/backend-tests.txt) · [Request log](../../docs/evidence/exercise-2.2/kubernetes/backend-browser-requests.txt)
 
 ![Browser requests to the task API](../../docs/screenshots/exercise-2.2-browser-network.png)
+
+## Exercise 2.4 — Backend in project
+
+The [Deployment](manifests/deployment.yaml) and [Service](manifests/service.yaml) use `project`. Traefik forwards the browser's `/todos` requests to `todo-backend-svc:80` in that namespace. A client in another namespace can use `todo-backend-svc.project`.
+
+After [deploying Step 9](../README.md#exercise-24--the-project-step-9), check the short Service name from the frontend Pod. This read-only probe prints the list size.
+
+```bash
+kubectl --context k3d-dwk -n project exec deployment/todo-app -- python -c '
+import json
+from http.client import HTTPConnection
+c = HTTPConnection("todo-backend-svc", 80, timeout=5)
+c.request("GET", "/todos")
+r = c.getresponse()
+tasks = json.loads(r.read())
+if r.status != 200 or not isinstance(tasks, list):
+    raise SystemExit("Invalid API response")
+print(len(tasks))
+c.close()
+'
+```
+
+Both instances started empty. Three tasks created through the browser reached only the new backend. The test compared their text and IDs before the old backend was removed. This was a routing test with fresh data. Existing in-memory tasks would require a separate transfer.
+
+![Backend comparison before cleanup](../../docs/screenshots/exercise-2.4-backend-independence.png)
+
+[Request log](../../docs/evidence/exercise-2.4/networking/backend-browser-requests.txt) · [Final HTTP check](../../docs/evidence/exercise-2.4/networking/final-http-validation.txt)
