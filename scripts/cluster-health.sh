@@ -185,8 +185,11 @@ CACHE
 }
 
 check_log_output() {
+    local config
+    config=$("${k[@]}" -n "$EXERCISES_NAMESPACE" get configmap log-output-config -o jsonpath='{.data}') || return 1
     # Probe the internal Service from Sentinel using the namespace-qualified Service name.
-    "${k[@]}" -n "$PROJECT_NAMESPACE" exec -i deployment/todo-app -c todo-app -- python - "log-output-svc.$EXERCISES_NAMESPACE" <<'PY'
+    "${k[@]}" -n "$PROJECT_NAMESPACE" exec -i deployment/todo-app -c todo-app -- python - "log-output-svc.$EXERCISES_NAMESPACE" "$config" <<'PY'
+import json
 import re
 import sys
 from http.client import HTTPConnection, HTTPException
@@ -202,11 +205,16 @@ try:
         raise SystemExit("Expected plain text from Log Output.")
     pattern = (rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z: "
                rb"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
-    body = response.read(257)
-
+    data = json.loads(sys.argv[2])
+    content = data["information.txt"].rstrip("\n")
+    prefix = f"file content: {content}\nenv variable: MESSAGE={data['MESSAGE']}\n".encode()
+    body = response.read(len(prefix) + 257)
+    if not body.startswith(prefix):
+        raise SystemExit("Reader output differs from log-output-config.")
+    print("ConfigMap file and MESSAGE verified.")
     match = re.fullmatch(
         pattern + rb"\.\nPing / Pongs: ([0-9]+)\n",
-        body,
+        body[len(prefix):],
         re.I,
     )
 
