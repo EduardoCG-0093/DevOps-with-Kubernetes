@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Preview a JSON plan or create its local commits. No push or tag."""
+import json
+import re
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("plan", type=Path, help="JSON with base, version, path and commits [[title, [files...]], ...]")
+parser.add_argument("--commit", action="store_true", help="repeat validation and commit locally")
+args = parser.parse_args()
+
+def require(condition, message):
+    if not condition:
+        sys.exit("STOP: " + message)
+
+def git(*cmd, env=None):
+    return subprocess.check_output(["git", *cmd], env=env).decode().rstrip("\n")
+
+def paths(*cmd, env=None):
+    return set(filter(None, git(*cmd, "-z", env=env).split("\0")))
+
+def run(*cmd):
+    subprocess.run(cmd, check=True)
+
+try:
+    spec = json.loads(args.plan.read_text(encoding="utf-8"))
+    revision, version, folder, plan = (spec[k] for k in ("base", "version", "path", "commits"))
+    require(re.fullmatch("[a-f0-9]{40}", revision), "Use a full base commit SHA.")
+    require(re.fullmatch(r"[1-9]\d*\.[1-9]\d*", version) and isinstance(folder,str), "Invalid version or path.")
+    require(isinstance(plan,list) and plan, "Empty plan.")
+    seen=set()
+    for title, group in plan:
+        require(isinstance(title,str) and title.strip() and title.isprintable(), "Invalid commit title.")
+        require(isinstance(group,list) and group, "Empty commit.")
+        for name in group:
+            require(isinstance(name,str) and re.fullmatch(r"[A-Za-z0-9_. /-]+", name)
+                    and not name.startswith("/") and not set(name.split("/")) & {"", ".", "..", ".git"}
+                    and name not in seen, "Invalid or duplicate path: "+str(name))
+            seen.add(name)
+except (ValueError, TypeError, KeyError, OSError) as error:
+    sys.exit(f"Invalid plan: {error}")
+
+def check_docs():
+    run("bash","scripts/publish-release.sh",version,"--docs-only",*(["--path",folder] if folder else []))
+
+def main():
+    require("GIT_INDEX_FILE" not in os.environ, "Unset GIT_INDEX_FILE before running.")
+    require(git("rev-parse","--show-prefix") == "", "Run from the repository root.")
+    require(git("branch","--show-current") == "main", "Expected main.")
+    base = git("rev-parse","--verify",revision+"^{commit}")
+    head = git("rev-parse","HEAD")
+    require(not paths("diff","--cached","--name-only"), "Review staged changes first.")
+    for state in ("MERGE_HEAD","CHERRY_PICK_HEAD","REVERT_HEAD","rebase-merge","rebase-apply","sequencer"):
+        require(not Path(git("rev-parse","--git-path",state)).exists(), "Git operation in progress.")
+    done = git("rev-list","--reverse",base+"..HEAD").splitlines()
+    require(len(done)<=len(plan), "Unexpected commit history.")
+    parent=base
+    for sha,(title,files) in zip(done,plan):
+        require(git("show","-s","--format=%P",sha)==parent and git("show","-s","--format=%s",sha)==title
+                and paths("diff","--name-only",parent,sha)==set(files), "History differs from this plan.")
+        parent=sha
+    require(parent==head, "Expected plan base or a verified partial run.")
+    remaining=plan[len(done):]
+    expected={p for _,group in remaining for p in group}
+    actual=paths("diff","--name-only","HEAD") | paths("ls-files","--others","--exclude-standard")
+    for p in sorted(actual-expected):
+        print("Unexpected:",p)
+    for p in sorted(expected-actual):
+        print("Missing change:",p)
+    require(actual==expected,"Review the path list. Nothing added.")
+    for p in expected:
+        path=Path(p)
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size>0,"Check "+p)
+    for role in ("GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"):
+        require(git("var",role).startswith("Eduardo Cruz García <EduardoCG-0093@users.noreply.github.com> "), "Check professional identity: "+role)
+    for name in expected:
+        if name.endswith(".sh"):
+            run("bash","-n",name)
+    check_docs()
+    print("Base:",base,"| Already committed:",len(done),"| Remaining paths:",len(expected))
+    print("Identity:",git("var","GIT_AUTHOR_IDENT"))
+    trees=[]
+    with tempfile.TemporaryDirectory() as tmp:
+        env=dict(os.environ,GIT_INDEX_FILE=os.path.join(tmp,"index"))
+        git("read-tree",head,env=env)
+        for i,(title,files) in enumerate(remaining,len(done)+1):
+            print(f"\n{i}. {title} ({len(files)})")
+            print("\n".join("   "+p for p in files))
+            git("add","--",*files,env=env)
+            git("diff","--cached","--check",trees[-1] if trees else head,env=env)
+            trees.append(git("write-tree",env=env))
+        sys.stdout.flush()
+        subprocess.run(["git","diff","--cached","--check",base],env=env,check=True)
+    if not args.commit:
+        print("Preview OK. No commits created.")
+        return
+    for (title,files),tree in zip(remaining,trees):
+        require(git("rev-parse","HEAD")==head and git("branch","--show-current")=="main"
+                and not paths("diff","--cached","--name-only"), "HEAD, branch or index changed.")
+        git("add","--",*files)
+        require(git("write-tree")==tree, "Staged content differs from preview. Inspect git diff --cached.")
+        run("git","commit","-m",title)
+        require(git("rev-parse","HEAD^{tree}")==tree and git("rev-parse","HEAD^")==head,
+                "Commit differs from preview. Inspect git log.")
+        head=git("rev-parse","HEAD")
+    run("git","diff","--check",base,"HEAD")
+    check_docs()
+    run("git","log","--reverse","--oneline",base+"..HEAD")
+    require(not git("status","--porcelain"), "Commits created. Review remaining git status.")
+    print("PASS: Local commits verified. No push or tag.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (subprocess.CalledProcessError,OSError,UnicodeError) as exc:
+        sys.exit(f"STOP: {exc}\nReview git status and git log before retrying.")

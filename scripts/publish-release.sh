@@ -4,7 +4,8 @@ set -euo pipefail
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 usage() {
     cat <<'HELP'
-Usage: dwk-release VERSION [--docs-only | --dry-run | --publish | --resume] [--path DIR] [--notes FILE]
+Usage: dwk-release VERSION [--verify | --docs-only | --dry-run | --publish | --resume] [--path DIR] [--notes FILE]
+--verify checks a published annotated tag and main history without changing Git.
 --docs-only checks local documentation without contacting GitHub.
 Default: read-only preview. VERSION is a course tag such as 1.11.
 --publish creates a new annotated tag and pushes main and tag together.
@@ -25,7 +26,7 @@ folder=''
 notes="docs/releases/$v.md"
 while (( $# )); do
     case $1 in
-        --docs-only|--dry-run|--publish|--resume)
+        --verify|--docs-only|--dry-run|--publish|--resume)
             [[ -z $mode ]] || die 'Choose one mode'
             mode=$1;;
         --path) folder=${2:?Missing directory}; shift;;
@@ -52,7 +53,7 @@ clean() {
     status=$(git status --porcelain --untracked-files=normal) || die 'Git status failed'
     [[ -z $status ]] || die 'Commit or resolve outstanding changes first'
 }
-[[ $mode == --dry-run || $mode == --docs-only ]] || clean
+[[ $mode == --dry-run || $mode == --docs-only || $mode == --verify ]] || clean
 if [[ -n $folder ]]; then
     [[ $folder =~ ^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$ ]] || die 'Invalid folder'
 fi
@@ -67,7 +68,7 @@ fi
 check_folder() {
     [[ -z $folder || $(git cat-file -t "$1:$folder" 2>/dev/null || true) == tree ]] || die 'Folder missing at target commit. Check path or fetch tags.'
 }
-if [[ $mode != --dry-run ]]; then
+if [[ $mode == --publish || $mode == --resume ]]; then
     ssh_status=0
     greeting=$(ssh -T git@github-pro 2>&1) || ssh_status=$?
     [[ $ssh_status == 1 && $greeting == *"Hi $owner! You've successfully authenticated,"* ]] ||
@@ -94,6 +95,17 @@ show_urls() {
 }
 remote_state
 release_state
+if [[ $mode == --verify ]]; then
+    [[ $release == "https://github.com/$repo/releases/tag/$v" ]] || die 'Expected a published stable release'
+    [[ -n $tag && -n $commit && $(git cat-file -t "$ref") == tag ]] || die 'Expected local and remote annotated tags'
+    [[ $(git rev-parse "$ref") == "$tag" && $(git rev-parse "$ref^{commit}") == "$commit" ]] || die 'Local and remote tags differ'
+    [[ $main == "$sha" ]] || die 'Local HEAD and remote main differ'
+    git merge-base --is-ancestor "$commit" "$main" || die 'Tagged commit missing from main history'
+    check_folder "$commit"
+    printf 'PASS: main %s | annotated tag %s at %s | stable release verified.\n' "$main" "$v" "$commit"
+    show_urls
+    exit 0
+fi
 if [[ -n $release ]]; then
     [[ $release == "https://github.com/$repo/releases/tag/$v" ]] || die "Review existing release: $release"
     [[ -n $tag ]] || die 'Release found but remote tag missing'
