@@ -1,6 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  namespace: exercises
   name: log-output
   annotations:
     kubernetes.io/change-cause: "Exercise 2.1 - Fetch the counter from Ping Pong over HTTP"
