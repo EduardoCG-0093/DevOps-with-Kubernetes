@@ -4,9 +4,9 @@
 
 The Writer and Reader share a Pod-local log. The Reader fetches the counter from Ping Pong over HTTP.
 
-[1.1](#exercise-11--getting-started) · [1.3](#exercise-13--declarative-approach) · [1.7](#exercise-17--external-access-with-ingress) · [1.9](#exercise-19--shared-ingress) · [1.10](#exercise-110--even-more-services) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods) · [2.3](#exercise-23--keep-them-separated)
+[1.1](#exercise-11--getting-started) · [1.3](#exercise-13--declarative-approach) · [1.7](#exercise-17--external-access-with-ingress) · [1.9](#exercise-19--shared-ingress) · [1.10](#exercise-110--even-more-services) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods) · [2.3](#exercise-23--keep-them-separated) · [2.5](#exercise-25--documentation-and-configmaps)
 
-For the current setup, see [exercise 2.3](#exercise-23--keep-them-separated). To reproduce an earlier exercise, check out its Git tag before running its commands.
+For the current setup, see [exercise 2.5](#exercise-25--documentation-and-configmaps). To reproduce an earlier exercise, check out its Git tag before running its commands.
 
 ## Exercise 1.1 — Getting Started
 
@@ -457,3 +457,70 @@ Two requests returned HTTP 404 during the switch. Three consecutive reads reache
 The full lab check runs `bash scripts/cluster-health.sh --all` with Sentinel in `default`. It probes `log-output-svc.exercises` from Sentinel and verifies the local Ping Pong counter from the Reader.
 
 [Ping Pong DNS checks](../ping_pong/README.md#exercise-23--keep-them-separated) · [Final inventory](../docs/evidence/exercise-2.3/kubernetes/final-organization.txt) · [All evidence](../docs/evidence/exercise-2.3/) · [Release notes](../docs/releases/2.3.md)
+
+## Exercise 2.5 — Documentation and ConfigMaps
+
+The [ConfigMap](manifests/configmap.yaml) and [Deployment](manifests/deployment.yaml) live in `exercises`. Only the Reader consumes the configuration.
+
+| Key | How the Reader receives it | When it changes |
+| --- | --- | --- |
+| `information.txt` | The read-only directory `/etc/log-output` projects this key through `items`. | The [Reader](reader/main.py) opens the file on each GET. It sees new content after kubelet refreshes the volume. |
+| `MESSAGE` | `env[].valueFrom.configMapKeyRef` supplies the process environment. | A replacement container starts with the new value. |
+
+The Writer still appends records to the Pod's `emptyDir`. The Reader combines the configuration, latest complete record and read-only count from `http://ping-pong-svc/pings`. It returns HTTP 503 for a missing configured file or incomplete configuration. Local tests can omit both configuration variables to exercise the previous two-line interface.
+
+### Reproduce the deployment
+
+Run from the repository root on the dwk lab with Traefik mapped to 127.0.0.1 port 8081. The recorded upgrade reused Writer 1.10 and Ping Pong 2.1 from exercise 2.3. On a fresh lab, build and import those two images first using the [earlier image instructions](#exercise-23--keep-them-separated).
+
+```bash
+python3 -B log_output/tests/test_http_counter.py
+python3 -B log_output/tests/test_process_recovery.py
+docker build -t log-reader:2.5 log_output/reader
+k3d image import log-reader:2.5 -c dwk
+kubectl --context k3d-dwk apply -f infrastructure/namespaces/exercises.yaml
+K=(kubectl --context k3d-dwk -n exercises)
+"${K[@]}" apply -f ping_pong/manifests/
+"${K[@]}" rollout status deployment/ping-pong --timeout=120s
+"${K[@]}" apply -f log_output/manifests/configmap.yaml
+"${K[@]}" apply -f log_output/manifests/
+"${K[@]}" rollout status deployment/log-output --timeout=120s
+"${K[@]}" exec deployment/log-output -c log-reader -- ls -la /etc/log-output
+"${K[@]}" exec deployment/log-output -c log-reader -- printenv MESSAGE
+curl --noproxy '*' -fsS --max-time 10 http://127.0.0.1:8081/
+```
+
+The [baseline request](../docs/evidence/exercise-2.5/configuration/refresh-preview.txt) returned the following body.
+
+```text
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-29T22:17:29.969Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0
+```
+
+![Log Output through Traefik with both ConfigMap values](../docs/screenshots/exercise-2.5-log-output-browser.png)
+
+### Compare a file refresh with a Pod replacement
+
+The [experiment](../scripts/configmap-refresh.py) checks the baseline by default. Run the second command only in the lab. It changes both keys temporarily and restarts Log Output twice, including restoration. Avoid concurrent edits.
+
+```bash
+python3 scripts/configmap-refresh.py
+python3 -u scripts/configmap-refresh.py --apply
+```
+
+| Observation | Pod UID prefix | File | MESSAGE |
+| --- | --- | --- | --- |
+| Baseline | `4337a0d9` | this text is from file | hello world |
+| First observed file update at +27.7 s | `4337a0d9` | updated file | hello world |
+| Replacement | `ee8838e7` | updated file | updated environment |
+| Restored | `6a9e21d5` | this text is from file | hello world |
+
+The `..data` link changed while the Reader kept its container ID and zero restarts. The 27.7 seconds describe one polling run. After the first rollout, Ingress still returned the previous Writer UUID at +0.5 s. At +3.6 s it returned a new UUID and the updated message. Each phase has its own timer.
+
+If interrupted, inspect the live ConfigMap. To restore the lab defaults, apply `log_output/manifests/configmap.yaml`, restart `deployment/log-output` in `exercises` and wait for rollout completion. In the full lab, `bash scripts/cluster-health.sh --all` checks both values from Sentinel in `project`.
+
+[Refresh transcript](../docs/evidence/exercise-2.5/configuration/dynamic-refresh.txt) · [All evidence](../docs/evidence/exercise-2.5/) · [Release notes](../docs/releases/2.5.md)
+
+Official Kubernetes references include [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) and [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/).

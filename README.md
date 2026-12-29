@@ -17,6 +17,8 @@ and practical exercises.
 
 **[Exercise 2.4 — The Project, Step 9](the_project/README.md#exercise-24--the-project-step-9)** · [Namespace layout](docs/architecture/namespace-organization.md) · [Evidence](docs/evidence/exercise-2.4/) · [Release notes](docs/releases/2.4.md)
 
+**[Exercise 2.5 — Documentation and ConfigMaps](log_output/README.md#exercise-25--documentation-and-configmaps)** · [ConfigMap](log_output/manifests/configmap.yaml) · [Evidence](docs/evidence/exercise-2.5/) · [Release notes](docs/releases/2.5.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -82,6 +84,7 @@ and practical exercises.
 | 2.2 | The Project, Step 8 | [Exercise 2.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.2/the_project) |
 | 2.3 | Keep them separated | [Exercise 2.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.3/log_output) |
 | 2.4 | The Project, Step 9 | [Exercise 2.4](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.4/the_project) |
+| 2.5 | Documentation and ConfigMaps | [Exercise 2.5](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.5/log_output) |
 
 ## Technical Documentation
 
