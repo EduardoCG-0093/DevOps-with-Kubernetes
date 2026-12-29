@@ -1,4 +1,4 @@
-"""Exercise 2.1 — serve the latest complete Writer record and Ping Pong count."""
+"""Exercise 2.5 — serve configuration, the latest Writer record and Ping Pong count."""
 
 import os
 import re
@@ -13,6 +13,18 @@ RECORD = re.compile(
     rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z: "
     rb"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
 )
+
+
+def configuration_prefix():
+    # Older local clients can still run the Reader without a ConfigMap.
+    path = os.getenv("INFORMATION_FILE")
+    message = os.getenv("MESSAGE")
+    if path is None and message is None:
+        return b""
+    if not path or message is None:
+        raise ValueError("Incomplete Reader configuration")
+    content = Path(path).read_text(encoding="utf-8").rstrip("\n")
+    return f"file content: {content}\nenv variable: MESSAGE={message}\n".encode()
 
 
 def latest_record():
@@ -78,12 +90,18 @@ class LogReaderHandler(BaseHTTPRequestHandler):
             self.send_text(503, b"Log record unavailable.\n")
             return
         try:
+            prefix = configuration_prefix()
+        except (OSError, ValueError) as error:
+            self.log_error("Configuration unavailable: %s", error)
+            self.send_text(503, b"Configuration unavailable.\n")
+            return
+        try:
             count = read_counter()
         except (OSError, HTTPException, ValueError) as error:
             self.log_error("Ping Pong unavailable: %s", str(error) or type(error).__name__)
             self.send_text(503, b"Ping Pong unavailable.\n")
             return
-        self.send_text(200, record + b".\nPing / Pongs: " + count + b"\n")
+        self.send_text(200, prefix + record + b".\nPing / Pongs: " + count + b"\n")
 
 
 def main():

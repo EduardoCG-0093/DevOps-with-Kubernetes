@@ -1,5 +1,6 @@
 """Real HTTP requests over loopback. No cluster, shared counter or fixed ports."""
 import importlib.util
+import os
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -44,6 +45,11 @@ class CounterTests(unittest.TestCase):
         return server
 
     def setUp(self):
+        env = patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        os.environ.pop("MESSAGE", None)
+        os.environ.pop("INFORMATION_FILE", None)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         reader.LOG_FILE = Path(directory.name) / "output.log"
@@ -59,6 +65,20 @@ class CounterTests(unittest.TestCase):
         for _ in range(2):
             self.assertEqual(get(self.log, "/"), (200, RECORD + b".\nPing / Pongs: 3\n"))
             self.assertEqual(get(self.pong, "/pings"), (200, b"3"))
+
+    def test_file_refresh_and_message(self):
+        path = reader.LOG_FILE.with_name("information.txt")
+        os.environ.update(INFORMATION_FILE=str(path), MESSAGE="Hola, México")
+        self.assertEqual(get(self.log, "/")[0], 503)
+        for text in ("first", "updated"):
+            path.write_text(text + "\n", encoding="utf-8")
+            prefix = f"file content: {text}\nenv variable: MESSAGE=Hola, México\n".encode()
+            self.assertEqual(get(self.log, "/"), (200, prefix + RECORD + b".\nPing / Pongs: 0\n"))
+        self.assertEqual(get(self.pong, "/pings"), (200, b"0"))
+
+    def test_missing_message(self):
+        os.environ["INFORMATION_FILE"] = str(reader.LOG_FILE)
+        self.assertEqual(get(self.log, "/")[0], 503)
 
     def test_parallel(self):
         with ThreadPoolExecutor(max_workers=4) as pool:
