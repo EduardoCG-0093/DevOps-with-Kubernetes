@@ -1,0 +1,15 @@
+=== Exercise 2.5 - Image Availability ===
+
+=== k3d-dwk-server-0 ===
+PASS: log-reader:2.5
+PASS: log-writer:1.10
+
+=== k3d-dwk-agent-0 ===
+PASS: log-reader:2.5
+PASS: log-writer:1.10
+
+=== k3d-dwk-agent-1 ===
+PASS: log-reader:2.5
+PASS: log-writer:1.10
+
+PASS: Reader and Writer available on all nodes.

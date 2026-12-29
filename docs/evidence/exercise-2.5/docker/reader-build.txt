@@ -1,0 +1,41 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 305B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 116B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 4.41kB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#5 resolve docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] RUN mkdir -p /data
+#7 CACHED
+
+#8 [4/4] COPY --chmod=0444 main.py .
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:3d447a58ae718710e817274951386cbc1719c2319c8f7882340b60fc8cfe8738 0.0s done
+#9 exporting config sha256:613a8691ed045f4721f1063923806d26fdecdc6299d05bef749b03979e92e4d8 0.0s done
+#9 exporting attestation manifest sha256:1e24707d123cbe2dc12a6e8c5eedb3f7b3cb01e89e10b6965f1824357b9bcf6c 0.0s done
+#9 exporting manifest list sha256:fea3ddf95ecc8504360320675c898ea8873581a939d5cd033dfdc737cba5f6f2
+#9 exporting manifest list sha256:fea3ddf95ecc8504360320675c898ea8873581a939d5cd033dfdc737cba5f6f2 0.0s done
+#9 naming to docker.io/library/log-reader:2.5 done
+#9 unpacking to docker.io/library/log-reader:2.5 0.0s done
+#9 DONE 0.4s

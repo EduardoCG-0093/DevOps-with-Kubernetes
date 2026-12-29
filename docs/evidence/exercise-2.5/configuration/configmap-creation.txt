@@ -1,0 +1,35 @@
+=== Exercise 2.5 - ConfigMap Creation ===
+configmap/log-output-config created
+
+=== ConfigMaps ===
+NAME                DATA   AGE
+kube-root-ca.crt    1      19h
+log-output-config   2      0s
+
+=== ConfigMap Details ===
+Name:         log-output-config
+Namespace:    exercises
+Labels:       <none>
+Annotations:  <none>
+
+Data
+====
+MESSAGE:
+----
+hello world
+
+information.txt:
+----
+this text is from file
+
+
+BinaryData
+====
+
+Events:  <none>
+
+=== ConfigMap Data ===
+{
+    "MESSAGE": "hello world",
+    "information.txt": "this text is from file"
+}

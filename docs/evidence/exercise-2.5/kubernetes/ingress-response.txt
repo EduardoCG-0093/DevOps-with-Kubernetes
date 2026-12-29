@@ -1,0 +1,12 @@
+=== Exercise 2.5 - External HTTP Response ===
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 151
+Content-Type: text/plain; charset=utf-8
+Date: Tue, 29 Dec 2026 22:13:58 GMT
+Server: BaseHTTP/0.6 Python/3.13.18
+
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-29T22:13:54.953Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0

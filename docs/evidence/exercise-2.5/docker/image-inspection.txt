@@ -1,0 +1,8 @@
+Image ID: sha256:fea3ddf95ecc8504360320675c898ea8873581a939d5cd033dfdc737cba5f6f2
+OS: linux
+Architecture: amd64
+User: 10001:10001
+Working directory: /app
+Exposed ports: {"8080/tcp":{}}
+Command: ["python","main.py"]
+Size: 176402324 bytes

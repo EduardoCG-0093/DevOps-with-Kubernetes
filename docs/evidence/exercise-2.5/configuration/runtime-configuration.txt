@@ -1,0 +1,21 @@
+=== Exercise 2.5 - Runtime Configuration ===
+
+=== ConfigMap Volume ===
+total 12
+drwxrwsrwx 3 root 10001 4096 Dec 29 22:13 .
+drwxr-xr-x 1 root root  4096 Dec 29 22:13 ..
+drwxr-sr-x 2 root 10001 4096 Dec 29 22:13 ..2026_12_29_22_13_14.1079830341
+lrwxrwxrwx 1 root 10001   32 Dec 29 22:13 ..data -> ..2026_12_29_22_13_14.1079830341
+lrwxrwxrwx 1 root 10001   22 Dec 29 22:13 information.txt -> ..data/information.txt
+
+=== Mounted File ===
+this text is from file
+
+=== MESSAGE Environment Variable ===
+hello world
+
+=== INFORMATION_FILE Environment Variable ===
+/etc/log-output/information.txt
+
+=== Reader Identity ===
+uid=10001 gid=10001 groups=10001

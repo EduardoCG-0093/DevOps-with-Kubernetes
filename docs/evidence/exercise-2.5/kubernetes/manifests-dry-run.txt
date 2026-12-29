@@ -1,0 +1,2 @@
+configmap/log-output-config created (server dry run)
+deployment.apps/log-output configured (server dry run)

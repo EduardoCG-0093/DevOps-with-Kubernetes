@@ -1,0 +1,10 @@
+
+ Baseline 2026-12-29T22:17:32.028432+00:00
+Pod, UID, Reader ID, restarts: log-output-98b989f66-g4wz8 4337a0d9-eca5-41d1-902a-7a1d5fada352 containerd://ff6562e10ff9eafb8405b1395bd839bede7732fe5de5a1b15ab61b84e12d00c2 0
+Observed at +0.5s
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-29T22:17:29.969Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0
+..data -> ..2026_12_29_22_13_14.1079830341
+Preview OK. No changes.

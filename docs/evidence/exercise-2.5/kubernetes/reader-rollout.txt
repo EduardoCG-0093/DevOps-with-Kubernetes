@@ -1,0 +1,31 @@
+=== Exercise 2.5 - Reader Deployment ===
+Tue Dec 29 10:13:12 PM UTC 2026
+deployment.apps/log-output configured
+
+=== Rollout Status ===
+Waiting for deployment "log-output" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "log-output" rollout to finish: 1 old replicas are pending termination...
+deployment "log-output" successfully rolled out
+
+=== Deployments ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS              IMAGES                           SELECTOR
+log-output   1/1     1            1           18h   log-writer,log-reader   log-writer:1.10,log-reader:2.5   app=log-output
+ping-pong    1/1     1            1           18h   ping-pong               ping-pong:2.1                    app=ping-pong
+
+=== Updated Pods ===
+NAME                         READY   STATUS        RESTARTS      AGE   IP            NODE               NOMINATED NODE   READINESS GATES
+log-output-98b989f66-g4wz8   2/2     Running       0             4s    10.42.0.38    k3d-dwk-server-0   <none>           <none>
+log-output-c69b9666f-t6tbq   2/2     Terminating   4 (31m ago)   16h   10.42.2.111   k3d-dwk-agent-0    <none>           <none>
+ping-pong-79488c76f6-r2sqr   1/1     Running       3             16h   10.42.2.108   k3d-dwk-agent-0    <none>           <none>
+
+=== Pod Identities ===
+NAME                         UID                                    NODE
+log-output-98b989f66-g4wz8   4337a0d9-eca5-41d1-902a-7a1d5fada352   k3d-dwk-server-0
+log-output-c69b9666f-t6tbq   b10716c0-926c-43b6-804d-d8a081274d67   k3d-dwk-agent-0
+ping-pong-79488c76f6-r2sqr   3fdaf933-5c53-4cff-b359-e447b8098d02   k3d-dwk-agent-0
+
+=== Rollout History ===
+deployment.apps/log-output
+REVISION  CHANGE-CAUSE
+1         Exercise 2.1 - Fetch the counter from Ping Pong over HTTP
+2         Exercise 2.5 - Read a mounted file and MESSAGE from a ConfigMap

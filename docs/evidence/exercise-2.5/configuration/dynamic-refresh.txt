@@ -1,0 +1,59 @@
+
+ Baseline 2026-12-29T22:17:39.823512+00:00
+Pod, UID, Reader ID, restarts: log-output-98b989f66-g4wz8 4337a0d9-eca5-41d1-902a-7a1d5fada352 containerd://ff6562e10ff9eafb8405b1395bd839bede7732fe5de5a1b15ab61b84e12d00c2 0
+Observed at +0.5s
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-29T22:17:39.970Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0
+..data -> ..2026_12_29_22_13_14.1079830341
+configmap/log-output-config patched {'information.txt': 'updated file', 'MESSAGE': 'updated environment'}
+
+ Projected update 2026-12-29T22:17:41.620561+00:00
+Pod, UID, Reader ID, restarts: log-output-98b989f66-g4wz8 4337a0d9-eca5-41d1-902a-7a1d5fada352 containerd://ff6562e10ff9eafb8405b1395bd839bede7732fe5de5a1b15ab61b84e12d00c2 0
+Observed at +0.5s
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-29T22:17:39.970Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0
+Observed at +27.7s
+file content: updated file
+env variable: MESSAGE=hello world
+2026-12-29T22:18:04.973Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0
+..data -> ..2026_12_29_22_18_08.1526897981
+PASS: file changed with the same Pod, container and MESSAGE
+deployment.apps/log-output restarted
+Waiting for deployment "log-output" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "log-output" rollout to finish: 1 old replicas are pending termination...
+deployment "log-output" successfully rolled out
+
+ Replacement 2026-12-29T22:18:12.657774+00:00
+Pod, UID, Reader ID, restarts: log-output-6f6746479-sfhms ee8838e7-c820-4ce7-a5d6-b62d7eef462c containerd://49a5036e3c2456f48fcef387fa10b7d1a87f5a8be17350e2b0ac24755e2713f8 0
+Observed at +0.5s
+file content: updated file
+env variable: MESSAGE=hello world
+2026-12-29T22:18:09.973Z: 0d8fffcf-f195-47a6-8b18-cbe4b99ec099.
+Ping / Pongs: 0
+Observed at +3.6s
+file content: updated file
+env variable: MESSAGE=updated environment
+2026-12-29T22:18:12.071Z: 8db2fafc-5c09-4eba-abe8-928acb6125bf.
+Ping / Pongs: 0
+..data -> ..2026_12_29_22_18_11.543963657
+PASS: new Pod received updated MESSAGE
+configmap/log-output-config patched {'information.txt': 'this text is from file', 'MESSAGE': 'hello world'}
+deployment.apps/log-output restarted
+Waiting for deployment "log-output" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "log-output" rollout to finish: 1 old replicas are pending termination...
+deployment "log-output" successfully rolled out
+
+ Restored 2026-12-29T22:18:20.387656+00:00
+Pod, UID, Reader ID, restarts: log-output-55cbbf85f-s8n4p 6a9e21d5-e1d2-47ca-ac8b-174ee2dc5afa containerd://addc44b50b5c54b8838b92467b7a3ec1db101f4190e02a3912252f2611bae47b 0
+Observed at +0.8s
+file content: this text is from file
+env variable: MESSAGE=hello world
+2026-12-29T22:18:19.736Z: c6ef27ab-62be-4779-82bf-6e18bdbfc73e.
+Ping / Pongs: 0
+..data -> ..2026_12_29_22_18_19.2154877739
+PASS: original settings restored
