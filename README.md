@@ -13,6 +13,8 @@ and practical exercises.
 
 **[Exercise 2.2 — The Project, Step 8](the_project/README.md#exercise-22--the-project-step-8)** · [Todo Backend](the_project/todo_backend/README.md) · [Evidence](docs/evidence/exercise-2.2/) · [Release notes](docs/releases/2.2.md)
 
+**[Exercise 2.3 — Keep them separated](log_output/README.md#exercise-23--keep-them-separated)** · [Ping Pong](ping_pong/README.md#exercise-23--keep-them-separated) · [Evidence](docs/evidence/exercise-2.3/) · [Release notes](docs/releases/2.3.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -76,6 +78,7 @@ and practical exercises.
 |---|---|---|
 | 2.1 | Connecting pods | [Exercise 2.1](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.1/log_output) |
 | 2.2 | The Project, Step 8 | [Exercise 2.2](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.2/the_project) |
+| 2.3 | Keep them separated | [Exercise 2.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.3/log_output) |
 
 ## Technical Documentation
 

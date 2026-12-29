@@ -1,0 +1,25 @@
+=== Exercise 2.3 - Log Output Deployment ===
+Tue Dec 29 03:16:20 AM UTC 2026
+service/log-output-svc created
+deployment.apps/log-output created
+
+=== Rollout Status ===
+Waiting for deployment "log-output" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "log-output" rollout to finish: 0 of 1 updated replicas are available...
+deployment "log-output" successfully rolled out
+
+=== Deployment ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS              IMAGES                           SELECTOR
+log-output   1/1     1            1           3s    log-writer,log-reader   log-writer:1.10,log-reader:2.1   app=log-output
+
+=== Pods ===
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+log-output-c69b9666f-fhkbg   2/2     Running   0          3s    10.42.0.35   k3d-dwk-server-0   <none>           <none>
+
+=== Service ===
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+log-output-svc   ClusterIP   10.43.175.50   <none>        80/TCP    4s
+
+=== EndpointSlices ===
+NAME                   ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+log-output-svc-wr774   IPv4          8080    10.42.0.35   5s

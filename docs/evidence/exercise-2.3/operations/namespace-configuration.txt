@@ -1,0 +1,19 @@
+=== Exercise 2.3 - Namespace Configuration ===
+
+=== Target Architecture ===
+ping-pong        -> exercises
+log-output       -> exercises
+todo-backend     -> default
+todo-app         -> default
+
+=== Legacy Architecture ===
+ping-pong        -> default
+log-output       -> default
+todo-backend     -> default
+todo-app         -> default
+
+=== Future Architecture Simulation ===
+ping-pong        -> exercises
+log-output       -> exercises
+todo-backend     -> project
+todo-app         -> project

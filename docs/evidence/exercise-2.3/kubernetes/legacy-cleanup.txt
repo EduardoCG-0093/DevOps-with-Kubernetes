@@ -1,0 +1,38 @@
+=== Exercise 2.3 - Legacy Resource Cleanup ===
+Tue Dec 29 03:58:38 AM UTC 2026
+
+=== Target Namespace Validation ===
+deployment "log-output" successfully rolled out
+deployment "ping-pong" successfully rolled out
+NAME                 CLASS     HOSTS   ADDRESS                            PORTS   AGE
+log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      8m17s
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP    42m
+ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP    43m
+PASS: Legacy Ingress absent.
+
+=== External Application Validation ===
+2026-12-29T03:58:37.406Z: 355289d2-3676-4d40-8fac-ca423c1517c3.
+Ping / Pongs: 4
+PASS: Expected exercises UUID confirmed.
+
+=== Removing Legacy Resources ===
+deployment.apps "log-output" deleted from default namespace
+deployment.apps "ping-pong" deleted from default namespace
+service "log-output-svc" deleted from default namespace
+service "ping-pong-svc" deleted from default namespace
+
+=== Remaining Default Resources ===
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/todo-app       1/1     1            1           10d
+deployment.apps/todo-backend   1/1     1            1           25h
+
+NAME                       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes         ClusterIP   10.43.0.1      <none>        443/TCP   10d
+service/todo-app-svc       ClusterIP   10.43.237.55   <none>        80/TCP    10d
+service/todo-backend-svc   ClusterIP   10.43.9.210    <none>        80/TCP    25h
+
+NAME                                         CLASS     HOSTS                ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      6d6h
+
+PASS: Legacy resources removed.

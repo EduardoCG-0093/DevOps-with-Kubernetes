@@ -1,0 +1,34 @@
+=== Exercise 2.3 - After Ingress Migration ===
+Tue Dec 29 03:51:28 AM UTC 2026
+
+=== Active Ingress Resources ===
+NAMESPACE   NAME                 CLASS     HOSTS                ADDRESS                            PORTS   AGE
+default     todo-app-ingress     traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      6d6h
+exercises   log-output-ingress   traefik   *                    172.19.0.2,172.19.0.3,172.19.0.4   80      65s
+
+=== Exercises Ingress ===
+Name:             log-output-ingress
+Labels:           app.kubernetes.io/component=ingress
+                  app.kubernetes.io/name=log-output
+Namespace:        exercises
+Address:          172.19.0.2,172.19.0.3,172.19.0.4
+Ingress Class:    traefik
+Default backend:  <default>
+Rules:
+  Host        Path  Backends
+  ----        ----  --------
+  *
+              /pingpong   ping-pong-svc:80 (10.42.0.34:8080)
+              /           log-output-svc:80 (10.42.0.35:8080)
+Annotations:  <none>
+Events:       <none>
+
+=== External Log Output ===
+2026-12-29T03:51:27.378Z: 355289d2-3676-4d40-8fac-ca423c1517c3.
+Ping / Pongs: 4
+
+=== Sentinel Frontend ===
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 2.2</aside>
+
+=== Sentinel Backend ===
+[]

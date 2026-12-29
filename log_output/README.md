@@ -4,9 +4,9 @@
 
 The Writer and Reader share a Pod-local log. The Reader fetches the counter from Ping Pong over HTTP.
 
-[1.1](#exercise-11--getting-started) · [1.3](#exercise-13--declarative-approach) · [1.7](#exercise-17--external-access-with-ingress) · [1.9](#exercise-19--shared-ingress) · [1.10](#exercise-110--even-more-services) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods)
+[1.1](#exercise-11--getting-started) · [1.3](#exercise-13--declarative-approach) · [1.7](#exercise-17--external-access-with-ingress) · [1.9](#exercise-19--shared-ingress) · [1.10](#exercise-110--even-more-services) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods) · [2.3](#exercise-23--keep-them-separated)
 
-For the current setup, see [exercise 2.1](#exercise-21--connecting-pods). To reproduce an earlier exercise, check out its Git tag before running its commands.
+For the current setup, see [exercise 2.3](#exercise-23--keep-them-separated). To reproduce an earlier exercise, check out its Git tag before running its commands.
 
 ## Exercise 1.1 — Getting Started
 
@@ -408,3 +408,52 @@ Ping / Pongs: 3
 ![Five successful queries between nodes](../docs/screenshots/exercise-2.1-cross-node-http.png)
 
 [Ingress transcript](../docs/evidence/exercise-2.1/kubernetes/ingress-http-validation.txt) · [All evidence](../docs/evidence/exercise-2.1/) · [Release notes](../docs/releases/2.1.md)
+
+## Exercise 2.3 — Keep them separated
+
+Log Output and Ping Pong now run in the [exercises namespace](../infrastructure/namespaces/exercises.yaml). Their shared Ingress routes `/` to `log-output-svc` and `/pingpong` to `ping-pong-svc`. The Reader still uses `http://ping-pong-svc/pings` because both applications moved together. The Writer and Reader share an `emptyDir` inside their Pod.
+
+### Deploy from the repository root
+
+These commands assume a running k3d cluster named `dwk` with Traefik on port 8081. For a fresh deployment, build the images below. The migration reused [images already present on all three nodes](../docs/evidence/exercise-2.3/kubernetes/image-availability.txt).
+
+```bash
+docker build -t log-writer:1.10 log_output/writer
+docker build -t log-reader:2.1 log_output/reader
+docker build -t ping-pong:2.1 ping_pong
+k3d image import log-writer:1.10 log-reader:2.1 ping-pong:2.1 -c dwk
+```
+
+```bash
+K=(kubectl --context k3d-dwk)
+"${K[@]}" apply -f infrastructure/namespaces/exercises.yaml
+"${K[@]}" -n exercises apply -f ping_pong/manifests/
+"${K[@]}" -n exercises rollout status deployment/ping-pong --timeout=120s
+"${K[@]}" -n exercises apply -f log_output/manifests/service.yaml -f log_output/manifests/deployment.yaml
+"${K[@]}" -n exercises rollout status deployment/log-output --timeout=120s
+"${K[@]}" get ingress -A
+```
+
+If upgrading from 2.1, verify the new Services internally before retiring the old Ingress. Avoid publishing duplicate routes. See the [cutover record](../docs/evidence/exercise-2.3/README.md) for the order of operations. Once the old route is absent, publish the new one.
+
+```bash
+kubectl --context k3d-dwk -n exercises apply -f log_output/manifests/ingress.yaml
+kubectl --context k3d-dwk -n exercises get deployments,pods,services,ingress
+curl --noproxy '*' -fsS http://127.0.0.1:8081/
+```
+
+### Observed routing change
+
+| External request | Writer UUID prefix | Counter |
+|---|---|---|
+| GET / before migration | `f73a270e` | 0 |
+| GET / after migration | `355289d2` | 3 |
+| GET / after one GET /pingpong | `355289d2` | 4 |
+
+Two requests returned HTTP 404 during the switch. Three consecutive reads reached the new Writer before the increment and three more confirmed the updated count. The old counter stayed at zero.
+
+![Log Output served through the exercises Ingress](../docs/screenshots/exercise-2.3-log-output-browser.png)
+
+The full lab check runs `bash scripts/cluster-health.sh --all` with Sentinel in `default`. It probes `log-output-svc.exercises` from Sentinel and verifies the local Ping Pong counter from the Reader.
+
+[Ping Pong DNS checks](../ping_pong/README.md#exercise-23--keep-them-separated) · [Final inventory](../docs/evidence/exercise-2.3/kubernetes/final-organization.txt) · [All evidence](../docs/evidence/exercise-2.3/) · [Release notes](../docs/releases/2.3.md)

@@ -1,0 +1,36 @@
+=== Exercise 2.3 - Cleanup Preview ===
+Tue Dec 29 03:58:30 AM UTC 2026
+
+=== Target Deployments ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS              IMAGES                           SELECTOR
+log-output   1/1     1            1           10d    log-writer,log-reader   log-writer:1.10,log-reader:2.1   app=log-output
+ping-pong    1/1     1            1           6d2h   ping-pong               ping-pong:2.1                    app=ping-pong
+
+=== Target Services ===
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+log-output-svc   ClusterIP   10.43.193.250   <none>        80/TCP    6d21h
+ping-pong-svc    ClusterIP   10.43.76.181    <none>        80/TCP    6d2h
+
+=== Server-side Deletion Dry Run ===
+deployment.apps "log-output" deleted from default namespace (server dry run)
+deployment.apps "ping-pong" deleted from default namespace (server dry run)
+service "log-output-svc" deleted from default namespace (server dry run)
+service "ping-pong-svc" deleted from default namespace (server dry run)
+
+=== Resources to Preserve ===
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/log-output   1/1     1            1           42m
+deployment.apps/ping-pong    1/1     1            1           43m
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP    42m
+service/ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP    43m
+
+NAME                                           CLASS     HOSTS   ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      8m9s
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+todo-app       1/1     1            1           10d
+todo-backend   1/1     1            1           25h
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc        Bound    dwk-shared-pv        1Gi        RWO            dwk-local      <unset>                 5d3h
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 3d23h

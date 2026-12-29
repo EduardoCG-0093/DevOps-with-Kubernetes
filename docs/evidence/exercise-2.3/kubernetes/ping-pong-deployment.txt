@@ -1,0 +1,24 @@
+=== Exercise 2.3 - Ping Pong Deployment ===
+Tue Dec 29 03:14:42 AM UTC 2026
+deployment.apps/ping-pong created
+service/ping-pong-svc created
+
+=== Rollout Status ===
+Waiting for deployment "ping-pong" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ping-pong" successfully rolled out
+
+=== Deployment ===
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES          SELECTOR
+ping-pong   1/1     1            1           2s    ping-pong    ping-pong:2.1   app=ping-pong
+
+=== Pods ===
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+ping-pong-79488c76f6-6vbkw   1/1     Running   0          2s    10.42.0.34   k3d-dwk-server-0   <none>           <none>
+
+=== Service ===
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+ping-pong-svc   ClusterIP   10.43.241.195   <none>        80/TCP    3s
+
+=== EndpointSlices ===
+NAME                  ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+ping-pong-svc-xrb7g   IPv4          8080    10.42.0.34   3s

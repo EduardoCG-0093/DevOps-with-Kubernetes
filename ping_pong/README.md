@@ -4,9 +4,9 @@
 
 Ping Pong increments the counter on GET `/pingpong`. Log Output reads the count through GET `/pings` without incrementing it.
 
-[1.9](#exercise-19--shared-ingress-with-log-output) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods)
+[1.9](#exercise-19--shared-ingress-with-log-output) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods) · [2.3](#exercise-23--keep-them-separated)
 
-For the current setup, see [exercise 2.1](#exercise-21--connecting-pods). To reproduce an earlier exercise, check out its Git tag before running its commands.
+For the current setup, see [exercise 2.3](#exercise-23--keep-them-separated). To reproduce an earlier exercise, check out its Git tag before running its commands.
 
 ## Exercise 1.9 — Shared Ingress with Log Output
 
@@ -123,3 +123,42 @@ During the first outage test, the Reader still returned 200 immediately after th
 ![Reader readiness and provider recovery](../docs/screenshots/exercise-2.1-provider-resilience.png)
 
 [Read-only requests](../docs/evidence/exercise-2.1/kubernetes/pings-read-only.txt) · [First run](../docs/evidence/exercise-2.1/resilience/provider-resilience-race-condition.txt) · [Recovery](../docs/evidence/exercise-2.1/resilience/provider-resilience.txt) · [All evidence](../docs/evidence/exercise-2.1/)
+
+## Exercise 2.3 — Keep them separated
+
+The Ping Pong Deployment and ClusterIP Service now live in `exercises`. The [combined deployment guide](../log_output/README.md#exercise-23--keep-them-separated) covers image preparation, namespace creation and the shared Ingress.
+
+### Verify the counter from Log Output
+
+Run from the repository root after deploying both applications. This probe reads the counter without changing it.
+
+```bash
+kubectl --context k3d-dwk -n exercises exec deployment/log-output -c log-reader -- python -c '
+from http.client import HTTPConnection
+c = HTTPConnection("ping-pong-svc", 80, timeout=5)
+c.request("GET", "/pings")
+r = c.getresponse()
+value = r.read().strip()
+if r.status != 200 or not value.isdigit():
+    raise SystemExit("Invalid counter response")
+print(int(value))
+c.close()
+'
+```
+
+### What the parallel deployment showed
+
+Both Pods used DNS server `10.43.0.10`. Their namespace search domains resolved the same short name to different Services. These addresses were assigned during this run and may change.
+
+| Reader namespace | Short name | Resolved ClusterIP | Count after three requests to exercises |
+|---|---|---|---|
+| default | ping-pong-svc | 10.43.76.181 | 0 |
+| exercises | ping-pong-svc | 10.43.241.195 | 3 |
+
+![Independent counters in the two namespaces](../docs/screenshots/exercise-2.3-counter-independence.png)
+
+After the Ingress switch, one external request returned `pong 3` and advanced the new counter to 4. The counter belongs to the running process and resets on restart. Cross-namespace HTTP succeeded during the experiment. Namespace separation alone did not block traffic.
+
+The old Service was removed during cleanup. Use `ping-pong-svc.exercises` from other namespaces in the final layout.
+
+[DNS results](../docs/evidence/exercise-2.3/networking/dns-resolution.txt) · [Counter test](../docs/evidence/exercise-2.3/networking/counter-independence.txt) · [All evidence](../docs/evidence/exercise-2.3/)

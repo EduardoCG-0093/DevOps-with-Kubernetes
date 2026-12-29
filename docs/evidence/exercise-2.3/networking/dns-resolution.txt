@@ -1,0 +1,15 @@
+=== Exercise 2.3 - DNS Resolution ===
+
+=== Source namespace: default ===
+PASS: ping-pong-svc -> 10.43.76.181
+PASS: ping-pong-svc.default -> 10.43.76.181
+PASS: ping-pong-svc.exercises -> 10.43.241.195
+PASS: ping-pong-svc.exercises.svc.cluster.local. -> 10.43.241.195
+
+=== Source namespace: exercises ===
+PASS: ping-pong-svc -> 10.43.241.195
+PASS: ping-pong-svc.default -> 10.43.76.181
+PASS: ping-pong-svc.exercises -> 10.43.241.195
+PASS: ping-pong-svc.exercises.svc.cluster.local. -> 10.43.241.195
+
+PASS: All eight DNS resolutions verified.

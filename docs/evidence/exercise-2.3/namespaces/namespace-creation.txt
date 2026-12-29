@@ -1,0 +1,33 @@
+=== Exercise 2.3 - Namespace Creation ===
+Tue Dec 29 03:07:06 AM UTC 2026
+
+=== Server-side Dry Run ===
+namespace/exercises created (server dry run)
+
+=== Namespace Creation ===
+namespace/exercises created
+
+=== Namespace Status ===
+NAME        STATUS   AGE
+exercises   Active   0s
+
+=== Namespace Details ===
+Name:         exercises
+Labels:       app.kubernetes.io/part-of=dwk
+              kubernetes.io/metadata.name=exercises
+Annotations:  <none>
+Status:       Active
+
+No resource quota.
+
+No LimitRange resource.
+
+=== Available Namespaces ===
+default
+exercises
+kube-node-lease
+kube-public
+kube-system
+
+=== Namespace Resources ===
+No resources found in exercises namespace.

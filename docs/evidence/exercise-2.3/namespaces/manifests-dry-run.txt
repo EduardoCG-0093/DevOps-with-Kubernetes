@@ -1,0 +1,5 @@
+deployment.apps/ping-pong created (server dry run)
+service/ping-pong-svc created (server dry run)
+deployment.apps/log-output created (server dry run)
+ingress.networking.k8s.io/log-output-ingress created (server dry run)
+service/log-output-svc created (server dry run)

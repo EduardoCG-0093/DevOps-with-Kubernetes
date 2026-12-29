@@ -1,0 +1,40 @@
+=== Exercise 2.3 - Parallel Deployments ===
+
+=== Namespace: default ===
+
+--- Deployments ---
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+log-output   1/1     1            1           10d
+ping-pong    1/1     1            1           6d1h
+
+--- Pods ---
+NAME                         READY   STATUS    RESTARTS      AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+log-output-6d79bc77d-q5hgf   2/2     Running   2 (36m ago)   29h   10.42.2.88   k3d-dwk-agent-0   <none>           <none>
+ping-pong-79488c76f6-t5csx   1/1     Running   0             21h   10.42.2.85   k3d-dwk-agent-0   <none>           <none>
+
+--- Services ---
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+log-output-svc   ClusterIP   10.43.193.250   <none>        80/TCP    6d21h
+ping-pong-svc    ClusterIP   10.43.76.181    <none>        80/TCP    6d1h
+
+=== Namespace: exercises ===
+
+--- Deployments ---
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+log-output   1/1     1            1           4m32s
+ping-pong    1/1     1            1           6m9s
+
+--- Pods ---
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+log-output-c69b9666f-fhkbg   2/2     Running   0          4m32s   10.42.0.35   k3d-dwk-server-0   <none>           <none>
+ping-pong-79488c76f6-6vbkw   1/1     Running   0          6m10s   10.42.0.34   k3d-dwk-server-0   <none>           <none>
+
+--- Services ---
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP    4m33s
+ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP    6m10s
+
+=== Ingress Resources ===
+NAMESPACE   NAME                 CLASS     HOSTS                ADDRESS                            PORTS   AGE
+default     log-output-ingress   traefik   *                    172.19.0.2,172.19.0.3,172.19.0.4   80      6d
+default     todo-app-ingress     traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      6d5h

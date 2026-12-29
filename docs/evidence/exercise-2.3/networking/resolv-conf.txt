@@ -1,0 +1,11 @@
+=== Exercise 2.3 - Pod DNS Configuration ===
+
+=== Namespace: default ===
+search default.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.43.0.10
+options ndots:5
+
+=== Namespace: exercises ===
+search exercises.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.43.0.10
+options ndots:5

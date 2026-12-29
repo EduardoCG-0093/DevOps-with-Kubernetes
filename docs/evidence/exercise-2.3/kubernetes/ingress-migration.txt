@@ -1,0 +1,19 @@
+default UUID f73a270e-ee58-4bc8-bd6d-a35f820469bc counter 0
+exercises UUID 355289d2-3676-4d40-8fac-ca423c1517c3 counter 3
+PASS: external GET / matches default. Target manifest validated.
+Recovery file: /tmp/dwk-23-lrfnmgt2/original.json
+Manual recovery if default is missing: kubectl --context k3d-dwk -n default create -f /tmp/dwk-23-lrfnmgt2/original.json
+ingress.networking.k8s.io "log-output-ingress" deleted from default namespace
+Created exercises Ingress: 0ee7594a-513d-44e1-a40f-66f2ab81ae3b
+curl: (22) The requested URL returned error: 404
+curl: (22) The requested URL returned error: 404
+GET / 355289d2-3676-4d40-8fac-ca423c1517c3 3
+GET / 355289d2-3676-4d40-8fac-ca423c1517c3 3
+GET / 355289d2-3676-4d40-8fac-ca423c1517c3 3
+GET /pingpong: pong 3
+default UUID f73a270e-ee58-4bc8-bd6d-a35f820469bc counter 0
+exercises UUID 355289d2-3676-4d40-8fac-ca423c1517c3 counter 4
+GET / 355289d2-3676-4d40-8fac-ca423c1517c3 4
+GET / 355289d2-3676-4d40-8fac-ca423c1517c3 4
+GET / 355289d2-3676-4d40-8fac-ca423c1517c3 4
+PASS: both routes verified in exercises. Default counter unchanged.

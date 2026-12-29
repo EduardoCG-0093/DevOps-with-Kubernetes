@@ -1,0 +1,4 @@
+default UUID f73a270e-ee58-4bc8-bd6d-a35f820469bc counter 0
+exercises UUID 355289d2-3676-4d40-8fac-ca423c1517c3 counter 3
+PASS: external GET / matches default. Target manifest validated.
+Preview only. No resources changed.

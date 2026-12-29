@@ -1,0 +1,15 @@
+=== Exercise 2.3 - Cross-Namespace HTTP ===
+
+=== Source namespace: default ===
+PASS: http://ping-pong-svc/pings | HTTP 200 | Counter: 0
+PASS: http://ping-pong-svc.default/pings | HTTP 200 | Counter: 0
+PASS: http://ping-pong-svc.exercises/pings | HTTP 200 | Counter: 0
+PASS: http://ping-pong-svc.exercises.svc.cluster.local/pings | HTTP 200 | Counter: 0
+
+=== Source namespace: exercises ===
+PASS: http://ping-pong-svc/pings | HTTP 200 | Counter: 0
+PASS: http://ping-pong-svc.default/pings | HTTP 200 | Counter: 0
+PASS: http://ping-pong-svc.exercises/pings | HTTP 200 | Counter: 0
+PASS: http://ping-pong-svc.exercises.svc.cluster.local/pings | HTTP 200 | Counter: 0
+
+PASS: All eight HTTP requests succeeded.
