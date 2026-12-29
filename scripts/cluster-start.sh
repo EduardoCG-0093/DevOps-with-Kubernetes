@@ -3,6 +3,7 @@
 set -euo pipefail
 if (( $# )); then echo "Usage: $0" >&2; exit 2; fi
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$here/cluster-namespaces.sh"
 docker info >/dev/null
 running=0
 for name in server-0 agent-0 agent-1 serverlb; do
@@ -23,7 +24,7 @@ if [[ $api != https://127.0.0.1:6444 ]]; then echo "Unexpected API address." >&2
 kubectl config use-context k3d-dwk
 kubectl --context k3d-dwk wait --for=condition=Ready --timeout=120s \
     node/k3d-dwk-server-0 node/k3d-dwk-agent-0 node/k3d-dwk-agent-1
-for app in log-output todo-app ping-pong; do
-    kubectl --context k3d-dwk -n default rollout status "deployment/$app" --timeout=120s
+for app in "${deployments[@]}"; do
+    kubectl --context k3d-dwk -n "${app_namespace[$app]}" rollout status "deployment/$app" --timeout=120s
 done
 exec bash "$here/cluster-health.sh"

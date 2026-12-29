@@ -5,6 +5,8 @@ if (( $# > 1 )) || [[ ${1:-} != "" && $1 != --todo && $1 != --log-output && $1 !
     echo "Usage: $0 [--todo|--log-output|--ping|--all]" >&2
     exit 2
 fi
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$here/cluster-namespaces.sh"
 k=(kubectl --context k3d-dwk --request-timeout=10s)
 failed=0
 docker info >/dev/null
@@ -25,9 +27,14 @@ echo
 "${k[@]}" wait --timeout=0s --for=condition=Ready \
     node/k3d-dwk-server-0 node/k3d-dwk-agent-0 node/k3d-dwk-agent-1 || failed=1
 "${k[@]}" get pods -A
-"${k[@]}" -n default get deployments,services,ingress
-for app in log-output todo-app ping-pong todo-backend; do
-    "${k[@]}" -n default wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
+echo "Exercises: $EXERCISES_NAMESPACE | Project: $PROJECT_NAMESPACE"
+"${k[@]}" -n "$EXERCISES_NAMESPACE" get deployments,services,ingress
+if [[ $PROJECT_NAMESPACE != "$EXERCISES_NAMESPACE" ]]; then
+    "${k[@]}" -n "$PROJECT_NAMESPACE" get deployments,services,ingress
+fi
+for app in "${deployments[@]}"; do
+    echo "Checking ${app_namespace[$app]}/$app"
+    "${k[@]}" -n "${app_namespace[$app]}" wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
 done
 
 echo '=== Persistent storage ==='
@@ -36,12 +43,12 @@ check_binding() {
     local pv=$1 pvc=$2 volume claim
     volume=$("${k[@]}" get pv "$pv" \
         -o jsonpath='{.status.phase}{" "}{.spec.claimRef.namespace}{"/"}{.spec.claimRef.name}') || return 1
-    claim=$("${k[@]}" -n default get pvc "$pvc" \
+    claim=$("${k[@]}" -n "$PROJECT_NAMESPACE" get pvc "$pvc" \
         -o jsonpath='{.status.phase}{" "}{.spec.volumeName}') || return 1
 
     echo "$pv -> $volume | $pvc -> $claim"
-    if [[ $volume != "Bound default/$pvc" || $claim != "Bound $pv" ]]; then
-        echo "Unexpected binding for $pv and default/$pvc." >&2
+    if [[ $volume != "Bound $PROJECT_NAMESPACE/$pvc" || $claim != "Bound $pv" ]]; then
+        echo "Unexpected binding for $pv and $PROJECT_NAMESPACE/$pvc." >&2
         return 1
     fi
 }
@@ -50,7 +57,7 @@ check_binding sentinel-images-pv sentinel-images-pvc || failed=1
 
 # Exercise 2.1: the historical PVC may exist but neither app should use it.
 check_http_layout() {
-    "${k[@]}" -n default get deployment log-output ping-pong -o json |
+    "${k[@]}" -n "$EXERCISES_NAMESPACE" get deployment log-output ping-pong -o json |
         python3 -c '
 import json
 import sys
@@ -123,7 +130,7 @@ check_todo() {
         return 1
     fi
     local version
-    version=$("${k[@]}" -n default get deployment todo-app \
+    version=$("${k[@]}" -n "$PROJECT_NAMESPACE" get deployment todo-app \
         -o jsonpath='{.spec.template.spec.containers[?(@.name=="todo-app")].env[?(@.name=="EXERCISE_VERSION")].value}') || return 1
     if [[ -z $version || $body != *"EXERCISE $version</aside>"* ||
           $body != *'data-url="/image"'* || $body != *'src="/static/js/sentinel.js"'* ]]; then
@@ -145,7 +152,7 @@ check_todo() {
     check_todo_api || return 1
 
     # Inspect the mounted directory without fetching /image or modifying the cache.
-    "${k[@]}" -n default exec -i deployment/todo-app -c todo-app -- python - <<'CACHE'
+    "${k[@]}" -n "$PROJECT_NAMESPACE" exec -i deployment/todo-app -c todo-app -- python - <<'CACHE'
 import os
 from pathlib import Path
 from time import time
@@ -178,16 +185,17 @@ CACHE
 }
 
 check_log_output() {
-    # Probe the internal Service from the Todo Pod in the same namespace.
-    "${k[@]}" -n default exec -i deployment/todo-app -- python - <<'PY'
+    # Probe the internal Service from Sentinel using the namespace-qualified Service name.
+    "${k[@]}" -n "$PROJECT_NAMESPACE" exec -i deployment/todo-app -c todo-app -- python - "log-output-svc.$EXERCISES_NAMESPACE" <<'PY'
 import re
+import sys
 from http.client import HTTPConnection, HTTPException
 
-conn = HTTPConnection("log-output-svc", 80, timeout=5)
+conn = HTTPConnection(sys.argv[1], 80, timeout=5)
 try:
     conn.request("GET", "/")
     response = conn.getresponse()
-    print(f"http://log-output-svc/ HTTP {response.status}")
+    print(f"http://{sys.argv[1]}/ HTTP {response.status}")
     if response.status != 200:
         raise SystemExit(1)
     if response.headers.get_content_type() != "text/plain":
@@ -215,7 +223,7 @@ PY
 
 check_ping() {
     # Only read the counter. Never call the incrementing endpoint.
-    "${k[@]}" -n default exec -i deployment/log-output -c log-reader -- python - <<'PYTHON'
+    "${k[@]}" -n "$EXERCISES_NAMESPACE" exec -i deployment/log-output -c log-reader -- python - <<'PYTHON'
 import os
 from http.client import HTTPConnection, HTTPException
 
