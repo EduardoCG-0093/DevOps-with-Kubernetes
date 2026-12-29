@@ -2,13 +2,14 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: sentinel-images-pvc
-  namespace: default
+  namespace: project
   labels:
     app.kubernetes.io/name: todo-app
     app.kubernetes.io/part-of: dwk
     app.kubernetes.io/component: storage
 spec:
   storageClassName: dwk-local
+  volumeName: sentinel-images-pv
 
   volumeMode: Filesystem
 

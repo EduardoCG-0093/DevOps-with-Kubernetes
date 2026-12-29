@@ -1,9 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  namespace: project
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 2.2 - Connect Sentinel to the todo API"
+    kubernetes.io/change-cause: "Exercise 2.4 - Run Sentinel in the project namespace"
 spec:
   replicas: 1
 
@@ -56,7 +57,7 @@ spec:
               value: "8080"
 
             - name: EXERCISE_VERSION
-              value: "2.2"
+              value: "2.4"
 
             - name: ACCESS_METHOD
               value: "ingress"
