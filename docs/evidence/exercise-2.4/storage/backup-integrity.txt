@@ -1,0 +1,9 @@
+=== Exercise 2.4 - Sentinel backup ===
+Source: default/sentinel-images-pvc -> sentinel-images-pv | Retain | k3d-dwk-agent-1
+File: snapshot-660.jpg | Bytes: 73218
+Pod SHA-256:  15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Node SHA-256: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+PASS: Local checksums verified for JPEG and four recovery manifests.
+WSL SHA-256:  15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Backup: /home/lalo/.local/state/dwk/backups/exercise-2.4-b1x_b_hd
+PASS: Pod, node and WSL snapshot match.

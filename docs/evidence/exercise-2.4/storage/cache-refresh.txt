@@ -1,0 +1,40 @@
+=== Exercise 2.4 - Cache Refresh ===
+Tue Dec 29 05:05:22 AM UTC 2026
+
+=== First Image Request ===
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 146854
+Content-Type: image/jpeg
+Date: Tue, 29 Dec 2026 05:05:24 GMT
+Server: Werkzeug/3.1.9 Python/3.13.18
+X-Image-Cache: REFRESH
+X-Picsum-Id: 305
+X-Remaining-Ms: 599990
+X-Retry-Seconds: 30
+X-Saved-At: 1798520724.7334592
+
+
+=== Second Image Request ===
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 146854
+Content-Type: image/jpeg
+Date: Tue, 29 Dec 2026 05:05:24 GMT
+Server: Werkzeug/3.1.9 Python/3.13.18
+X-Image-Cache: HIT
+X-Picsum-Id: 305
+X-Remaining-Ms: 599963
+X-Retry-Seconds: 30
+X-Saved-At: 1798520724.7334592
+
+
+=== Updated Cache Directory ===
+total 152
+drwxrws--- 2 10001 10001   4096 Dec 29 05:05 .
+drwxr-xr-x 3     0     0   4096 Dec 29 04:57 ..
+-rw-rw-r-- 1 10001 10001      0 Dec 25 05:52 .snapshot.lock
+-rw------- 1 10001 10001 146854 Dec 29 05:05 snapshot-305.jpg
+
+=== Updated Image Integrity ===
+2268ebf94f7eed2f9c5666d235cfc8b9c69e0ec866de1159b4762875316841a8  /data/images/snapshot-305.jpg

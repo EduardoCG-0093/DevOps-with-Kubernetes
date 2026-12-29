@@ -1,0 +1,17 @@
+=== Exercise 2.4 - Backend Connectivity ===
+
+Namespace: default
+Service: todo-backend-svc.default
+Cluster IP: 10.43.9.210
+HTTP status: 200
+Todo count: 0
+PASS: Valid Todo API response
+
+Namespace: project
+Service: todo-backend-svc.project
+Cluster IP: 10.43.151.173
+HTTP status: 200
+Todo count: 0
+PASS: Valid Todo API response
+
+PASS: Independent backend Services verified.

@@ -1,0 +1,15 @@
+=== Exercise 2.4 - Image Availability ===
+
+=== k3d-dwk-server-0 ===
+PASS: todo-app:2.2
+PASS: todo-backend:2.2
+
+=== k3d-dwk-agent-0 ===
+PASS: todo-app:2.2
+PASS: todo-backend:2.2
+
+=== k3d-dwk-agent-1 ===
+PASS: todo-app:2.2
+PASS: todo-backend:2.2
+
+PASS: All project images available.

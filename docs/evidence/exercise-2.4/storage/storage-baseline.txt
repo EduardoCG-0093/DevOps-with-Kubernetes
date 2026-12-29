@@ -1,0 +1,71 @@
+=== Exercise 2.4 - Storage Baseline ===
+Tue Dec 29 04:29:31 AM UTC 2026
+
+=== Persistent Volume ===
+Name:              sentinel-images-pv
+Labels:            app.kubernetes.io/component=storage
+                   app.kubernetes.io/part-of=dwk
+                   storage=sentinel-images
+Annotations:       pv.kubernetes.io/bound-by-controller: yes
+Finalizers:        [kubernetes.io/pv-protection]
+StorageClass:      dwk-local
+Status:            Bound
+Claim:             default/sentinel-images-pvc
+Reclaim Policy:    Retain
+Access Modes:      RWO
+VolumeMode:        Filesystem
+Capacity:          1Gi
+Node Affinity:
+  Required Terms:
+    Term 0:        kubernetes.io/hostname in [k3d-dwk-agent-1]
+Message:
+Source:
+    Type:  LocalVolume (a persistent volume backed by local storage on a node)
+    Path:  /var/lib/dwk/storage/sentinel-images
+Events:    <none>
+
+=== Persistent Volume Claim ===
+Name:          sentinel-images-pvc
+Namespace:     default
+StorageClass:  dwk-local
+Status:        Bound
+Volume:        sentinel-images-pv
+Labels:        app.kubernetes.io/component=storage
+               app.kubernetes.io/name=todo-app
+               app.kubernetes.io/part-of=dwk
+Annotations:   pv.kubernetes.io/bind-completed: yes
+               pv.kubernetes.io/bound-by-controller: yes
+Finalizers:    [kubernetes.io/pvc-protection]
+Capacity:      1Gi
+Access Modes:  RWO
+VolumeMode:    Filesystem
+Used By:       todo-app-85d787fdbf-8pz26
+Events:        <none>
+
+=== StorageClass ===
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"storage.k8s.io/v1","kind":"StorageClass","metadata":{"annotations":{},"labels":{"app.kubernetes.io/component":"storage","app.kubernetes.io/part-of":"dwk"},"name":"dwk-local"},"provisioner":"kubernetes.io/no-provisioner","reclaimPolicy":"Retain","volumeBindingMode":"WaitForFirstConsumer"}
+  creationTimestamp: "2026-12-24T00:22:31Z"
+  labels:
+    app.kubernetes.io/component: storage
+    app.kubernetes.io/part-of: dwk
+  name: dwk-local
+  resourceVersion: "32016"
+  uid: 467411de-2453-42b1-a98c-e3b6ec1e214c
+provisioner: kubernetes.io/no-provisioner
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+
+=== Mounted Cache Directory ===
+total 80
+drwxrws--- 2 10001 10001  4096 Dec 29 03:52 .
+drwxr-xr-x 3     0     0  4096 Dec 29 02:44 ..
+-rw-rw-r-- 1 10001 10001     0 Dec 25 05:52 .snapshot.lock
+-rw------- 1 10001 10001 73218 Dec 29 03:52 snapshot-660.jpg
+
+=== Image Integrity ===
+15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9  /data/images/snapshot-660.jpg

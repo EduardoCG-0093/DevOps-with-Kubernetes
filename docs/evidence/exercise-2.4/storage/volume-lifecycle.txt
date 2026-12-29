@@ -1,0 +1,7 @@
+NAME                 STATUS   NAMESPACE   CLAIM                 POLICY
+sentinel-images-pv   Bound    default     sentinel-images-pvc   Retain
+sentinel-images-pv   Released   default     sentinel-images-pvc   Retain
+sentinel-images-pv   Released   project     sentinel-images-pvc   Retain
+sentinel-images-pv   Available   project     sentinel-images-pvc   Retain
+sentinel-images-pv   Available   project     sentinel-images-pvc   Retain
+sentinel-images-pv   Bound       project     sentinel-images-pvc   Retain

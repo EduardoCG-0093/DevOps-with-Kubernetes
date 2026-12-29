@@ -1,0 +1,26 @@
+Backup verified: snapshot-660.jpg 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Node SHA-256: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+PV: Bound claim: default sentinel-images-pvc
+default todo count: 0
+project todo count: 0
+persistentvolume/sentinel-images-pv patched
+PASS: preflight complete
+deployment.apps/todo-app scaled
+PASS: source volume has no Pod consumers
+Node SHA-256: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+persistentvolumeclaim "sentinel-images-pvc" deleted from default namespace
+PASS: default claim absent
+PASS: retained PV Released
+Node SHA-256: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+persistentvolume/sentinel-images-pv patched
+Created project/sentinel-images-pvc a5fe1782-b755-4381-b3fd-ec1c62e67090
+Created project/todo-app-svc a992a104-a9f3-487e-97cf-0bfb17a7bc6d
+PASS: project PVC and original PV bound to each other
+PV UID: ed0a2be9-0004-4a5e-a6b7-20e3f4351f35 New PVC UID: a5fe1782-b755-4381-b3fd-ec1c62e67090
+Created project/todo-app e610df05-b0a8-4b9f-a37d-89114b66766d
+PASS: project frontend ready
+PASS: project frontend 2.4 and mounted SHA-256: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+ingress.networking.k8s.io "todo-app-ingress" deleted from default namespace
+Created project/todo-app-ingress f9ba3533-fc83-4f9c-9b03-7c39677f3186
+PASS: Ingress serves Sentinel 2.4 and GET /todos
+PASS: migration complete. Old frontend scaled to zero. Old backend retained.

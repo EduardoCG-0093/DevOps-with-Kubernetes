@@ -1,0 +1,25 @@
+=== Exercise 2.4 - Backend Independence ===
+
+Namespace: default
+Service: todo-backend-svc.default
+Cluster IP: 10.43.9.210
+HTTP status: 200
+Todo count: 0
+
+Namespace: project
+Service: todo-backend-svc.project
+Cluster IP: 10.43.151.173
+HTTP status: 200
+Todo count: 3
+  1. Deploy Sentinel to the project namespace
+  2. Verify persistent storage migration
+  3. Validate cross-namespace communication
+
+=== Validation ===
+PASS: Independent Service addresses
+PASS: Legacy backend remains empty
+PASS: Project backend contains three todos
+PASS: All browser-created todos found
+PASS: Unique task identifiers
+
+PASS: Backend independence verified.

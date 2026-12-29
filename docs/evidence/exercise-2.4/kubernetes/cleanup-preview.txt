@@ -1,0 +1,38 @@
+=== Exercise 2.4 - Cleanup Preview ===
+Tue Dec 29 05:10:42 AM UTC 2026
+
+=== Legacy Deployments ===
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS     IMAGES             SELECTOR
+todo-app       0/0     0            0           10d   todo-app       todo-app:2.2       app=todo-app
+todo-backend   1/1     1            1           26h   todo-backend   todo-backend:2.2   app=todo-backend
+
+=== Legacy Services ===
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+todo-app-svc       ClusterIP   10.43.237.55   <none>        80/TCP    10d
+todo-backend-svc   ClusterIP   10.43.9.210    <none>        80/TCP    26h
+
+=== Server-side Deletion Dry Run ===
+deployment.apps "todo-app" deleted from default namespace (server dry run)
+deployment.apps "todo-backend" deleted from default namespace (server dry run)
+service "todo-app-svc" deleted from default namespace (server dry run)
+service "todo-backend-svc" deleted from default namespace (server dry run)
+
+=== Project Resources to Preserve ===
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/todo-app       1/1     1            1           12m
+deployment.apps/todo-backend   1/1     1            1           33m
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/todo-app-svc       ClusterIP   10.43.76.76     <none>        80/TCP    12m
+service/todo-backend-svc   ClusterIP   10.43.151.173   <none>        80/TCP    33m
+
+NAME                                         CLASS     HOSTS                ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      12m
+
+NAME                                        STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 12m
+
+=== Persistent Volumes ===
+NAME                 CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                         STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+dwk-shared-pv        1Gi        RWO            Retain           Bound    default/dwk-shared-pvc        dwk-local      <unset>                          5d4h
+sentinel-images-pv   1Gi        RWO            Retain           Bound    project/sentinel-images-pvc   dwk-local      <unset>                          4d

@@ -1,0 +1,56 @@
+=== Exercise 2.4 - Final Cluster Organization ===
+Tue Dec 29 05:11:25 AM UTC 2026
+
+=== Namespaces ===
+NAME              STATUS   AGE
+default           Active   10d
+exercises         Active   124m
+kube-node-lease   Active   10d
+kube-public       Active   10d
+kube-system       Active   10d
+project           Active   35m
+
+=== Namespace: default ===
+No resources found in default namespace.
+
+NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   10d
+
+No resources found in default namespace.
+
+NAME             STATUS   VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+dwk-shared-pvc   Bound    dwk-shared-pv   1Gi        RWO            dwk-local      <unset>                 5d4h
+
+=== Namespace: exercises ===
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+log-output   1/1     1            1           115m
+ping-pong    1/1     1            1           116m
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP    115m
+ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP    116m
+
+NAME                 CLASS     HOSTS   ADDRESS                            PORTS   AGE
+log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      81m
+
+No resources found in exercises namespace.
+
+=== Namespace: project ===
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+todo-app       1/1     1            1           13m
+todo-backend   1/1     1            1           34m
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+todo-app-svc       ClusterIP   10.43.76.76     <none>        80/TCP    13m
+todo-backend-svc   ClusterIP   10.43.151.173   <none>        80/TCP    34m
+
+NAME               CLASS     HOSTS                ADDRESS                            PORTS   AGE
+todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      13m
+
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 13m
+
+=== Persistent Volumes ===
+NAME                 CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                         STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+dwk-shared-pv        1Gi        RWO            Retain           Bound    default/dwk-shared-pvc        dwk-local      <unset>                          5d4h
+sentinel-images-pv   1Gi        RWO            Retain           Bound    project/sentinel-images-pvc   dwk-local      <unset>                          4d

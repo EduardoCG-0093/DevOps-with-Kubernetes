@@ -1,0 +1,31 @@
+=== Exercise 2.4 - Project Namespace ===
+Tue Dec 29 04:36:11 AM UTC 2026
+
+=== Server-side Dry Run ===
+namespace/project created (server dry run)
+
+=== Namespace Creation ===
+namespace/project created
+
+=== Namespace Details ===
+Name:         project
+Labels:       app.kubernetes.io/part-of=dwk
+              kubernetes.io/metadata.name=project
+Annotations:  <none>
+Status:       Active
+
+No resource quota.
+
+No LimitRange resource.
+
+=== Available Namespaces ===
+NAME              STATUS   AGE
+default           Active   10d
+exercises         Active   89m
+kube-node-lease   Active   10d
+kube-public       Active   10d
+kube-system       Active   10d
+project           Active   1s
+
+=== Initial Project Resources ===
+No resources found in project namespace.

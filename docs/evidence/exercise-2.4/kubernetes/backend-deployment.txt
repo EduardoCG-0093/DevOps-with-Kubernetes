@@ -1,0 +1,24 @@
+=== Exercise 2.4 - Backend Deployment ===
+Tue Dec 29 04:37:22 AM UTC 2026
+deployment.apps/todo-backend created
+service/todo-backend-svc created
+
+=== Rollout Status ===
+Waiting for deployment "todo-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "todo-backend" successfully rolled out
+
+=== Deployment ===
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS     IMAGES             SELECTOR
+todo-backend   1/1     1            1           2s    todo-backend   todo-backend:2.2   app=todo-backend
+
+=== Pods ===
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+todo-backend-7fc5b77c75-j584t   1/1     Running   0          3s    10.42.2.90   k3d-dwk-agent-0   <none>           <none>
+
+=== Service ===
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+todo-backend-svc   ClusterIP   10.43.151.173   <none>        80/TCP    3s
+
+=== EndpointSlices ===
+NAME                     ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+todo-backend-svc-k5d4c   IPv4          8080    10.42.2.90   4s

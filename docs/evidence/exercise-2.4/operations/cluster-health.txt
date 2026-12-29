@@ -1,0 +1,71 @@
+=== Docker containers: state and restart count ===
+server-0 running 0
+agent-0 running 0
+agent-1 running 0
+serverlb running 0
+=== Kubernetes API: k3d-dwk ===
+https://127.0.0.1:6444
+ok
+NAME               STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-dwk-agent-0    Ready    <none>          10d   v1.35.5+k3s1   172.19.0.4    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-agent-1    Ready    <none>          10d   v1.35.5+k3s1   172.19.0.3    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-server-0   Ready    control-plane   10d   v1.35.5+k3s1   172.19.0.2    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+node/k3d-dwk-server-0 condition met
+node/k3d-dwk-agent-0 condition met
+node/k3d-dwk-agent-1 condition met
+NAMESPACE     NAME                                      READY   STATUS    RESTARTS        AGE
+exercises     log-output-c69b9666f-fhkbg                2/2     Running   0               117m
+exercises     ping-pong-79488c76f6-6vbkw                1/1     Running   0               119m
+kube-system   coredns-8db54c48d-ls7xj                   1/1     Running   11 (149m ago)   9d
+kube-system   local-path-provisioner-5d9d9885bc-fxl85   1/1     Running   10 (149m ago)   9d
+kube-system   metrics-server-786d997795-dbrpv           1/1     Running   9 (149m ago)    9d
+kube-system   svclb-traefik-f8d74004-6pzfk              2/2     Running   20 (149m ago)   10d
+kube-system   svclb-traefik-f8d74004-bccbm              2/2     Running   20 (149m ago)   10d
+kube-system   svclb-traefik-f8d74004-swflr              2/2     Running   32 (149m ago)   10d
+kube-system   traefik-9bcdbbd9-whs6f                    1/1     Running   10 (149m ago)   10d
+project       todo-app-6d9f987f8c-nzt4l                 1/1     Running   0               15m
+project       todo-backend-7fc5b77c75-j584t             1/1     Running   0               36m
+Exercises: exercises | Project: project
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/log-output   1/1     1            1           117m
+deployment.apps/ping-pong    1/1     1            1           119m
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP    117m
+service/ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP    119m
+
+NAME                                           CLASS     HOSTS   ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      83m
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/todo-app       1/1     1            1           16m
+deployment.apps/todo-backend   1/1     1            1           36m
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/todo-app-svc       ClusterIP   10.43.76.76     <none>        80/TCP    16m
+service/todo-backend-svc   ClusterIP   10.43.151.173   <none>        80/TCP    36m
+
+NAME                                         CLASS     HOSTS                ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      15m
+Checking exercises/ping-pong
+deployment.apps/ping-pong condition met
+Checking exercises/log-output
+deployment.apps/log-output condition met
+Checking project/todo-backend
+deployment.apps/todo-backend condition met
+Checking project/todo-app
+deployment.apps/todo-app condition met
+=== Persistent storage ===
+sentinel-images-pv -> Bound project/sentinel-images-pvc | sentinel-images-pvc -> Bound sentinel-images-pv
+HTTP layout verified. Writer and Reader retain shared-logs.
+http://sentinel.localhost:8081/ HTTP 200
+Sentinel 2.4 todo form, 140-character limit, Send button and list verified.
+Sentinel title, exercise 2.4 and snapshot UI verified.
+GET /todos via Ingress HTTP 200
+Todo API verified. Valid tasks: 3
+Sentinel cache mount verified. TTL 600 s.
+snapshot-305.jpg | 146854 bytes | age 516 s | fresh
+http://log-output-svc.exercises/ HTTP 200
+Log Output verified. Ping / Pongs: 4
+http://ping-pong-svc/pings HTTP 200
+Ping Pong verified. Read-only counter: 4
+Requested checks passed.

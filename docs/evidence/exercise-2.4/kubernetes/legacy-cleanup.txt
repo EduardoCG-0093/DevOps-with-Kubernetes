@@ -1,0 +1,35 @@
+=== Exercise 2.4 - Legacy Cleanup ===
+Tue Dec 29 05:11:05 AM UTC 2026
+
+=== Project Availability ===
+deployment "todo-app" successfully rolled out
+deployment "todo-backend" successfully rolled out
+NAME               CLASS     HOSTS                ADDRESS                            PORTS   AGE
+todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      13m
+
+=== Storage Validation ===
+PASS: Project storage verified.
+PASS: Legacy frontend scaled to zero.
+
+=== Backend Safety Checks ===
+default: 0 todos
+project: 3 todos
+PASS: Both backend states verified.
+
+=== Removing Legacy Resources ===
+deployment.apps "todo-app" deleted from default namespace
+deployment.apps "todo-backend" deleted from default namespace
+service "todo-app-svc" deleted from default namespace
+service "todo-backend-svc" deleted from default namespace
+
+=== Remaining Default Resources ===
+NAME                                READY   STATUS        RESTARTS   AGE
+pod/todo-backend-7fc5b77c75-r4576   1/1     Terminating   0          23h
+
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   10d
+
+NAME                                   STATUS   VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/dwk-shared-pvc   Bound    dwk-shared-pv   1Gi        RWO            dwk-local      <unset>                 5d4h
+
+PASS: Legacy project resources removed.

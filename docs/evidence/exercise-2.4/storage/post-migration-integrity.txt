@@ -1,0 +1,30 @@
+=== Exercise 2.4 - Storage Integrity ===
+Tue Dec 29 04:59:57 AM UTC 2026
+
+=== Persistent Volume ===
+Original UID: ed0a2be9-0004-4a5e-a6b7-20e3f4351f35
+Current UID:  ed0a2be9-0004-4a5e-a6b7-20e3f4351f35
+Status:       Bound
+
+=== Persistent Volume Claim ===
+Original UID: 71ef812c-a36a-464f-a1c4-1b1f4b261d6a
+Current UID:  a5fe1782-b755-4381-b3fd-ec1c62e67090
+ClaimRef UID: a5fe1782-b755-4381-b3fd-ec1c62e67090
+Namespace:    project
+Status:       Bound
+
+=== Image SHA-256 ===
+Original: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Backup:   15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Node:     15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Pod:      15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+
+=== Validation ===
+PASS: Original PersistentVolume preserved.
+PASS: New PersistentVolumeClaim created.
+PASS: PersistentVolume references the new claim.
+PASS: Target namespace verified.
+PASS: Both storage resources are Bound.
+PASS: All four SHA-256 values match.
+
+PASS: Storage migration completed without image data loss.

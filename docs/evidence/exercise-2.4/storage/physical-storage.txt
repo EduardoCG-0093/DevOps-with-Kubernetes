@@ -1,0 +1,15 @@
+=== Exercise 2.4 - Physical Storage ===
+Tue Dec 29 04:45:51 AM UTC 2026
+
+=== Storage Node ===
+k3d-dwk-agent-1
+
+=== Physical Cache Directory ===
+total 80
+drwxrws--- 2 10001 10001  4096 Dec 29 03:52 .
+drwxr-xr-x 3     0     0  4096 Dec 25 04:14 ..
+-rw-rw-r-- 1 10001 10001     0 Dec 25 05:52 .snapshot.lock
+-rw------- 1 10001 10001 73218 Dec 29 03:52 snapshot-660.jpg
+
+=== Physical Image Integrity ===
+15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9  /var/lib/dwk/storage/sentinel-images/snapshot-660.jpg

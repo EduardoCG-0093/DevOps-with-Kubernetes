@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "text": "Deploy Sentinel to the project namespace"
+    },
+    {
+        "id": 2,
+        "text": "Verify persistent storage migration"
+    },
+    {
+        "id": 3,
+        "text": "Validate cross-namespace communication"
+    }
+]

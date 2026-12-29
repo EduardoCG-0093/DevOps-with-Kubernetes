@@ -1,0 +1,8 @@
+Backup verified: snapshot-660.jpg 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+Node SHA-256: 15ca5de833814a1618be6ef493add5337c3a1e177dba319a037c996a2950f6c9
+PV: Bound claim: default sentinel-images-pvc
+default todo count: 0
+project todo count: 0
+persistentvolume/sentinel-images-pv patched
+PASS: preflight complete
+Preview only. No changes.
