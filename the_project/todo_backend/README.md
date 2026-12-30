@@ -60,3 +60,20 @@ Both instances started empty. Three tasks created through the browser reached on
 ![Backend comparison before cleanup](../../docs/screenshots/exercise-2.4-backend-independence.png)
 
 [Request log](../../docs/evidence/exercise-2.4/networking/backend-browser-requests.txt) · [Final HTTP check](../../docs/evidence/exercise-2.4/networking/final-http-validation.txt)
+
+## Exercise 2.6 — Runtime configuration
+
+The [Deployment](manifests/deployment.yaml) imports [todo-settings](../manifests/configmap.yaml). Gunicorn binds to `HOST` and `PORT` at startup. The Deployment sets `GUNICORN_WORKERS=1` and `GUNICORN_THREADS=4`. Keep one worker and one replica while tasks live in process memory.
+
+Flask registers GET and POST at `TODO_PATH`. The API limits request bodies to `MAX_CONTENT_LENGTH` bytes and validates task text in UTF-16 code units against `TODO_MAX_LENGTH`. An oversized body returns 413. An invalid text length returns 400.
+
+```bash
+uv run --project the_project --locked python -B the_project/todo_backend/tests/test_todos.py
+kubectl --context k3d-dwk -n project exec deployment/todo-backend -- printenv TODO_PATH TODO_MAX_LENGTH PORT
+```
+
+The [local boundary test](../../docs/evidence/exercise-2.6/application/dynamic-character-limit.txt) verified that only the two valid submissions were added. The proxy and backend returned the same five tasks. Kubernetes used a separate in-memory list.
+
+![Local task length checks](../../docs/screenshots/exercise-2.6-dynamic-character-limit.png)
+
+[Run both services](../README.md#exercise-26--the-project-step-10) · [Backend tests](../../docs/evidence/exercise-2.6/application/backend-tests.txt) · [All evidence](../../docs/evidence/exercise-2.6/)

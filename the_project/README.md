@@ -6,9 +6,9 @@ A Python-based web application developed as part of the University of Helsinki's
 
 Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend keeps tasks in memory. Both applications run in the [project namespace](../docs/architecture/namespace-organization.md).
 
-[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9)
+[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9) · [Step 10](#exercise-26--the-project-step-10)
 
-For the current setup, see [Step 9](#exercise-24--the-project-step-9). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
+For the current setup, see [Step 10](#exercise-26--the-project-step-10). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
 
 ## Exercise 1.2 — The Project, Step 1
 
@@ -867,3 +867,78 @@ The tasks reside in backend memory. Restarting that process clears them. Only th
 ![Final distribution across namespaces](../docs/screenshots/exercise-2.4-namespace-architecture.png)
 
 [Backend checks](todo_backend/README.md#exercise-24--backend-in-project) · [Evidence](../docs/evidence/exercise-2.4/) · [Release notes](../docs/releases/2.4.md)
+
+## Exercise 2.6 — The Project, Step 10
+
+Sentinel and the Todo Backend load their runtime settings from the environment. In the `project` namespace both Deployments import [todo-settings](manifests/configmap.yaml) with `envFrom`. The ConfigMap supplies `HOST`, `PORT`, `TODO_PATH`, `TODO_MAX_LENGTH` and `MAX_CONTENT_LENGTH`.
+
+The [frontend Deployment](manifests/deployment.yaml) sets the public and repository URLs, image source, cache directory, image constraints, timeouts, retry intervals and version. Flask renders the API path and timing values into HTML data attributes. JavaScript reads them from the page and uses the input's `maxLength`. The [backend](todo_backend/README.md#exercise-26--runtime-configuration) enforces the same limit independently.
+
+### Run locally
+
+From the repository root, run each block in a separate Bash terminal. The [local example](local.env.example) configures loopback addresses. The development proxy sends API requests from the frontend to the backend.
+
+```bash
+(
+    set -ea
+    source the_project/local.env.example
+    HOST="$TODO_BACKEND_HOST"
+    PORT="$TODO_BACKEND_PORT"
+    set +a
+    uv run --project the_project --locked python -B the_project/todo_backend/main.py
+)
+```
+
+```bash
+(
+    set -ea
+    source the_project/local.env.example
+    set +a
+    uv run --project the_project --locked the-project
+)
+```
+
+Open http://127.0.0.1:9094/ with the example settings. To reproduce the alternative run, override the following values after sourcing the file and before `set +a`. Set the backend overrides before assigning its `PORT`.
+
+| Setting | Local experiment | Kubernetes |
+| --- | --- | --- |
+| Frontend `PORT` | 9194 | 8080 |
+| Backend `PORT` | 9195 | 8080 |
+| Local `TODO_BACKEND_PORT` in both shells | 9195 | Traefik routes API requests |
+| `TODO_PATH` in both shells | /tasks | /todos |
+| `TODO_MAX_LENGTH` in both shells | 80 | 140 |
+| Frontend `PUBLIC_URL` | http://127.0.0.1:9194/ | http://sentinel.localhost:8081/ |
+| Frontend `TODO_RETRY_MS` | 3000 | 5000 |
+| Frontend `IMAGE_SIZE` | 800 | 1200 |
+| Frontend `IMAGE_CACHE_TTL` | 120 | 600 |
+
+For the alternative image size, use a separate frontend cache with `IMAGE_CACHE_DIR=$(mktemp -d)`. The local API accepted 79 and 80 characters and rejected 81. The [JPEG check](../docs/evidence/exercise-2.6/application/dynamic-image-size.txt) decoded an 800 × 800 image. Both local servers returned 404 for the previous route.
+
+![Sentinel running with the alternative settings](../docs/screenshots/exercise-2.6-sentinel-alternative.png)
+
+### Test and deploy
+
+Use the existing dwk lab from Step 9 with the image claim bound in `project`. Replacing the backend clears its in-memory tasks. The [recorded deployment](../docs/evidence/exercise-2.6/kubernetes/deployment.txt) started with an empty list.
+
+```bash
+uv run --project the_project --locked python -B the_project/todo_backend/tests/test_todos.py
+uv run --project the_project --locked python -B the_project/tests/test_runtime_config.py
+docker build -t todo-app:2.6 the_project
+docker build -t todo-backend:2.6 the_project/todo_backend
+k3d image import todo-app:2.6 todo-backend:2.6 -c dwk
+K=(kubectl --context k3d-dwk -n project)
+"${K[@]}" apply -f the_project/manifests/configmap.yaml
+"${K[@]}" apply -f the_project/todo_backend/manifests/
+"${K[@]}" rollout status deployment/todo-backend --timeout=120s
+"${K[@]}" apply -f the_project/manifests/
+"${K[@]}" rollout status deployment/todo-app --timeout=120s
+bash scripts/cluster-health.sh --all
+```
+
+After changing ConfigMap values, replace the affected Pods to reload their environment. Keep the API path aligned with the [Ingress](manifests/ingress.yaml) and the listening ports aligned with the named container ports. The lab health check expects the deployed settings in the right column above.
+
+Open [Sentinel](http://sentinel.localhost:8081/), create a task and reload. The [health check](../docs/evidence/exercise-2.6/operations/cluster-health.txt) found one valid task, a 140-character form and the mounted cache with a 600-second TTL.
+
+![Sentinel 2.6 through Traefik](../docs/screenshots/exercise-2.6-sentinel-ingress.png)
+
+[Runtime settings](../docs/evidence/exercise-2.6/kubernetes/runtime-environment.txt) · [All evidence](../docs/evidence/exercise-2.6/) · [Release notes](../docs/releases/2.6.md)

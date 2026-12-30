@@ -19,6 +19,8 @@ and practical exercises.
 
 **[Exercise 2.5 — Documentation and ConfigMaps](log_output/README.md#exercise-25--documentation-and-configmaps)** · [ConfigMap](log_output/manifests/configmap.yaml) · [Evidence](docs/evidence/exercise-2.5/) · [Release notes](docs/releases/2.5.md)
 
+**[Exercise 2.6 — The Project, Step 10](the_project/README.md#exercise-26--the-project-step-10)** · [Shared settings](the_project/manifests/configmap.yaml) · [Evidence](docs/evidence/exercise-2.6/) · [Release notes](docs/releases/2.6.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -85,6 +87,7 @@ and practical exercises.
 | 2.3 | Keep them separated | [Exercise 2.3](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.3/log_output) |
 | 2.4 | The Project, Step 9 | [Exercise 2.4](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.4/the_project) |
 | 2.5 | Documentation and ConfigMaps | [Exercise 2.5](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.5/log_output) |
+| 2.6 | The Project, Step 10 | [Exercise 2.6](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.6/the_project) |
 
 ## Technical Documentation
 
