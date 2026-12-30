@@ -1,0 +1,68 @@
+PASS: Backend empty.
+=== ConfigMap ===
+configmap/todo-settings created
+=== Backend ===
+deployment.apps/todo-backend configured
+service/todo-backend-svc unchanged
+Waiting for deployment "todo-backend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-backend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-backend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "todo-backend" successfully rolled out
+=== Frontend ===
+configmap/todo-settings unchanged
+Warning: resource deployments/todo-app is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+deployment.apps/todo-app configured
+Warning: resource ingresses/todo-app-ingress is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+ingress.networking.k8s.io/todo-app-ingress configured
+Warning: resource persistentvolumeclaims/sentinel-images-pvc is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+persistentvolumeclaim/sentinel-images-pvc configured
+Warning: resource services/todo-app-svc is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+service/todo-app-svc configured
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+deployment "todo-app" successfully rolled out
+=== Final State ===
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS     IMAGES             SELECTOR
+deployment.apps/todo-app       1/1     1            1           19h   todo-app       todo-app:2.6       app=todo-app
+deployment.apps/todo-backend   1/1     1            1           19h   todo-backend   todo-backend:2.6   app=todo-backend
+
+NAME                                READY   STATUS        RESTARTS       AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+pod/todo-app-6d9f987f8c-nzt4l       1/1     Terminating   2 (164m ago)   19h   10.42.1.77   k3d-dwk-agent-1    <none>           <none>
+pod/todo-app-744d74b574-hn7vv       1/1     Running       0              3s    10.42.1.79   k3d-dwk-agent-1    <none>           <none>
+pod/todo-backend-84c44dd75b-9wrz6   1/1     Running       0              5s    10.42.0.40   k3d-dwk-server-0   <none>           <none>
+
+NAME                                        STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 19h   Filesystem
+Name:         todo-settings
+Namespace:    project
+Labels:       <none>
+Annotations:  <none>
+
+Data
+====
+HOST:
+----
+0.0.0.0
+
+MAX_CONTENT_LENGTH:
+----
+4096
+
+PORT:
+----
+8080
+
+TODO_MAX_LENGTH:
+----
+140
+
+TODO_PATH:
+----
+/todos
+
+
+BinaryData
+====
+
+Events:  <none>

@@ -1,0 +1,25 @@
+=== Exercise 2.6 - Dynamic Character Limit ===
+
+PASS: Backend available
+PASS: Initial JSON list received
+Initial tasks: 3
+
+PASS: Length 79 through proxy HTTP 201
+PASS: Length 79 preserved
+PASS: Length 80 through proxy HTTP 201
+PASS: Length 80 preserved
+PASS: Length 81 through proxy HTTP 400
+
+PASS: Direct backend rejects 81 characters
+PASS: Direct backend rejects Empty input
+PASS: Direct backend rejects Whitespace input
+PASS: Direct backend rejects 82 UTF-16 units
+
+PASS: Final backend response
+PASS: Only valid tasks persisted
+PASS: Final proxy response
+PASS: Frontend and backend data match
+
+Initial tasks: 3
+Final tasks: 5
+PASS: Dynamic character limit verified.

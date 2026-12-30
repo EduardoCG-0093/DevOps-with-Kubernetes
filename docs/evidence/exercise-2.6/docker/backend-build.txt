@@ -1,0 +1,41 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 395B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 51B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/4] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#4 resolve docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.75kB 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] RUN pip install --no-cache-dir Flask==3.1.3 gunicorn==23.0.0
+#7 CACHED
+
+#8 [4/4] COPY --chmod=0444 main.py .
+#8 DONE 0.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:4a428991c7130b18bf113c9163d864c7c1b6f6ad3110a791bc2cdbe5bfb90ef8 0.0s done
+#9 exporting config sha256:128ab4fdfc10284f2fdd1c88b65b5075f9f87e9054bee0d4c8353659ae3c2b62 0.0s done
+#9 exporting attestation manifest sha256:5c7abe12496397998b0df6747c7150a65db23f06b5a0e364a48cfc22ee7d7dba 0.0s done
+#9 exporting manifest list sha256:7c0f6598b638ed163e5b367fbc28d409e4075b1bfc295b3704c13a9232d3193a
+#9 exporting manifest list sha256:7c0f6598b638ed163e5b367fbc28d409e4075b1bfc295b3704c13a9232d3193a 0.0s done
+#9 naming to docker.io/library/todo-backend:2.6 done
+#9 unpacking to docker.io/library/todo-backend:2.6 0.0s done
+#9 DONE 0.4s

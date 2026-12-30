@@ -1,0 +1,5 @@
+=== Exercise 2.6 - Container Images ===
+
+=== todo-app:2.6 ===
+
+template parsing error: template: :6:29: executing "" at <.Config.ExposedPorts>: map has no entry for key "ExposedPorts"

@@ -1,0 +1,10 @@
+=== Exercise 2.6 - Image Configuration ===
+HTTP status: 200
+Content type: image/jpeg
+Cache: REFRESH
+Picsum ID: 1045
+Remaining TTL: 119999 ms
+Size: 53670 bytes
+Format: JPEG
+Dimensions: (800, 800)
+PASS: Valid 800x800 JPEG received

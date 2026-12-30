@@ -1,0 +1,22 @@
+=== Exercise 2.6 - Alternative Runtime Configuration ===
+Wed Dec 30 12:10:29 AM UTC 2026
+
+=== Frontend Configuration ===
+<body data-todo-path="/tasks" data-timeout-ms="8000"
+      data-retry-ms="3000" data-image-retry="30">
+        <img id="photo" hidden width="800" height="800" alt="Random photograph from Lorem Picsum">
+            <input id="task" type="text" maxlength="80" required
+            <dt>Lifetime</dt><dd>120 s</dd>
+    <aside>DEVOPS WITH KUBERNETES <span>//</span> EXERCISE 2.6</aside>
+
+=== Backend API ===
+[]
+
+=== Frontend Local Proxy ===
+[]
+
+=== Previous API Route ===
+http://127.0.0.1:9195/todos HTTP 404
+http://127.0.0.1:9194/todos HTTP 404
+
+PASS: Both previous API routes are unavailable.

@@ -1,0 +1,57 @@
+=== todo-app:2.6 ===
+ID: sha256:ea8f7d023b7afc6f27b3195b69b5c839e9c0e993640be29d37005694689a641a
+OS: linux
+Architecture: amd64
+User: 10001:10001
+Working directory: /app
+Exposed ports: Not configured
+Command: ['/app/.venv/bin/the-project']
+Size: 260.66 MiB
+
+=== Image Environment Keys ===
+GPG_KEY
+LANG
+PATH
+PYTHONUNBUFFERED
+PYTHON_SHA256
+PYTHON_VERSION
+UV_PYTHON_DOWNLOADS
+
+=== Validation ===
+PASS: Linux OS
+PASS: AMD64 architecture
+PASS: Non-root user
+PASS: Working directory
+PASS: No EXPOSE metadata
+PASS: Startup command
+PASS: Selected runtime settings absent from image ENV
+
+=== todo-backend:2.6 ===
+ID: sha256:7c0f6598b638ed163e5b367fbc28d409e4075b1bfc295b3704c13a9232d3193a
+OS: linux
+Architecture: amd64
+User: 10001:10001
+Working directory: /app
+Exposed ports: Not configured
+Command: ['sh', '-ec', 'exec gunicorn --bind "${HOST:?}:${PORT:?}" --workers "${GUNICORN_WORKERS:?}" --threads "${GUNICORN_THREADS:?}" --access-logfile - main:app']
+Size: 177.70 MiB
+
+=== Image Environment Keys ===
+GPG_KEY
+LANG
+PATH
+PYTHONDONTWRITEBYTECODE
+PYTHONUNBUFFERED
+PYTHON_SHA256
+PYTHON_VERSION
+
+=== Validation ===
+PASS: Linux OS
+PASS: AMD64 architecture
+PASS: Non-root user
+PASS: Working directory
+PASS: No EXPOSE metadata
+PASS: Startup command
+PASS: Selected runtime settings absent from image ENV
+
+PASS: Both container images validated.

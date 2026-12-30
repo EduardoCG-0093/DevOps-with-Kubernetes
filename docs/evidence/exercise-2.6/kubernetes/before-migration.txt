@@ -1,0 +1,39 @@
+=== Exercise 2.6 - Before Configuration Migration ===
+Wed Dec 30 12:04:55 AM UTC 2026
+
+=== Deployments ===
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS     IMAGES             SELECTOR
+todo-app       1/1     1            1           19h   todo-app       todo-app:2.2       app=todo-app
+todo-backend   1/1     1            1           19h   todo-backend   todo-backend:2.2   app=todo-backend
+
+=== Pods ===
+NAME                            READY   STATUS    RESTARTS       AGE   IP            NODE              NOMINATED NODE   READINESS GATES
+todo-app-6d9f987f8c-nzt4l       1/1     Running   2 (142m ago)   19h   10.42.1.77    k3d-dwk-agent-1   <none>           <none>
+todo-backend-7fc5b77c75-j584t   1/1     Running   4              19h   10.42.2.107   k3d-dwk-agent-0   <none>           <none>
+
+=== Services ===
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+todo-app-svc       ClusterIP   10.43.76.76     <none>        80/TCP    19h
+todo-backend-svc   ClusterIP   10.43.151.173   <none>        80/TCP    19h
+
+=== ConfigMaps ===
+NAME               DATA   AGE
+kube-root-ca.crt   1      19h
+
+=== Persistent Storage ===
+NAME                  STATUS   VOLUME               CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+sentinel-images-pvc   Bound    sentinel-images-pv   1Gi        RWO            dwk-local      <unset>                 19h
+
+=== Current Frontend Configuration ===
+# Deployment todo-app, container todo-app
+HOST=0.0.0.0
+PORT=8080
+EXERCISE_VERSION=2.4
+ACCESS_METHOD=ingress
+PUBLIC_URL=http://sentinel.localhost:8081/
+IMAGE_CACHE_DIR=/data/images
+IMAGE_CACHE_TTL=600
+IMAGE_TIMEOUT=10
+
+=== Current Backend Configuration ===
+# Deployment todo-backend, container todo-backend

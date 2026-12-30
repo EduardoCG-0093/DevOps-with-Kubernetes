@@ -1,0 +1,29 @@
+=== Alternative Backend Tasks ===
+[
+    {
+        "id": 1,
+        "text": "Deploy Sentinel with external configuration"
+    },
+    {
+        "id": 2,
+        "text": "Validate the alternative API endpoint"
+    },
+    {
+        "id": 3,
+        "text": "Verify runtime configuration without rebuilding"
+    }
+]
+
+=== Alternative Image Configuration ===
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.13.18
+Date: Wed, 30 Dec 2026 00:12:19 GMT
+Content-Type: image/jpeg
+Content-Length: 94575
+Cache-Control: no-store
+X-Image-Cache: HIT
+X-Picsum-Id: 819
+X-Saved-At: 1798589434.6857297
+X-Remaining-Ms: 15650
+X-Retry-Seconds: 30
+Connection: close

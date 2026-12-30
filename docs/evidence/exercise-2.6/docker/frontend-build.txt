@@ -1,0 +1,88 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 413B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.15
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.9s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.15
+#2 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 372B 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [stage-0 1/8] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#6 resolve docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f 0.1s done
+#6 DONE 0.1s
+
+#7 FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027
+#7 resolve ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 65.17kB 0.2s done
+#5 DONE 0.2s
+
+#8 [stage-0 2/8] COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /usr/local/bin/
+#8 CACHED
+
+#9 [stage-0 3/8] WORKDIR /app
+#9 CACHED
+
+#10 [stage-0 4/8] COPY pyproject.toml uv.lock ./
+#10 CACHED
+
+#11 [stage-0 5/8] RUN uv sync --locked --no-dev --no-install-project
+#11 0.718 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#11 0.718 Creating virtual environment at: .venv
+#11 0.726 Resolved 9 packages in 2ms
+#11 0.830 Downloading pillow (6.8MiB)
+#11 1.065  Downloaded pillow
+#11 1.066 Prepared 8 packages in 337ms
+#11 1.080 Installed 8 packages in 13ms
+#11 1.080  + blinker==1.9.0
+#11 1.080  + click==8.5.1
+#11 1.080  + flask==3.1.3
+#11 1.080  + itsdangerous==2.2.0
+#11 1.080  + jinja2==3.1.6
+#11 1.080  + markupsafe==3.0.4
+#11 1.080  + pillow==13.0.0
+#11 1.080  + werkzeug==3.1.9
+#11 DONE 1.2s
+
+#12 [stage-0 6/8] COPY README.md ./
+#12 DONE 0.1s
+
+#13 [stage-0 7/8] COPY src/ ./src/
+#13 DONE 0.1s
+
+#14 [stage-0 8/8] RUN uv sync --locked --no-dev --no-editable
+#14 0.554 Resolved 9 packages in 1ms
+#14 0.556    Building the-project @ file:///app
+#14 0.561       Built the-project @ file:///app
+#14 0.568 Prepared 1 package in 13ms
+#14 0.572 Installed 1 package in 4ms
+#14 0.572  + the-project==0.1.0 (from file:///app)
+#14 DONE 0.6s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.2s done
+#15 exporting manifest sha256:bad19a24790cf67642b20450f99e9f354c17b262f2e026a2612eac337f233de1 0.0s done
+#15 exporting config sha256:0bb4d9c9d316df7ccc71aacabe2357b5bb2a7045357594ee2c9daf13235864ac 0.0s done
+#15 exporting attestation manifest sha256:821460c243e5db3f2eca1f367dcb7e01961cb146793fa3618bd9bab8ae1b0b22
+#15 exporting attestation manifest sha256:821460c243e5db3f2eca1f367dcb7e01961cb146793fa3618bd9bab8ae1b0b22 0.0s done
+#15 exporting manifest list sha256:ea8f7d023b7afc6f27b3195b69b5c839e9c0e993640be29d37005694689a641a 0.0s done
+#15 naming to docker.io/library/todo-app:2.6 done
+#15 unpacking to docker.io/library/todo-app:2.6
+#15 unpacking to docker.io/library/todo-app:2.6 0.4s done
+#15 DONE 1.8s

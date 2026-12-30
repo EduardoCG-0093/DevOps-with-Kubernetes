@@ -1,0 +1,29 @@
+=== Exercise 2.6 - Configuration Audit ===
+the_project/Dockerfile:9:    PORT=8080
+the_project/Dockerfile:20:EXPOSE 8080
+the_project/src/the_project/__init__.py:11:PORT = int(os.getenv("PORT", "8080"))
+the_project/src/the_project/__init__.py:12:VERSION = os.getenv("EXERCISE_VERSION", "2.2")
+the_project/src/the_project/__init__.py:13:METHOD = os.getenv("ACCESS_METHOD", "local").strip().lower()
+the_project/src/the_project/__init__.py:14:URL = os.getenv("PUBLIC_URL", f"http://127.0.0.1:{PORT}/")
+the_project/src/the_project/__init__.py:20:if METHOD != "local" and not os.getenv("PUBLIC_URL"):
+the_project/src/the_project/__init__.py:28:        if request.method == "POST" and (request.content_length or 0) > 4096:
+the_project/src/the_project/__init__.py:30:        conn = HTTPConnection("127.0.0.1", 9095, timeout=4)
+the_project/src/the_project/__init__.py:87:    app.run(host=os.getenv("HOST", "0.0.0.0"), port=PORT)
+the_project/src/the_project/image_cache.py:18:URL = "https://picsum.photos/1200"
+the_project/src/the_project/image_cache.py:46:            if image.size != (1200, 1200):
+the_project/src/the_project/image_cache.py:47:                raise ValueError("Expected a 1200 x 1200 image")
+the_project/src/the_project/image_cache.py:68:        self.directory = Path(directory or os.getenv("IMAGE_CACHE_DIR", "/data/images"))
+the_project/src/the_project/image_cache.py:69:        self.ttl = int(os.getenv("IMAGE_CACHE_TTL", "600") if ttl is None else ttl)
+the_project/src/the_project/image_cache.py:70:        self.timeout = int(os.getenv("IMAGE_TIMEOUT", "10") if timeout is None else timeout)
+the_project/src/the_project/static/js/sentinel.js:46:    cache: "no-store", signal: AbortSignal.timeout(8000), ...options
+the_project/src/the_project/static/js/sentinel.js:63:    setTimeout(loadTodos, 5000);
+the_project/src/the_project/templates/index.html:15:      <a href="https://github.com/EduardoCG-0093/DevOps-with-Kubernetes">Repository ↗</a>
+the_project/src/the_project/templates/index.html:30:        <img id="photo" hidden width="1200" height="1200" alt="Random photograph from Lorem Picsum">
+the_project/src/the_project/templates/index.html:50:            <span id="count">0 / 140</span>
+the_project/src/the_project/templates/index.html:51:            <input id="task" type="text" maxlength="140" required
+the_project/todo_backend/Dockerfile:7:EXPOSE 8080
+the_project/todo_backend/Dockerfile:8:CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "1", "--threads", "4", "--access-logfile", "-", "main:app"]
+the_project/todo_backend/main.py:10:    app.config["MAX_CONTENT_LENGTH"] = 4096
+the_project/todo_backend/main.py:36:        if length > 140:
+the_project/todo_backend/main.py:37:            return jsonify(error="Use at most 140 characters."), 400
+the_project/todo_backend/main.py:49:    app.run(host="127.0.0.1", port=int(os.getenv("PORT", "9095")))

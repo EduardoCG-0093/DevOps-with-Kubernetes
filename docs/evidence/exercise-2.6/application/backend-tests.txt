@@ -1,0 +1,11 @@
+test_bad_input (__main__.TodoTests.test_bad_input) ... ok
+test_concurrent (__main__.TodoTests.test_concurrent) ... ok
+test_limit (__main__.TodoTests.test_limit) ... ok
+test_restart (__main__.TodoTests.test_restart) ... ok
+test_roundtrip (__main__.TodoTests.test_roundtrip) ... ok
+test_runtime_settings (__main__.TodoTests.test_runtime_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.103s
+
+OK
