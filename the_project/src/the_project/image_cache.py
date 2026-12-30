@@ -15,9 +15,13 @@ from uuid import uuid4
 
 from PIL import Image
 
-URL = "https://picsum.photos/1200"
-MAX_BYTES = 10 * 1024 * 1024
-RETRY_SECONDS = 30
+SIZE = int(os.environ["IMAGE_SIZE"])
+MAX_BYTES = int(os.environ["IMAGE_MAX_BYTES"])
+RETRY_SECONDS = int(os.environ["IMAGE_RETRY_SECONDS"])
+if min(SIZE, MAX_BYTES, RETRY_SECONDS) < 1:
+    raise ValueError("Image size, byte limit and retry interval must be positive")
+URL = os.environ["IMAGE_SOURCE_URL"].rstrip("/") + f"/{SIZE}"
+USER_AGENT = os.environ["IMAGE_USER_AGENT"]
 logger = logging.getLogger(__name__)
 
 
@@ -43,8 +47,8 @@ def validate(data):
         raise ValueError("Empty, oversized or incomplete JPEG")
     try:
         with Image.open(BytesIO(data), formats=["JPEG"]) as image:
-            if image.size != (1200, 1200):
-                raise ValueError("Expected a 1200 x 1200 image")
+            if image.size != (SIZE, SIZE):
+                raise ValueError(f"Expected a {SIZE} x {SIZE} image")
             image.load()
     except (OSError, SyntaxError, Image.DecompressionBombError) as error:
         raise ValueError("Invalid JPEG") from error
@@ -52,7 +56,7 @@ def validate(data):
 
 def download(timeout):
     request = Request(f"{URL}?random={uuid4().hex}",
-                      headers={"User-Agent": "Sentinel-DWK/1.12"})
+                      headers={"User-Agent": USER_AGENT})
     with urlopen(request, timeout=timeout) as response:
         if response.status != 200 or response.headers.get_content_type() != "image/jpeg":
             raise ValueError("Unexpected Picsum response")
@@ -65,9 +69,9 @@ def download(timeout):
 
 class ImageCache:
     def __init__(self, directory=None, ttl=None, timeout=None):
-        self.directory = Path(directory or os.getenv("IMAGE_CACHE_DIR", "/data/images"))
-        self.ttl = int(os.getenv("IMAGE_CACHE_TTL", "600") if ttl is None else ttl)
-        self.timeout = int(os.getenv("IMAGE_TIMEOUT", "10") if timeout is None else timeout)
+        self.directory = Path(directory or os.environ["IMAGE_CACHE_DIR"])
+        self.ttl = int(os.environ["IMAGE_CACHE_TTL"] if ttl is None else ttl)
+        self.timeout = int(os.environ["IMAGE_TIMEOUT"] if timeout is None else timeout)
         if self.ttl <= 0 or self.timeout <= 0:
             raise ValueError("TTL and timeout must be positive")
 

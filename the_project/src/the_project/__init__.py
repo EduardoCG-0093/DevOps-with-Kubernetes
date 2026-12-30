@@ -4,14 +4,25 @@ from http.client import HTTPConnection, HTTPException
 
 from flask import Flask, Response, render_template, request
 
-from .image_cache import ImageCache, ImageUnavailable, RETRY_SECONDS
+from .image_cache import ImageCache, ImageUnavailable, RETRY_SECONDS, SIZE
 
 app = Flask(__name__)
 
-PORT = int(os.getenv("PORT", "8080"))
-VERSION = os.getenv("EXERCISE_VERSION", "2.2")
-METHOD = os.getenv("ACCESS_METHOD", "local").strip().lower()
-URL = os.getenv("PUBLIC_URL", f"http://127.0.0.1:{PORT}/")
+HOST = os.environ["HOST"]
+PORT = int(os.environ["PORT"])
+VERSION = os.environ["EXERCISE_VERSION"]
+METHOD = os.environ["ACCESS_METHOD"].strip().lower()
+URL = os.environ["PUBLIC_URL"]
+REPOSITORY = os.environ["REPOSITORY_URL"]
+TODO_PATH = os.environ["TODO_PATH"]
+LIMIT = int(os.environ["TODO_MAX_LENGTH"])
+TIMEOUT_MS = int(os.environ["TODO_TIMEOUT_MS"])
+RETRY_MS = int(os.environ["TODO_RETRY_MS"])
+app.config["MAX_CONTENT_LENGTH"] = int(os.environ["MAX_CONTENT_LENGTH"])
+if not HOST or not 1 <= PORT <= 65535 or min(LIMIT, TIMEOUT_MS, RETRY_MS, app.config["MAX_CONTENT_LENGTH"]) < 1:
+    raise ValueError("Invalid runtime settings")
+if not TODO_PATH.startswith("/") or TODO_PATH.startswith("//") or chr(92) in TODO_PATH:
+    raise ValueError("Expected a same-origin TODO_PATH")
 
 cache = ImageCache()
 
@@ -21,15 +32,17 @@ if METHOD != "local" and not os.getenv("PUBLIC_URL"):
     raise ValueError("Set PUBLIC_URL to the browser URL for Kubernetes access")
 
 
-# Local development only. In Kubernetes Traefik routes /todos directly.
+# In Kubernetes, Traefik routes the API path directly to the backend.
 if METHOD == "local":
-    @app.route("/todos", methods=["GET", "POST"])
+    backend_host = os.environ["TODO_BACKEND_HOST"]
+    backend_port = int(os.environ["TODO_BACKEND_PORT"])
+    proxy_timeout = int(os.environ["TODO_PROXY_TIMEOUT"])
+
+    @app.route(TODO_PATH, methods=["GET", "POST"])
     def local_todos():
-        if request.method == "POST" and (request.content_length or 0) > 4096:
-            return {"error": "Payload too large."}, 413
-        conn = HTTPConnection("127.0.0.1", 9095, timeout=4)
+        conn = HTTPConnection(backend_host, backend_port, timeout=proxy_timeout)
         try:
-            conn.request(request.method, "/todos", body=request.get_data(),
+            conn.request(request.method, TODO_PATH, body=request.get_data(),
                          headers={"Content-Type": request.content_type or "text/plain"})
             reply = conn.getresponse()
             return Response(reply.read(), status=reply.status,
@@ -50,6 +63,8 @@ def home():
         method=METHOD,
         public_url=URL,
         ttl=cache.ttl,
+        repository=REPOSITORY, image_size=SIZE, image_retry=RETRY_SECONDS,
+        todo_path=TODO_PATH, todo_limit=LIMIT, timeout_ms=TIMEOUT_MS, retry_ms=RETRY_MS,
     )
 
 
@@ -84,4 +99,4 @@ def favicon():
 
 def main():
     print(f"Server started in port {PORT}", flush=True)
-    app.run(host=os.getenv("HOST", "0.0.0.0"), port=PORT)
+    app.run(host=HOST, port=PORT)

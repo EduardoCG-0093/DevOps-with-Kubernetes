@@ -7,12 +7,13 @@
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body data-todo-path="{{ todo_path }}" data-timeout-ms="{{ timeout_ms }}"
+      data-retry-ms="{{ retry_ms }}" data-image-retry="{{ image_retry }}">
   <header>
     <nav aria-label="Project">
       <img width="29" height="32" alt="" src="{{ url_for('static', filename='images/favicon.svg') }}">
       <strong>Sentinel</strong><span class="divider">/</span> Todo App
-      <a href="https://github.com/EduardoCG-0093/DevOps-with-Kubernetes">Repository ↗</a>
+      <a href="{{ repository }}">Repository ↗</a>
     </nav>
   </header>
   <main>
@@ -27,7 +28,7 @@
     <div class="grid">
       <figure class="panel" data-url="{{ url_for('image') }}">
         <div id="placeholder" role="status">Loading snapshot…</div>
-        <img id="photo" hidden width="1200" height="1200" alt="Random photograph from Lorem Picsum">
+        <img id="photo" hidden width="{{ image_size }}" height="{{ image_size }}" alt="Random photograph from Lorem Picsum">
         <noscript>
           <style>#placeholder,.interactive,.details { display:none }</style>
           <img src="{{ url_for('image') }}" alt="Random photograph from Lorem Picsum">
@@ -47,8 +48,8 @@
           <progress aria-label="Tasks completed" value="0" max="1"></progress>
           <form id="composer" autocomplete="off">
             <label for="task">New todo</label>
-            <span id="count">0 / 140</span>
-            <input id="task" type="text" maxlength="140" required
+            <span id="count">0 / {{ todo_limit }}</span>
+            <input id="task" type="text" maxlength="{{ todo_limit }}" required
                    placeholder="What needs doing?" aria-describedby="count task-note">
             <button type="submit" disabled>Send</button>
           </form>

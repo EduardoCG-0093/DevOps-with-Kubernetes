@@ -1,5 +1,6 @@
 "use strict";
 
+const settings = document.body.dataset;
 const select = selector => document.querySelector(selector);
 const composer = select("#composer");
 const task = select("#task");
@@ -42,8 +43,8 @@ function showHint() {
 }
 
 async function requestTodos(options = {}) {
-  const response = await fetch("/todos", {
-    cache: "no-store", signal: AbortSignal.timeout(8000), ...options
+  const response = await fetch(settings.todoPath, {
+    cache: "no-store", signal: AbortSignal.timeout(Number(settings.timeoutMs)), ...options
   });
   if (!response.ok) throw new Error("HTTP " + response.status);
   return response.json();
@@ -59,8 +60,8 @@ async function loadTodos() {
     updateProgress();
     updateComposer();
   } catch {
-    taskNote.textContent = "Cannot load todos. Retrying in 5 seconds…";
-    setTimeout(loadTodos, 5000);
+    taskNote.textContent = `Cannot load todos. Retrying in ${Number(settings.retryMs) / 1000} seconds…`;
+    setTimeout(loadTodos, Number(settings.retryMs));
   }
 }
 
@@ -117,11 +118,11 @@ async function loadSnapshot() {
   if (busy || document.hidden) return;
   busy = true;
   let candidate;
-  let retry = 30;
+  let retry = Number(settings.imageRetry);
   try {
     const response = await fetch(select("figure").dataset.url, {cache: "no-store"});
     const header = name => response.headers.get(name);
-    retry = Number(header("Retry-After") || header("X-Retry-Seconds")) || 30;
+    retry = Number(header("Retry-After") || header("X-Retry-Seconds")) || retry;
     if (!response.ok || header("Content-Type") !== "image/jpeg") throw Error("Unavailable");
     const received = Date.now();
     const blob = await response.blob();

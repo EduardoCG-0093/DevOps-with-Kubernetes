@@ -5,8 +5,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /usr/local/bin/
 WORKDIR /app
 
 ENV UV_PYTHON_DOWNLOADS=0 \
-    PYTHONUNBUFFERED=1 \
-    PORT=8080
+    PYTHONUNBUFFERED=1
 
 COPY pyproject.toml uv.lock ./
 
@@ -16,8 +15,6 @@ COPY README.md ./
 COPY src/ ./src/
 
 RUN uv sync --locked --no-dev --no-editable
-
-EXPOSE 8080
 
 USER 10001:10001
 
