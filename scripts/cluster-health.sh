@@ -137,7 +137,7 @@ check_todo() {
         echo "Unexpected Sentinel version or missing snapshot UI." >&2
         return 1
     fi
-    if [[ $version == 1.13 || $version == 2.2 || $version == 2.4 ]]; then
+    if [[ $version == 1.13 || $version == 2.2 || $version == 2.4 || $version == 2.6 ]]; then
         if [[ $body != *'<form id="composer"'* ||
               $body != *'<input id="task" type="text" maxlength="140" required'* ||
               $body != *'type="submit" disabled>Send</button>'* ||
