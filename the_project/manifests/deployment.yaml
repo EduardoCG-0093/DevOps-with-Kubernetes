@@ -4,7 +4,7 @@ metadata:
   namespace: project
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 2.4 - Run Sentinel in the project namespace"
+    kubernetes.io/change-cause: "Exercise 2.6 - Configure Sentinel at runtime"
 spec:
   replicas: 1
 
@@ -35,8 +35,11 @@ spec:
 
       containers:
         - name: todo-app
-          image: todo-app:2.2
+          image: todo-app:2.6
           imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: todo-settings
 
           securityContext:
             allowPrivilegeEscalation: false
@@ -50,14 +53,8 @@ spec:
               protocol: TCP
 
           env:
-            - name: HOST
-              value: "0.0.0.0"
-
-            - name: PORT
-              value: "8080"
-
             - name: EXERCISE_VERSION
-              value: "2.4"
+              value: "2.6"
 
             - name: ACCESS_METHOD
               value: "ingress"
@@ -73,6 +70,23 @@ spec:
 
             - name: IMAGE_TIMEOUT
               value: "10"
+
+            - name: REPOSITORY_URL
+              value: "https://github.com/EduardoCG-0093/DevOps-with-Kubernetes"
+            - name: IMAGE_SOURCE_URL
+              value: "https://picsum.photos"
+            - name: IMAGE_SIZE
+              value: "1200"
+            - name: IMAGE_MAX_BYTES
+              value: "10485760"
+            - name: IMAGE_RETRY_SECONDS
+              value: "30"
+            - name: IMAGE_USER_AGENT
+              value: "Sentinel-DWK/2.6"
+            - name: TODO_TIMEOUT_MS
+              value: "8000"
+            - name: TODO_RETRY_MS
+              value: "5000"
 
           volumeMounts:
             - name: image-cache

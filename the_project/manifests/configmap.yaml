@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-settings
+  namespace: project
+data:
+  HOST: "0.0.0.0"
+  PORT: "8080"
+  TODO_PATH: "/todos"
+  TODO_MAX_LENGTH: "140"
+  MAX_CONTENT_LENGTH: "4096"
