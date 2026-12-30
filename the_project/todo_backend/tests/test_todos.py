@@ -1,14 +1,21 @@
+import os
 import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import create_app
+from unittest.mock import patch
+
+with patch.dict(os.environ, TODO_PATH="/todos", TODO_MAX_LENGTH="140", MAX_CONTENT_LENGTH="4096"):
+    from main import create_app
 
 
 class TodoTests(unittest.TestCase):
     def setUp(self):
+        settings = patch.dict(os.environ, TODO_PATH="/todos", TODO_MAX_LENGTH="140", MAX_CONTENT_LENGTH="4096")
+        settings.start()
+        self.addCleanup(settings.stop)
         self.app = create_app()
         self.client = self.app.test_client()
 
@@ -21,6 +28,14 @@ class TodoTests(unittest.TestCase):
             response = self.app.test_client().get("/todos")
             self.assertEqual(response.json, [result.json])
             self.assertEqual(response.headers["Cache-Control"], "no-store")
+
+    def test_runtime_settings(self):
+        with patch.dict(os.environ, TODO_PATH="/tasks", TODO_MAX_LENGTH="3", MAX_CONTENT_LENGTH="128"):
+            client = create_app().test_client()
+            self.assertEqual(client.get("/todos").status_code, 404)
+            self.assertEqual(client.post("/tasks", json={"text": "abc"}).status_code, 201)
+            self.assertEqual(client.post("/tasks", json={"text": "abcd"}).status_code, 400)
+            self.assertEqual(client.post("/tasks", json={"text": "a"*150}).status_code, 413)
 
     def test_limit(self):
         for value in ["a" * 140, "🚀" * 70]:
