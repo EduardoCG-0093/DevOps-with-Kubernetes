@@ -145,8 +145,14 @@ body=${markdown#*$'\n'}
 [[ $title =~ [^[:space:]] && $body =~ [^[:space:]] ]] || die 'Empty title or notes'
 printf 'Title: %s\nNotes: %s\n' "$title" "$notes"
 if [[ $mode == --dry-run ]]; then
-    git status --short
-    printf '%s\n' "$body" 'Preview only. Publishing requires a clean working tree.'
+    status=$(git status --porcelain --untracked-files=normal) || die 'Git status failed'
+    printf '%s\n' "$body"
+    if [[ -z $status ]]; then
+        echo 'Preview only. Working tree clean.'
+    else
+        printf '%s\n' "$status"
+        echo 'Preview only. Working tree has pending changes. Publishing is blocked.'
+    fi
     exit 0
 fi
 clean
