@@ -1,0 +1,95 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 413B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.8s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.13.15
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 372B 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027
+#6 resolve ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-0 1/8] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#7 resolve docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f 0.1s done
+#7 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 41.90kB 0.2s done
+#5 DONE 0.2s
+
+#8 [stage-0 2/8] COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /usr/local/bin/
+#8 CACHED
+
+#9 [stage-0 3/8] WORKDIR /app
+#9 CACHED
+
+#10 [stage-0 4/8] COPY pyproject.toml uv.lock ./
+#10 CACHED
+
+#11 [stage-0 5/8] RUN uv sync --locked --no-dev --no-install-project
+#11 CACHED
+
+#12 [stage-0 6/8] COPY README.md ./
+#12 DONE 0.1s
+
+#13 [stage-0 7/8] COPY src/ ./src/
+#13 DONE 0.2s
+
+#14 [stage-0 8/8] RUN uv sync --locked --no-dev --no-editable
+#14 0.745 Resolved 9 packages in 1ms
+#14 0.754    Building the-project @ file:///app
+#14 0.760       Built the-project @ file:///app
+#14 0.772 Prepared 1 package in 18ms
+#14 0.776 Installed 1 package in 3ms
+#14 0.776  + the-project==0.1.0 (from file:///app)
+#14 DONE 0.8s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:5e27c9af676dae08ffae6dbd9ab7dc4a1d55f8278ceacc95ea5b170a793c0897 0.0s done
+#15 exporting config sha256:ab0f97b4934c2e457d0de331a3f642364664fc6c6deabd2e37e334012e2b7c2b 0.0s done
+#15 exporting attestation manifest sha256:e3dd29634ebb7a5a05ff7b41a3c4f3dbdf051790a572fe8ef05e22deda0fd210
+#15 exporting attestation manifest sha256:e3dd29634ebb7a5a05ff7b41a3c4f3dbdf051790a572fe8ef05e22deda0fd210 0.0s done
+#15 exporting manifest list sha256:035f86c050c3652ca4f8603191ef0a25ad74b0428739aa474dbdea46eb883bc9 0.0s done
+#15 naming to docker.io/library/todo-app:2.8 done
+#15 unpacking to docker.io/library/todo-app:2.8 0.1s done
+#15 DONE 0.7s
+[36mINFO[0m[0003] Importing image(s) into cluster 'dwk'
+[36mINFO[0m[0004] Starting new tools node...
+[36mINFO[0m[0007] Starting node 'k3d-dwk-tools'
+[36mINFO[0m[0007] Saving 1 image(s) from runtime...
+[36mINFO[0m[0011] Importing images into nodes...
+[36mINFO[0m[0011] Importing images from tarball '/k3d/images/k3d-dwk-images-20270101223136.tar' into node 'k3d-dwk-server-0'...
+[36mINFO[0m[0011] Importing images from tarball '/k3d/images/k3d-dwk-images-20270101223136.tar' into node 'k3d-dwk-agent-1'...
+[36mINFO[0m[0011] Importing images from tarball '/k3d/images/k3d-dwk-images-20270101223136.tar' into node 'k3d-dwk-agent-0'...
+[36mINFO[0m[0015] Removing the tarball(s) from image volume...
+[36mINFO[0m[0017] Removing k3d-tools node...
+[36mINFO[0m[0018] Successfully imported image(s)
+[36mINFO[0m[0018] Successfully imported 1 image(s) into 1 cluster(s)
+deployment.apps/todo-app configured
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+deployment "todo-app" successfully rolled out
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/todo-app       1/1     1            1           3d23h
+deployment.apps/todo-backend   1/1     1            1           3d23h
+
+NAME                             READY   AGE
+statefulset.apps/todo-postgres   1/1     6m58s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-todo-postgres-0   Bound    pvc-b00b1919-8052-4703-9399-4b212948500c   1Gi        RWO            local-path     <unset>                 6m57s
+persistentvolumeclaim/sentinel-images-pvc    Bound    sentinel-images-pv                         1Gi        RWO            dwk-local      <unset>                 3d23h

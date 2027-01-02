@@ -1,0 +1,81 @@
+=== Docker containers: state and restart count ===
+server-0 running 0
+agent-0 running 8
+agent-1 running 2
+serverlb running 0
+=== Kubernetes API: k3d-dwk ===
+https://127.0.0.1:6444
+ok
+NAME               STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-dwk-agent-0    Ready    <none>          14d   v1.35.5+k3s1   172.19.0.4    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-agent-1    Ready    <none>          14d   v1.35.5+k3s1   172.19.0.3    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-dwk-server-0   Ready    control-plane   14d   v1.35.5+k3s1   172.19.0.2    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+node/k3d-dwk-server-0 condition met
+node/k3d-dwk-agent-0 condition met
+node/k3d-dwk-agent-1 condition met
+NAMESPACE     NAME                                      READY   STATUS    RESTARTS       AGE
+exercises     log-output-55cbbf85f-s8n4p                2/2     Running   2 (34m ago)    3d6h
+exercises     ping-pong-85b689d9cb-lq7hf                1/1     Running   0              28m
+exercises     ping-postgres-0                           1/1     Running   0              28m
+kube-system   coredns-8db54c48d-ls7xj                   1/1     Running   15 (34m ago)   13d
+kube-system   local-path-provisioner-5d9d9885bc-fxl85   1/1     Running   13 (34m ago)   13d
+kube-system   metrics-server-786d997795-dbrpv           1/1     Running   13 (34m ago)   13d
+kube-system   svclb-traefik-f8d74004-6pzfk              2/2     Running   28 (34m ago)   14d
+kube-system   svclb-traefik-f8d74004-bccbm              2/2     Running   26 (34m ago)   14d
+kube-system   svclb-traefik-f8d74004-swflr              2/2     Running   41 (34m ago)   14d
+kube-system   traefik-9bcdbbd9-whs6f                    1/1     Running   14 (34m ago)   14d
+project       todo-app-6c54f6c86d-prpm9                 1/1     Running   0              2m20s
+project       todo-backend-6cb4cc5f9f-6fdgd             1/1     Running   0              2m6s
+project       todo-postgres-0                           1/1     Running   0              2m
+Exercises: exercises | Project: project
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/log-output   1/1     1            1           4d1h
+deployment.apps/ping-pong    1/1     1            1           4d1h
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP     4d1h
+service/ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP     4d1h
+service/ping-postgres    ClusterIP   None            <none>        5432/TCP   29m
+
+NAME                                           CLASS     HOSTS   ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/log-output-ingress   traefik   *       172.19.0.2,172.19.0.3,172.19.0.4   80      4d
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/todo-app       1/1     1            1           3d23h
+deployment.apps/todo-backend   1/1     1            1           3d23h
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/todo-app-svc       ClusterIP   10.43.76.76     <none>        80/TCP     3d23h
+service/todo-backend-svc   ClusterIP   10.43.151.173   <none>        80/TCP     3d23h
+service/todo-postgres      ClusterIP   None            <none>        5432/TCP   2m44s
+
+NAME                                         CLASS     HOSTS                ADDRESS                            PORTS   AGE
+ingress.networking.k8s.io/todo-app-ingress   traefik   sentinel.localhost   172.19.0.2,172.19.0.3,172.19.0.4   80      3d23h
+Checking exercises/ping-pong
+deployment.apps/ping-pong condition met
+Checking exercises/log-output
+deployment.apps/log-output condition met
+Checking project/todo-backend
+deployment.apps/todo-backend condition met
+Checking project/todo-app
+deployment.apps/todo-app condition met
+=== PostgreSQL ===
+ping-postgres desired/ready 1/1 | data-ping-postgres-0 Bound local-path
+PostgreSQL read-only counter: 2
+todo-postgres desired/ready 1/1 | data-todo-postgres-0 Bound local-path
+PostgreSQL todo count: 1
+=== Persistent storage ===
+sentinel-images-pv -> Bound project/sentinel-images-pvc | sentinel-images-pvc -> Bound sentinel-images-pv
+HTTP layout verified. Writer and Reader retain shared-logs.
+http://sentinel.localhost:8081/ HTTP 200
+Sentinel 2.8 todo form, 140-character limit, Send button and list verified.
+Sentinel title, exercise 2.8 and snapshot UI verified.
+GET /todos via Ingress HTTP 200
+Todo API verified. Valid tasks: 1
+Sentinel cache mount verified. TTL 600 s.
+snapshot-1003.jpg | 97815 bytes | age 65 s | fresh
+http://log-output-svc.exercises/ HTTP 200
+ConfigMap file and MESSAGE verified.
+Log Output verified. Ping / Pongs: 2
+http://ping-pong-svc/pings HTTP 200
+Ping Pong verified. Read-only counter: 2
+Requested checks passed.

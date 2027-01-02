@@ -1,0 +1,130 @@
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  14d
+service/todo-postgres created (server dry run)
+configmap/todo-db-init created (server dry run)
+configmap/todo-db-settings created (server dry run)
+statefulset.apps/todo-postgres created (server dry run)
+deployment.apps/todo-backend configured (server dry run)
+deployment.apps/todo-app configured (server dry run)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 421B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 51B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 3.30kB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#5 resolve docker.io/library/python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] RUN pip install --no-cache-dir Flask==3.1.3 gunicorn==23.0.0 "psycopg[binary]==3.2.13"
+#7 1.754 Collecting Flask==3.1.3
+#7 1.830   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#7 1.869 Collecting gunicorn==23.0.0
+#7 1.884   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#7 1.909 Collecting psycopg==3.2.13 (from psycopg[binary]==3.2.13)
+#7 1.922   Downloading psycopg-3.2.13-py3-none-any.whl.metadata (4.5 kB)
+#7 1.944 Collecting blinker>=1.9.0 (from Flask==3.1.3)
+#7 1.956   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#7 1.980 Collecting click>=8.1.3 (from Flask==3.1.3)
+#7 1.991   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#7 2.009 Collecting itsdangerous>=2.2.0 (from Flask==3.1.3)
+#7 2.022   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#7 2.042 Collecting jinja2>=3.1.2 (from Flask==3.1.3)
+#7 2.055   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#7 2.133 Collecting markupsafe>=2.1.1 (from Flask==3.1.3)
+#7 2.145   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#7 2.175 Collecting werkzeug>=3.1.0 (from Flask==3.1.3)
+#7 2.188   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#7 2.214 Collecting packaging (from gunicorn==23.0.0)
+#7 2.225   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#7 2.392 Collecting psycopg-binary==3.2.13 (from psycopg[binary]==3.2.13)
+#7 2.404   Downloading psycopg_binary-3.2.13-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+#7 2.422 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#7 2.448 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#7 2.461 Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+#7 2.482 Downloading psycopg_binary-3.2.13-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#7 2.525    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 104.4 MB/s  0:00:00
+#7 2.537 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#7 2.547 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#7 2.562 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#7 2.575 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#7 2.590 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+#7 2.604 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#7 2.617 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#7 2.718 Installing collected packages: psycopg-binary, psycopg, packaging, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, gunicorn, Flask
+#7 3.701
+#7 3.704 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 psycopg-3.2.13 psycopg-binary-3.2.13 werkzeug-3.1.9
+#7 3.704 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 3.705
+#7 3.705 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#7 3.705 [notice] To update, run: pip install --upgrade pip
+#7 DONE 3.9s
+
+#8 [4/4] COPY --chmod=0444 main.py .
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 1.0s done
+#9 exporting manifest sha256:3fbb625e4b3bc061bdf2dcb097fd6e0f1aca7b2492ac73d8acf7b047ac11f7ee 0.0s done
+#9 exporting config sha256:72fbe826d25b4f3c8280a4b0faf28f104dc81abb628c483d175d09fbf724e366 0.0s done
+#9 exporting attestation manifest sha256:bc8a36e524a58b3f9fd2f4b321dac237a3f9064418d10f656d11e5f5b5bd6b77
+#9 exporting attestation manifest sha256:bc8a36e524a58b3f9fd2f4b321dac237a3f9064418d10f656d11e5f5b5bd6b77 0.0s done
+#9 exporting manifest list sha256:ee56913b83e31bb755ca99358e1f6335a0d817faaa942dc35826edcde6d47f39 0.0s done
+#9 naming to docker.io/library/todo-backend:2.8 done
+#9 unpacking to docker.io/library/todo-backend:2.8
+#9 unpacking to docker.io/library/todo-backend:2.8 0.3s done
+#9 DONE 1.5s
+[36mINFO[0m[0003] Importing image(s) into cluster 'dwk'
+[36mINFO[0m[0004] Starting new tools node...
+[36mINFO[0m[0006] Starting node 'k3d-dwk-tools'
+[36mINFO[0m[0006] Saving 1 image(s) from runtime...
+[36mINFO[0m[0009] Importing images into nodes...
+[36mINFO[0m[0009] Importing images from tarball '/k3d/images/k3d-dwk-images-20270101222442.tar' into node 'k3d-dwk-agent-1'...
+[36mINFO[0m[0009] Importing images from tarball '/k3d/images/k3d-dwk-images-20270101222442.tar' into node 'k3d-dwk-server-0'...
+[36mINFO[0m[0009] Importing images from tarball '/k3d/images/k3d-dwk-images-20270101222442.tar' into node 'k3d-dwk-agent-0'...
+[36mINFO[0m[0013] Removing the tarball(s) from image volume...
+[36mINFO[0m[0014] Removing k3d-tools node...
+[36mINFO[0m[0015] Successfully imported image(s)
+[36mINFO[0m[0015] Successfully imported 1 image(s) into 1 cluster(s)
+secret/todo-db-auth created
+service/todo-postgres created
+configmap/todo-db-init created
+configmap/todo-db-settings created
+statefulset.apps/todo-postgres created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+NAME                             READY   AGE
+statefulset.apps/todo-postgres   1/1     13s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-todo-postgres-0   Bound    pvc-b00b1919-8052-4703-9399-4b212948500c   1Gi        RWO            local-path     <unset>                 12s
+
+NAME                    TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)    AGE
+service/todo-postgres   ClusterIP   None         <none>        5432/TCP   13s
+deployment.apps/todo-backend configured
+Waiting for deployment "todo-backend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-backend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-backend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "todo-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "todo-backend" successfully rolled out
+PASS: SQL and GET /todos match all 0 items by ID and text
+deployment.apps/todo-app configured
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "todo-app" rollout to finish: 1 old replicas are pending termination...
+deployment "todo-app" successfully rolled out
+PASS: Sentinel deployment complete
