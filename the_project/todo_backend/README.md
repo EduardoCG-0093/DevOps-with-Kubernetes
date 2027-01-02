@@ -1,5 +1,7 @@
 # Todo Backend
 
+[Current PostgreSQL setup](#exercise-28--postgresql-storage) · [Deployment guide](../README.md#exercise-28--the-project-step-11)
+
 ## Exercise 2.2 — In-memory task API
 
 The Flask API owns a list protected by a lock. Gunicorn runs one worker with four threads in a single replica. Workers would otherwise have independent task lists. A process restart resets the data and ID sequence.
@@ -77,3 +79,15 @@ The [local boundary test](../../docs/evidence/exercise-2.6/application/dynamic-c
 ![Local task length checks](../../docs/screenshots/exercise-2.6-dynamic-character-limit.png)
 
 [Run both services](../README.md#exercise-26--the-project-step-10) · [Backend tests](../../docs/evidence/exercise-2.6/application/backend-tests.txt) · [All evidence](../../docs/evidence/exercise-2.6/)
+
+## Exercise 2.8 — PostgreSQL storage
+
+The backend uses Psycopg with parameterized inserts. PostgreSQL generates the ID and returns it with the stored text. Reads order rows by ID. The application role can read tasks and insert text. It receives only the application password from the Secret.
+
+The readiness probe calls `GET /ready`, which queries the table even when it is empty. Database errors return HTTP 503. In Kubernetes the backend requires PostgreSQL. Standalone offline tests retain the in-memory mode.
+
+```bash
+kubectl --context k3d-dwk -n project exec todo-postgres-0 -- psql -U postgres -d todos -c 'SELECT count(*) FROM public.todos'
+```
+
+[Database resources](database/postgres.yaml) · [Persistence evidence](../../docs/evidence/exercise-2.8/kubernetes/persistence.txt)

@@ -23,6 +23,8 @@ and practical exercises.
 
 **[Exercise 2.7 — Stateful applications](ping_pong/README.md#exercise-27--stateful-applications)** · [PostgreSQL](ping_pong/database/postgres.yaml) · [Evidence](docs/evidence/exercise-2.7/) · [Release notes](docs/releases/2.7.md)
 
+**[Exercise 2.8 — The Project, Step 11](the_project/README.md#exercise-28--the-project-step-11)** · [Todo database](the_project/todo_backend/database/postgres.yaml) · [Evidence](docs/evidence/exercise-2.8/) · [Release notes](docs/releases/2.8.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -52,10 +54,10 @@ and practical exercises.
 | Directory | Description |
 |---|---|
 | [log_output/](log_output/) | Log Output application and Kubernetes manifests. |
-| [ping_pong/](ping_pong/) | In-memory request counter exposed through HTTP since exercise 2.1. |
+| [ping_pong/](ping_pong/) | HTTP request counter backed by PostgreSQL since exercise 2.7. |
 | [infrastructure/storage/](infrastructure/storage/) | Local storage setup and cluster resources. |
 | [shared/](shared/) | Historical counter claim for exercise 1.11. |
-| [the_project/](the_project/) | Sentinel frontend, image cache and [Todo Backend](the_project/todo_backend/README.md). |
+| [the_project/](the_project/) | Sentinel frontend, image cache and PostgreSQL-backed [Todo Backend](the_project/todo_backend/README.md). |
 | [docs/](docs/) | Technical documentation and operational knowledge base. |
 
 ## Exercises
@@ -91,6 +93,7 @@ and practical exercises.
 | 2.5 | Documentation and ConfigMaps | [Exercise 2.5](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.5/log_output) |
 | 2.6 | The Project, Step 10 | [Exercise 2.6](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.6/the_project) |
 | 2.7 | Stateful applications | [Exercise 2.7](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.7/ping_pong) |
+| 2.8 | The Project, Step 11 | [Exercise 2.8](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.8/the_project) |
 
 ## Technical Documentation
 

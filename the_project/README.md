@@ -4,11 +4,11 @@
 
 A Python-based web application developed as part of the University of Helsinki's DevOps with Kubernetes course.
 
-Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend keeps tasks in memory. Both applications run in the [project namespace](../docs/architecture/namespace-organization.md).
+Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend stores tasks in a dedicated PostgreSQL database. Both applications run in the [project namespace](../docs/architecture/namespace-organization.md).
 
-[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9) · [Step 10](#exercise-26--the-project-step-10)
+[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9) · [Step 10](#exercise-26--the-project-step-10) · [Step 11](#exercise-28--the-project-step-11)
 
-For the current setup, see [Step 10](#exercise-26--the-project-step-10). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
+For the current setup, see [Step 11](#exercise-28--the-project-step-11). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
 
 ## Exercise 1.2 — The Project, Step 1
 
@@ -942,3 +942,36 @@ Open [Sentinel](http://sentinel.localhost:8081/), create a task and reload. The 
 ![Sentinel 2.6 through Traefik](../docs/screenshots/exercise-2.6-sentinel-ingress.png)
 
 [Runtime settings](../docs/evidence/exercise-2.6/kubernetes/runtime-environment.txt) · [All evidence](../docs/evidence/exercise-2.6/) · [Release notes](../docs/releases/2.6.md)
+
+## Exercise 2.8 — The Project, Step 11
+
+Sentinel sends requests to `/todos` through Traefik. The backend stores each task's ID and text in PostgreSQL. Checking a task updates progress in the current page. Reloading fetches the saved tasks and resets the checkmarks.
+
+![Sentinel 2.8 with the verification task](../docs/screenshots/exercise-2.8-sentinel.png)
+
+### Storage and configuration
+
+The [database manifest](todo_backend/database/postgres.yaml) defines a single-replica StatefulSet in `project`. Its headless Service resolves as `todo-postgres`. The Pod uses a 1 Gi claim named `data-todo-postgres-0` provisioned by `local-path`. The image cache and the Ping Pong database each have separate storage.
+
+The [backend Deployment](todo_backend/manifests/deployment.yaml) loads connection settings from `todo-db-settings` and the application password from the `app` key in `todo-db-auth`. The helper creates the Secret at deployment time. Keep it with the claim because initialization runs only on an empty database directory.
+
+### Reproduce from the 2.7 lab
+
+Run from the repository root with k3d cluster `dwk` running. Pause writes to the old backend until migration finishes. If tasks exist, the helper saves a private JSON copy under `~/.local/state/dwk/backups/` before importing them. It stops on conflicting data.
+
+```bash
+python3 scripts/todo-postgres.py deploy
+kubectl --context k3d-dwk -n project get statefulset,pvc,svc
+python3 scripts/todo-postgres.py verify
+bash scripts/cluster-health.sh --all
+```
+
+Verification creates one task and restarts the backend and database in turn. Expect a brief interruption with a single replica. Open [Sentinel](http://sentinel.localhost:8081/) to inspect the saved task.
+
+### Observed results
+
+The initial list was empty. The API returned HTTP 201 with ID 1. SQL and HTTP returned the same ID and text after each replacement. Both Pod UIDs changed and the PVC UID stayed the same. Two HTTP 503 responses occurred after the backend rollout, before the database restart. The subsequent health check found one task.
+
+![SQL and HTTP verification across both Pod replacements](../docs/screenshots/exercise-2.8-persistence.png)
+
+[Backend details](todo_backend/README.md#exercise-28--postgresql-storage) · [Evidence](../docs/evidence/exercise-2.8/) · [Release notes](../docs/releases/2.8.md)
