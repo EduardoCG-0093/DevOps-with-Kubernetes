@@ -21,6 +21,8 @@ and practical exercises.
 
 **[Exercise 2.6 — The Project, Step 10](the_project/README.md#exercise-26--the-project-step-10)** · [Shared settings](the_project/manifests/configmap.yaml) · [Evidence](docs/evidence/exercise-2.6/) · [Release notes](docs/releases/2.6.md)
 
+**[Exercise 2.7 — Stateful applications](ping_pong/README.md#exercise-27--stateful-applications)** · [PostgreSQL](ping_pong/database/postgres.yaml) · [Evidence](docs/evidence/exercise-2.7/) · [Release notes](docs/releases/2.7.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -88,6 +90,7 @@ and practical exercises.
 | 2.4 | The Project, Step 9 | [Exercise 2.4](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.4/the_project) |
 | 2.5 | Documentation and ConfigMaps | [Exercise 2.5](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.5/log_output) |
 | 2.6 | The Project, Step 10 | [Exercise 2.6](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.6/the_project) |
+| 2.7 | Stateful applications | [Exercise 2.7](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.7/ping_pong) |
 
 ## Technical Documentation
 

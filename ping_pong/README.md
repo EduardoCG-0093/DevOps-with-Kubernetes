@@ -4,9 +4,9 @@
 
 Ping Pong increments the counter on GET `/pingpong`. Log Output reads the count through GET `/pings` without incrementing it.
 
-[1.9](#exercise-19--shared-ingress-with-log-output) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods) · [2.3](#exercise-23--keep-them-separated)
+[1.9](#exercise-19--shared-ingress-with-log-output) · [1.11](#exercise-111--persisting-data) · [2.1](#exercise-21--connecting-pods) · [2.3](#exercise-23--keep-them-separated) · [2.7](#exercise-27--stateful-applications)
 
-For the current setup, see [exercise 2.3](#exercise-23--keep-them-separated). To reproduce an earlier exercise, check out its Git tag before running its commands.
+For the current setup, see [exercise 2.7](#exercise-27--stateful-applications). To reproduce an earlier exercise, check out its Git tag before running its commands.
 
 ## Exercise 1.9 — Shared Ingress with Log Output
 
@@ -162,3 +162,45 @@ After the Ingress switch, one external request returned `pong 3` and advanced th
 The old Service was removed during cleanup. Use `ping-pong-svc.exercises` from other namespaces in the final layout.
 
 [DNS results](../docs/evidence/exercise-2.3/networking/dns-resolution.txt) · [Counter test](../docs/evidence/exercise-2.3/networking/counter-independence.txt) · [All evidence](../docs/evidence/exercise-2.3/)
+
+## Exercise 2.7 — Stateful applications
+
+Ping Pong now keeps the counter in PostgreSQL 17 in the `exercises` namespace.
+The [StatefulSet](database/postgres.yaml) runs one Pod named `ping-postgres-0`.
+Its headless Service provides DNS for `ping-postgres` on port 5432.
+The claim template requests 1 Gi from `local-path`. The replacement Pod reuses
+`data-ping-postgres-0`. Local storage depends on the node that holds the data.
+
+### Counter behavior
+
+- `GET /pingpong` increments one row with an atomic SQL update and returns the previous value.
+- Log Output calls `GET /pings` to read the committed count without changing it.
+- Database errors return HTTP 503. The offline tests use a separate in-memory mode on loopback when `PGHOST` is absent.
+
+### Reproduce the migration
+
+Start from the running 2.6 lab with Ping Pong 2.1, Log Output and Traefik on port 8081.
+Run from the repository root. Pause other requests to `/pingpong` until verification ends.
+
+```bash
+python3 scripts/ping-postgres.py deploy
+kubectl --context k3d-dwk -n exercises get statefulset,pvc,svc
+python3 scripts/ping-postgres.py verify
+bash scripts/cluster-health.sh --all
+```
+
+The [helper](../scripts/ping-postgres.py) creates the Secret `ping-db-auth` once.
+PostgreSQL initializes the schema and the restricted role on an empty data directory.
+The readiness probe connects as `ping_app` and reads the counter before the application switches over.
+Keep the Secret with the existing claim. Generating another password does not rotate an initialized database role.
+
+### Observed results
+
+The migration started at zero. In the saved verification run, `pong 1` advanced the count to 2.
+Both Pod UIDs changed and the claim UID stayed the same. Three HTTP 503 responses
+occurred during recovery after the database restart. SQL and Log Output then agreed on 2.
+This single-replica setup allows a brief interruption during replacement.
+
+![Counter and claim after both Pod replacements](../docs/screenshots/exercise-2.7-persistence.png)
+
+[Deployment log](../docs/evidence/exercise-2.7/kubernetes/postgres-deployment.txt) · [Persistence test](../docs/evidence/exercise-2.7/kubernetes/persistence.txt) · [All evidence](../docs/evidence/exercise-2.7/)
