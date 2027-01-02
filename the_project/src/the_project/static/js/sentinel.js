@@ -38,7 +38,7 @@ function appendTodo(text) {
 
 function showHint() {
   taskNote.textContent = tasks.children.length
-    ? "Saved in server memory. Checkmarks reset on reload."
+    ? "Tasks saved. Checkmarks reset on reload."
     : "No todos yet. Add your first task above.";
 }
 

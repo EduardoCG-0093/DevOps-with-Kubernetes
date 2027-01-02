@@ -4,7 +4,7 @@ metadata:
   namespace: project
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 2.6 - Configure Sentinel at runtime"
+    kubernetes.io/change-cause: "Exercise 2.8 - Store todos in PostgreSQL"
 spec:
   replicas: 1
 
@@ -35,7 +35,7 @@ spec:
 
       containers:
         - name: todo-app
-          image: todo-app:2.6
+          image: todo-app:2.8
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
@@ -54,7 +54,7 @@ spec:
 
           env:
             - name: EXERCISE_VERSION
-              value: "2.6"
+              value: "2.8"
 
             - name: ACCESS_METHOD
               value: "ingress"
