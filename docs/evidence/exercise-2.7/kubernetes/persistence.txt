@@ -1,0 +1,23 @@
+deployment "ping-pong" successfully rolled out
+partitioned roll out complete: 1 new pods have been updated...
+Ping Pong, PostgreSQL and PVC UIDs: 88519c1f-8ca7-4078-81cc-b15e7e5c7ab1 2a81f8c1-ef6b-42cf-84bc-d5947e73b8b9 ea892a65-d049-4d35-8cd1-62106fbc95ab
+PASS: PostgreSQL and GET / agree on 1
+GET /pingpong: pong 1
+PASS: PostgreSQL and GET / agree on 2
+deployment.apps/ping-pong restarted
+Waiting for deployment "ping-pong" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ping-pong" rollout to finish: 1 old replicas are pending termination...
+deployment "ping-pong" successfully rolled out
+PASS: PostgreSQL and GET / agree on 2
+statefulset.apps/ping-postgres restarted
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+PASS: PostgreSQL and GET / agree on 2
+Ping Pong, PostgreSQL and PVC UIDs: ef350319-de71-46fb-8a3e-7a715e0e97df fb7694e0-e99d-428c-bb1c-bf2f063a0442 ea892a65-d049-4d35-8cd1-62106fbc95ab
+PASS: Counter survived both Pod replacements with the same PVC.

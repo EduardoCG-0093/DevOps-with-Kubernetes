@@ -1,0 +1,19 @@
+=== Exercise 2.7 - Before PostgreSQL ===
+Sat Jan  2 03:57:05 AM UTC 2027
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/log-output   1/1     1            1           4d
+deployment.apps/ping-pong    1/1     1            1           4d
+
+NAME                             READY   STATUS    RESTARTS        AGE
+pod/log-output-55cbbf85f-s8n4p   2/2     Running   2 (4m14s ago)   3d5h
+pod/ping-pong-79488c76f6-r2sqr   1/1     Running   5               3d22h
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/log-output-svc   ClusterIP   10.43.175.50    <none>        80/TCP    4d
+service/ping-pong-svc    ClusterIP   10.43.241.195   <none>        80/TCP    4d
+NAME                   PROVISIONER                    RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+dwk-local              kubernetes.io/no-provisioner   Retain          WaitForFirstConsumer   false                  9d
+local-path (default)   rancher.io/local-path          Delete          WaitForFirstConsumer   false                  14d
+file content: this text is from file
+env variable: MESSAGE=hello world
+2027-01-02T03:57:07.186Z: 17c605f7-89b8-4017-95cb-2a796e12b327.
+Ping / Pongs: 0
