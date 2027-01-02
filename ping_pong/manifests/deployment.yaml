@@ -6,7 +6,7 @@ metadata:
   labels:
     app: ping-pong
   annotations:
-    kubernetes.io/change-cause: "Exercise 2.1 - Serve the in-memory counter over HTTP"
+    kubernetes.io/change-cause: "Exercise 2.7 - Persist the counter in PostgreSQL"
 
 spec:
   replicas: 1
@@ -32,7 +32,7 @@ spec:
 
       containers:
         - name: ping-pong
-          image: ping-pong:2.1
+          image: ping-pong:2.7
           imagePullPolicy: IfNotPresent
 
           securityContext:
@@ -52,10 +52,24 @@ spec:
             - name: PORT
               value: "8080"
 
+            - name: PGHOST
+              value: ping-postgres
+            - name: PGPORT
+              value: "5432"
+            - name: PGDATABASE
+              value: pingpong
+            - name: PGUSER
+              value: ping_app
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ping-db-auth
+                  key: app
+
           readinessProbe:
             httpGet:
               path: /pings
               port: http
             periodSeconds: 5
-            timeoutSeconds: 2
+            timeoutSeconds: 8
             failureThreshold: 3
