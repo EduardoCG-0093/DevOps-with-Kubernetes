@@ -1,0 +1,17 @@
+test_location (__main__.ReminderTests.test_location) ... ok
+test_long_title (__main__.ReminderTests.test_long_title) ... ok
+test_no_duplicate_on_timeout (__main__.ReminderTests.test_no_duplicate_on_timeout) ... ok
+test_rate_limit (__main__.ReminderTests.test_rate_limit) ... ok
+test_single_post (__main__.ReminderTests.test_single_post) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
+Special:Random HTTP 302
+MediaWiki random HTTP 200
+Special:Random HTTP 302
+Special:Random HTTP 429
+Special:Random HTTP 302
+POST http://todo-backend-svc/todos HTTP 201
+Created: {"id": 10, "text": "Read https://en.wikipedia.org/wiki/History"}
