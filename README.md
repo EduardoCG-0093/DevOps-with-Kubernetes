@@ -25,6 +25,8 @@ and practical exercises.
 
 **[Exercise 2.8 — The Project, Step 11](the_project/README.md#exercise-28--the-project-step-11)** · [Todo database](the_project/todo_backend/database/postgres.yaml) · [Evidence](docs/evidence/exercise-2.8/) · [Release notes](docs/releases/2.8.md)
 
+**[Exercise 2.9 — The Project, Step 12](the_project/README.md#exercise-29--the-project-step-12)** · [CronJob](the_project/wiki_job/manifests/cronjob.yaml) · [Evidence](docs/evidence/exercise-2.9/) · [Release notes](docs/releases/2.9.md)
+
 ## Objectives
 
 - Understand Kubernetes fundamentals and architecture.
@@ -94,6 +96,7 @@ and practical exercises.
 | 2.6 | The Project, Step 10 | [Exercise 2.6](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.6/the_project) |
 | 2.7 | Stateful applications | [Exercise 2.7](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.7/ping_pong) |
 | 2.8 | The Project, Step 11 | [Exercise 2.8](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.8/the_project) |
+| 2.9 | The Project, Step 12 | [Exercise 2.9](https://github.com/EduardoCG-0093/DevOps-with-Kubernetes/tree/2.9/the_project) |
 
 ## Technical Documentation
 

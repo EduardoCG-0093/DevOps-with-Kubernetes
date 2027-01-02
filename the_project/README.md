@@ -6,9 +6,9 @@ A Python-based web application developed as part of the University of Helsinki's
 
 Sentinel serves the interface and caches a random image on a persistent volume. The Todo Backend stores tasks in a dedicated PostgreSQL database. Both applications run in the [project namespace](../docs/architecture/namespace-organization.md).
 
-[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9) · [Step 10](#exercise-26--the-project-step-10) · [Step 11](#exercise-28--the-project-step-11)
+[Step 1](#exercise-12--the-project-step-1) · [Step 2](#exercise-14--the-project-step-2) · [Step 3](#exercise-15--the-project-step-3) · [Step 4](#exercise-16--the-project-step-4) · [Step 5](#exercise-18--the-project-step-5) · [Step 6](#exercise-112--the-project-step-6) · [Step 7](#exercise-113--the-project-step-7) · [Step 8](#exercise-22--the-project-step-8) · [Step 9](#exercise-24--the-project-step-9) · [Step 10](#exercise-26--the-project-step-10) · [Step 11](#exercise-28--the-project-step-11) · [Step 12](#exercise-29--the-project-step-12)
 
-For the current setup, see [Step 11](#exercise-28--the-project-step-11). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
+For the current setup, see [Step 12](#exercise-29--the-project-step-12). To reproduce an earlier step, check out the Git tag matching its exercise number before running its commands.
 
 ## Exercise 1.2 — The Project, Step 1
 
@@ -975,3 +975,26 @@ The initial list was empty. The API returned HTTP 201 with ID 1. SQL and HTTP re
 ![SQL and HTTP verification across both Pod replacements](../docs/screenshots/exercise-2.8-persistence.png)
 
 [Backend details](todo_backend/README.md#exercise-28--postgresql-storage) · [Evidence](../docs/evidence/exercise-2.8/) · [Release notes](../docs/releases/2.8.md)
+
+## Exercise 2.9 — The Project, Step 12
+
+The [wiki-reminder CronJob](wiki_job/manifests/cronjob.yaml) runs at minute zero of every hour in UTC in the `project` namespace. The [worker](wiki_job/reminder.py) reads the redirect from Wikipedia's Special:Random and submits `Read <URL>` to the internal Todo Backend Service. It uses the existing API path and text limit from `todo-settings`. Only the backend accesses PostgreSQL.
+
+The worker rejects off-site redirects. If an article URL exceeds the limit, it asks the MediaWiki random API for alternatives. It never truncates the link. The schedule forbids overlapping scheduled Jobs. The worker sends the POST once and the Job has zero retries to reduce duplicates when the outcome of a write is uncertain. Scheduling does not guarantee exactly-once delivery.
+
+### Reproduce from the 2.8 lab
+
+From the repository root with the dwk cluster running, run the offline tests and then deploy the hourly schedule. The helper updates the frontend version label and creates one additional manual Job from the live CronJob template. Each successful manual run adds a real task.
+
+```bash
+python3 -B the_project/wiki_job/test_reminder.py
+bash scripts/wiki-reminder.sh
+kubectl --context k3d-dwk -n project get cronjob wiki-reminder
+kubectl --context k3d-dwk -n project get jobs
+```
+
+The helper compares the ID and text returned by the POST with the list retrieved through Ingress. Reload [Sentinel](http://sentinel.localhost:8081/) to view the reminder. The manual Job checks the template independently of the next scheduled run.
+
+![Reading reminder in Sentinel](../docs/screenshots/exercise-2.9-sentinel.png)
+
+[Evidence](../docs/evidence/exercise-2.9/) · [Release notes](../docs/releases/2.9.md)
