@@ -4,7 +4,7 @@ metadata:
   namespace: project
   name: todo-app
   annotations:
-    kubernetes.io/change-cause: "Exercise 2.8 - Store todos in PostgreSQL"
+    kubernetes.io/change-cause: "Exercise 2.9 - Schedule hourly reading reminders"
 spec:
   replicas: 1
 
@@ -54,7 +54,7 @@ spec:
 
           env:
             - name: EXERCISE_VERSION
-              value: "2.8"
+              value: "2.9"
 
             - name: ACCESS_METHOD
               value: "ingress"

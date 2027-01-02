@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wiki-reminder-settings
+  namespace: project
+data:
+  WIKI_RANDOM: https://en.wikipedia.org/wiki/Special:Random
+  WIKI_API: https://en.wikipedia.org/w/api.php
+  WIKI_USER_AGENT: "SentinelReadingBot/2.9 (https://github.com/EduardoCG-0093/DevOps-with-Kubernetes)"
+  TODO_ORIGIN: http://todo-backend-svc
+  HTTP_TIMEOUT: "10"
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wiki-reminder
+  namespace: project
+spec:
+  schedule: "0 * * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 90
+      template:
+        metadata:
+          labels:
+            app: wiki-reminder
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: reminder
+              image: wiki-reminder:2.9
+              imagePullPolicy: IfNotPresent
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              envFrom:
+                - configMapRef:
+                    name: wiki-reminder-settings
+              env:
+                - name: TODO_PATH
+                  valueFrom:
+                    configMapKeyRef:
+                      name: todo-settings
+                      key: TODO_PATH
+                - name: TODO_MAX_LENGTH
+                  valueFrom:
+                    configMapKeyRef:
+                      name: todo-settings
+                      key: TODO_MAX_LENGTH
