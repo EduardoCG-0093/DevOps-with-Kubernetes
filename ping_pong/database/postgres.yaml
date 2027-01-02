@@ -1,0 +1,109 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ping-postgres
+  namespace: exercises
+spec:
+  clusterIP: None
+  selector:
+    app: ping-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ping-db-init
+  namespace: exercises
+data:
+  counter.sql: |
+    \getenv password APP_PASSWORD
+    CREATE ROLE ping_app LOGIN PASSWORD :'password';
+    CREATE TABLE public.counter (
+      id smallint PRIMARY KEY CHECK (id = 1),
+      value bigint NOT NULL CHECK (value >= 0)
+    );
+    GRANT SELECT, UPDATE (value) ON public.counter TO ping_app;
+    INSERT INTO public.counter VALUES (1, 0);
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ping-postgres
+  namespace: exercises
+spec:
+  serviceName: ping-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-postgres
+  template:
+    metadata:
+      labels:
+        app: ping-postgres
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: postgres:17-bookworm
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: pingpong
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ping-db-auth
+                  key: admin
+            - name: APP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ping-db-auth
+                  key: app
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - >-
+                  PGPASSWORD="$APP_PASSWORD" psql -h 127.0.0.1 -U ping_app
+                  -d "$POSTGRES_DB" -Atqc 'SELECT value FROM public.counter WHERE id=1'
+                  | grep -Eq '^[0-9]+$'
+            periodSeconds: 5
+            timeoutSeconds: 4
+      volumes:
+        - name: init
+          configMap:
+            name: ping-db-init
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 1Gi
