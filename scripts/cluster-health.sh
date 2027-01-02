@@ -37,6 +37,25 @@ for app in "${deployments[@]}"; do
     "${k[@]}" -n "${app_namespace[$app]}" wait --timeout=0s --for=condition=Available "deployment/$app" || failed=1
 done
 
+echo '=== PostgreSQL ==='
+check_ping_database() {
+    local -a db=("${k[@]}" -n "$EXERCISES_NAMESPACE")
+    local state claim counter
+    state=$("${db[@]}" get statefulset ping-postgres \
+        -o jsonpath='{.spec.replicas}{"/"}{.status.readyReplicas}') || return 1
+    claim=$("${db[@]}" get pvc data-ping-postgres-0 \
+        -o jsonpath='{.status.phase}{" "}{.spec.storageClassName}') || return 1
+    echo "ping-postgres desired/ready $state | data-ping-postgres-0 $claim"
+    [[ $state == 1/1 && $claim == "Bound local-path" ]] || return 1
+    counter=$("${db[@]}" exec ping-postgres-0 -- sh -ec '
+        PGPASSWORD="$APP_PASSWORD" PGCONNECT_TIMEOUT=3 psql -XAtq -h 127.0.0.1 \
+            -U ping_app -d "$POSTGRES_DB" -c "SELECT value FROM public.counter WHERE id=1"
+    ') || return 1
+    [[ $counter =~ ^[0-9]+$ ]] || return 1
+    echo "PostgreSQL read-only counter: $counter"
+}
+check_ping_database || { echo 'PostgreSQL check failed.' >&2; failed=1; }
+
 echo '=== Persistent storage ==='
 
 check_binding() {

@@ -24,6 +24,7 @@ if [[ $api != https://127.0.0.1:6444 ]]; then echo "Unexpected API address." >&2
 kubectl config use-context k3d-dwk
 kubectl --context k3d-dwk wait --for=condition=Ready --timeout=120s \
     node/k3d-dwk-server-0 node/k3d-dwk-agent-0 node/k3d-dwk-agent-1
+kubectl --context k3d-dwk -n "$EXERCISES_NAMESPACE" rollout status statefulset/ping-postgres --timeout=180s
 for app in "${deployments[@]}"; do
     kubectl --context k3d-dwk -n "${app_namespace[$app]}" rollout status "deployment/$app" --timeout=120s
 done
