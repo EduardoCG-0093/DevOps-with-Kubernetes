@@ -56,6 +56,24 @@ check_ping_database() {
 }
 check_ping_database || { echo 'PostgreSQL check failed.' >&2; failed=1; }
 
+check_todo_database() {
+    local -a db=("${k[@]}" -n "$PROJECT_NAMESPACE")
+    local state claim total
+    state=$("${db[@]}" get statefulset todo-postgres \
+        -o jsonpath='{.spec.replicas}{"/"}{.status.readyReplicas}') || return 1
+    claim=$("${db[@]}" get pvc data-todo-postgres-0 \
+        -o jsonpath='{.status.phase}{" "}{.spec.storageClassName}') || return 1
+    echo "todo-postgres desired/ready $state | data-todo-postgres-0 $claim"
+    [[ $state == 1/1 && $claim == "Bound local-path" ]] || return 1
+    total=$("${db[@]}" exec todo-postgres-0 -- sh -ec '
+        PGPASSWORD="$APP_PASSWORD" PGCONNECT_TIMEOUT=3 psql -XAtq -h 127.0.0.1 \
+            -U todo_app -d "$POSTGRES_DB" -c "SELECT count(*) FROM public.todos"
+    ') || return 1
+    [[ $total =~ ^[0-9]+$ ]] || return 1
+    echo "PostgreSQL todo count: $total"
+}
+check_todo_database || { echo 'Todo database check failed.' >&2; failed=1; }
+
 echo '=== Persistent storage ==='
 
 check_binding() {
@@ -156,7 +174,7 @@ check_todo() {
         echo "Unexpected Sentinel version or missing snapshot UI." >&2
         return 1
     fi
-    if [[ $version == 1.13 || $version == 2.2 || $version == 2.4 || $version == 2.6 ]]; then
+    if [[ $version == 1.13 || $version == 2.2 || $version == 2.4 || $version == 2.6 || $version == 2.8 ]]; then
         if [[ $body != *'<form id="composer"'* ||
               $body != *'<input id="task" type="text" maxlength="140" required'* ||
               $body != *'type="submit" disabled>Send</button>'* ||
